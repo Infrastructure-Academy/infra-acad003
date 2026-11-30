@@ -219,6 +219,10 @@
     {
       "time": "2026-11-30T18:30+08:00",
       "note": "28 March 2026 Complete Compendium added alongside on cursor/compendium-28-march-2026-addc. Not merged. Not pushed to main. File docs/site-media/assets/La_Menara_The_Remarkable_Relays_Complete_Compendium_28_March_2026.pdf is the received 254-page manuscript, 18,337,766 bytes, SHA256 efcd63a46cb0bffa5eafe669d6a2e2f3fa5f868878b3b05baae1e31003f39d6a. Existing Library PDF QttOOWwlAatbCHqc.pdf and timeline CloudFront compendium La_Menara_Complete_Compendium_59a44ee7.pdf left unamended. Homepage, DPM door, Press, and /pages/la-menara.html not recut."
+    },
+    {
+      "time": "2026-11-30T19:30+08:00",
+      "note": "This change places the 29 March 2026 Gutenberg first lock of La Menara (The Complete Compendium, v27.2, 297 letter pages, 21,026,905 bytes, created 29 March 2026 at 20:20:42 Hong Kong time, SHA256 0a912419e77fd81b418e74bd50333dc50a6f83c5c4ff49d91fcf41b5953d2875) alongside the earlier public cuts. File docs/site-media/assets/La_Menara_The_Remarkable_Relays_Complete_Compendium_v27.2_29_March_2026.pdf. Library, the La Menara timeline, and the La Menara series page each offer it as an additional labelled download. The February Volume 1 PDF, the DOCX (v19) button, the 28 March 254-page manuscript, and the 27 March 108-page cut stay in place with their hrefs unchanged. Volume 1 card-stats now read 126 pages, 25 February 2026, for the live Volume 1 PDF. Homepage, DPM page, and Press page were not edited."
     }
   ],
   "things_i_keep_rediscovering": {
