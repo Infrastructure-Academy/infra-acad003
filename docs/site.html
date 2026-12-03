@@ -344,62 +344,6 @@
             }
         }
 
-        /* ===== MOBILE QUICK-NAV BAR ===== */
-        .mobile-quicknav {
-            display: none;
-            width: 100%;
-            background: linear-gradient(180deg, #0d1f3c 0%, #0a1628 100%);
-            border-bottom: 1px solid rgba(255,215,0,0.25);
-            padding: 6px 8px;
-            overflow-x: auto;
-            overflow-y: hidden;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            gap: 6px;
-            align-items: center;
-            justify-content: flex-start;
-            flex-wrap: nowrap;
-        }
-        .mobile-quicknav::-webkit-scrollbar { display: none; }
-        .mobile-quicknav a,
-        .mobile-quicknav button {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 10px 14px;
-            min-height: 44px;
-            background: rgba(255,215,0,0.08);
-            border: 1px solid rgba(255,215,0,0.35);
-            border-radius: 16px;
-            color: #ffd700;
-            font-size: 0.875rem;
-            font-weight: 700;
-            font-family: inherit;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            text-decoration: none;
-            white-space: nowrap;
-            flex-shrink: 0;
-            transition: background 0.2s;
-            cursor: pointer;
-        }
-        .mobile-quicknav a:active {
-            background: rgba(255,215,0,0.25);
-            transform: scale(0.95);
-        }
-        .mobile-quicknav a.mqn-home {
-            background: #ffd700;
-            color: #0a1628;
-            border-color: #ffd700;
-        }
-        @media(max-width:768px) {
-            .mobile-quicknav { display: flex; }
-        }
-        @media(min-width:769px) {
-            .mobile-quicknav { display: none !important; }
-        }
-
-
         /* Campus path — grouped door, phone and desktop. Type stays at least 14px. */
         #iaai-network-bar {
             display: flex;
@@ -500,37 +444,49 @@
         @media (max-width: 768px) {
             #nav-menu.campus-nav {
                 display: flex;
-                flex-direction: column;
-                align-items: stretch;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
                 width: 100%;
                 max-height: 0;
                 overflow: hidden;
                 padding: 0;
-                gap: 0;
+                gap: 6px;
             }
             #nav-menu.campus-nav.open {
-                max-height: 75vh;
+                max-height: 70vh;
+                overflow-x: hidden;
                 overflow-y: auto;
                 -webkit-overflow-scrolling: touch;
-                padding: 0.25rem 0 0.5rem;
+                padding: 0.55rem 0.6rem 0.7rem;
             }
             #nav-menu.campus-nav > a,
             #nav-menu.campus-nav .nav-group,
             #nav-menu.campus-nav .nav-group-label,
             #nav-menu.campus-nav #site-search-trigger {
-                width: 100%;
+                width: auto;
                 box-sizing: border-box;
+                flex: 0 0 auto;
             }
             #nav-menu.campus-nav > a,
             #nav-menu.campus-nav .nav-group-label,
             #nav-menu.campus-nav #site-search-trigger {
-                display: flex;
+                display: inline-flex;
                 align-items: center;
                 justify-content: center;
                 min-height: 44px;
-                font-size: 1rem;
-                border-radius: 0;
+                font-size: 0.875rem;
+                border-radius: 4px;
                 text-align: center;
+                padding: 0.45rem 0.75rem;
+            }
+            #nav-menu.campus-nav .nav-group.open {
+                flex-basis: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
             }
             #nav-menu.campus-nav .nav-group-dropdown {
                 position: static !important;
@@ -542,21 +498,24 @@
                 bottom: auto !important;
                 min-width: 0 !important;
                 width: 100% !important;
-                max-height: none !important;
-                margin: 0 !important;
-                border-radius: 0 !important;
+                max-height: 46vh !important;
+                overflow-y: auto !important;
+                margin: 0.35rem 0 0 !important;
+                border-radius: 8px !important;
                 box-shadow: none !important;
                 display: none !important;
                 background: #07111f;
+                flex-basis: 100%;
             }
             #nav-menu.campus-nav .nav-group.open .nav-group-dropdown {
                 display: block !important;
             }
             #nav-menu.campus-nav .nav-group-dropdown a {
                 font-size: 1rem;
-                padding: 0.8rem 1rem;
+                padding: 0.75rem 1rem;
                 text-align: center;
                 min-height: 44px;
+                width: 100%;
             }
         }
 
@@ -765,20 +724,6 @@
 
         <div class="header-subtitle" data-i18n="header.subtitle">An Infrastructure Odyssey: Episode 1 - Calories to Consciousness</div>
     </header>
-
-    <!-- ===== MOBILE QUICK-NAV BAR — always visible on mobile ===== -->
-    <div class="mobile-quicknav" id="mobile-quicknav">
-        <a href="/site.html" class="mqn-home" data-i18n="home.qnav.home">Home</a>
-        <a href="/pages/start-here.html" data-i18n="home.qnav.start">Start</a>
-        <a href="/volumes/volume1/index.html" data-i18n="home.qnav.read">Read</a>
-        <a href="/pages/framework.html" data-i18n="home.qnav.framework">Framework</a>
-        <a href="/play" data-i18n="home.qnav.play">Play</a>
-        <a href="/shop/">Shop</a>
-        <a href="/pages/movies.html" data-i18n="home.qnav.movies">Movies</a>
-        <a href="/pages/resources.html" data-i18n="home.qnav.resources">Resources</a>
-        <a href="/press.html" data-i18n="home.qnav.press">Press</a>
-        <button type="button" id="quicknav-search">Search</button>
-    </div>
 
     <!-- ===== BACK TO TOP BUTTON ===== -->
     <button id="back-to-top-btn" aria-label="Back to top" title="Back to top">&#9650;</button>
@@ -2450,20 +2395,14 @@
                     }
                 });
             });
-            document.addEventListener('click', function () {
+            document.addEventListener('click', function (event) {
+                if (event.target.closest && event.target.closest('#nav-menu')) return;
                 document.querySelectorAll('#nav-menu .nav-group.open').forEach(function (group) {
                     group.classList.remove('open');
                     var label = group.querySelector('.nav-group-label');
                     if (label) label.setAttribute('aria-expanded', 'false');
                 });
             });
-            var jump = document.getElementById('quicknav-search');
-            if (jump) {
-                jump.addEventListener('click', function () {
-                    placeSearch();
-                    if (window._siteSearchTrigger) window._siteSearchTrigger.click();
-                });
-            }
         }
         function boot() {
             placeSearch();
