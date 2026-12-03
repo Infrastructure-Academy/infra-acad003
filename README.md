@@ -1,5 +1,7 @@
 # Infrastructure Academy of Artificial Intelligence (iAAi)
 
+**Read every day:** [The adopted GrokBot Blueprint promise](README-PROMISE.md) — permanent record, 3 December 2026.
+
 ## www.infrastructure-academy.com
 
 **Repository:** `Infrastructure-Academy/infra-acad003`
