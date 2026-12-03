@@ -95,7 +95,7 @@
             .hero-video-label { font-size:0.85rem; margin-top:0.3rem; }
         }
         @media(max-width:600px) {
-            .hero-caption { display:none; }
+            .hero-caption { display:block; font-size:1rem; line-height:1.4; margin-top:0.6rem; }
             .hero-wrapper { margin-bottom:0.5rem !important; }
             .header-subtitle { font-size:0.7rem !important; padding:0.2rem 0 !important; margin:0 !important; }
             .start-here-cta { margin:0.6rem auto !important; padding:0.8rem 1rem !important; }
@@ -197,7 +197,7 @@
         @media(max-width:600px) {
             /* 1. Hero: cap height */
             .hero-wrapper { margin-bottom:0.25rem !important; }
-            .hero-wrapper .hero-img { max-height:35vh; object-fit:cover; object-position:center 30%; }
+            .hero-wrapper .hero-img { max-height:none; object-fit:contain; object-position:center; }
 
             /* 2. Framework images: ALL visible on mobile — no hiding, no carousel */
             #section-framework .fw-img { display:block; margin:0.75rem auto; }
@@ -344,55 +344,179 @@
             }
         }
 
-        /* ===== MOBILE QUICK-NAV BAR ===== */
-        .mobile-quicknav {
-            display: none;
+        /* Campus path — grouped door, phone and desktop. Type stays at least 14px. */
+        #iaai-network-bar {
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
             width: 100%;
-            background: linear-gradient(180deg, #0d1f3c 0%, #0a1628 100%);
-            border-bottom: 1px solid rgba(255,215,0,0.25);
-            padding: 6px 8px;
+            height: 36px;
+            box-sizing: border-box;
+            background: #0a1628;
+            position: sticky;
+            top: 0;
+            z-index: 200001;
             overflow-x: auto;
             overflow-y: hidden;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            gap: 6px;
-            align-items: center;
-            justify-content: flex-start;
-            flex-wrap: nowrap;
-        }
-        .mobile-quicknav::-webkit-scrollbar { display: none; }
-        .mobile-quicknav a {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 5px 10px;
-            background: rgba(255,215,0,0.08);
-            border: 1px solid rgba(255,215,0,0.35);
-            border-radius: 16px;
-            color: #ffd700;
-            font-size: 0.65rem;
-            font-weight: 700;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            line-height: 1;
+            scrollbar-width: none;
+        }
+        #iaai-network-bar::-webkit-scrollbar { display: none; }
+        #iaai-network-bar > a.net-tab {
             text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            opacity: 0.75;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            flex: 1 0 auto;
+            margin: 0;
+            padding: 0 8px;
+            border-bottom: 3px solid transparent;
+            box-sizing: border-box;
             white-space: nowrap;
-            flex-shrink: 0;
-            transition: all 0.2s;
         }
-        .mobile-quicknav a:active {
-            background: rgba(255,215,0,0.25);
-            transform: scale(0.95);
+        #iaai-network-bar > a.net-tab.is-active {
+            opacity: 1;
+            border-bottom-color: #DC2626;
         }
-        .mobile-quicknav a.mqn-home {
-            background: #ffd700;
-            color: #0a1628;
+        header {
+            top: var(--campus-sticky-top, 120px) !important;
+        }
+        #nav-menu.campus-nav {
+            border-bottom: 2px solid rgba(255, 215, 0, 0.85);
+            background: #0a1628;
+        }
+        #nav-menu.campus-nav > a,
+        #nav-menu.campus-nav .nav-group-label {
+            font-size: 0.875rem;
+            line-height: 1.2;
+            padding: 0.5rem 0.8rem;
+            letter-spacing: 0.04em;
+        }
+        #nav-menu.campus-nav .nav-group-dropdown a {
+            font-size: 0.875rem;
+            line-height: 1.35;
+            white-space: normal;
+        }
+        #nav-menu.campus-nav a.campus-igo {
+            color: #ffd700;
+            font-weight: 700;
             border-color: #ffd700;
         }
-        @media(max-width:768px) {
-            .mobile-quicknav { display: flex; }
+        #nav-menu.campus-nav #site-search-trigger {
+            font-size: 0.875rem;
+            min-height: 36px;
         }
-        @media(min-width:769px) {
-            .mobile-quicknav { display: none !important; }
+        .campus-hero {
+            max-width: 1180px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0.7rem 0.7rem 0.85rem;
+            border: 1px solid rgba(212, 168, 67, 0.7);
+            border-radius: 12px;
+            background: rgba(8, 16, 32, 0.45);
+            box-shadow: inset 0 0 0 1px rgba(255, 215, 0, 0.12);
+        }
+        @media (min-width: 769px) {
+            #nav-menu.campus-nav {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                gap: 6px;
+                overflow: visible;
+                max-height: none;
+                padding: 0.5rem 0.75rem 0.6rem;
+            }
+            #nav-menu.campus-nav .nav-group:hover .nav-group-dropdown,
+            #nav-menu.campus-nav .nav-group.open .nav-group-dropdown {
+                display: block;
+            }
+        }
+        @media (max-width: 768px) {
+            #nav-menu.campus-nav {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                padding: 0;
+                gap: 6px;
+            }
+            #nav-menu.campus-nav.open {
+                max-height: 70vh;
+                overflow-x: hidden;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 0.55rem 0.6rem 0.7rem;
+            }
+            #nav-menu.campus-nav > a,
+            #nav-menu.campus-nav .nav-group,
+            #nav-menu.campus-nav .nav-group-label,
+            #nav-menu.campus-nav #site-search-trigger {
+                width: auto;
+                box-sizing: border-box;
+                flex: 0 0 auto;
+            }
+            #nav-menu.campus-nav > a,
+            #nav-menu.campus-nav .nav-group-label,
+            #nav-menu.campus-nav #site-search-trigger {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 44px;
+                font-size: 0.875rem;
+                border-radius: 4px;
+                text-align: center;
+                padding: 0.45rem 0.75rem;
+            }
+            #nav-menu.campus-nav .nav-group.open {
+                flex-basis: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+            }
+            #nav-menu.campus-nav .nav-group-dropdown {
+                position: static !important;
+                transform: none !important;
+                inset: auto !important;
+                left: auto !important;
+                right: auto !important;
+                top: auto !important;
+                bottom: auto !important;
+                min-width: 0 !important;
+                width: 100% !important;
+                max-height: 46vh !important;
+                overflow-y: auto !important;
+                margin: 0.35rem 0 0 !important;
+                border-radius: 8px !important;
+                box-shadow: none !important;
+                display: none !important;
+                background: #07111f;
+                flex-basis: 100%;
+            }
+            #nav-menu.campus-nav .nav-group.open .nav-group-dropdown {
+                display: block !important;
+            }
+            #nav-menu.campus-nav .nav-group-dropdown a {
+                font-size: 1rem;
+                padding: 0.75rem 1rem;
+                text-align: center;
+                min-height: 44px;
+                width: 100%;
+            }
         }
 
         /* ===== BACK-TO-TOP FLOATING BUTTON ===== */
@@ -483,12 +607,12 @@
 </head>
 <body>
     <!-- ═══ iAAi NETWORK BAR ═══ -->
-    <div id="iaai-network-bar" style="display:flex;align-items:center;justify-content:space-around;width:100%;height:36px;background:#0a1628;position:sticky;top:0;z-index:200001;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;">
-      <a href="https://www.infrastructure-academy.com" style="text-decoration:none;color:#fff;font-weight:700;display:flex;align-items:center;gap:4px;padding-bottom:4px;border-bottom:3px solid #DC2626;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#DC2626"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg> <span data-i18n="net.academy">ACADEMY</span></a>
-      <a href="https://app.infrastructure-academy.com/portal" style="text-decoration:none;color:#fff;display:flex;align-items:center;gap:4px;padding-bottom:4px;border-bottom:3px solid transparent;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#2563EB"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg> <span data-i18n="net.quest">QUEST</span></a>
-      <a href="/xchange/" style="text-decoration:none;color:#fff;display:flex;align-items:center;gap:4px;padding-bottom:4px;border-bottom:3px solid transparent;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#D4A843"><path d="M6 2v6l-2 2v4l2 2v6h4v-6l2-2v-4L10 8V2H6zm12 0v6l-2 2v4l2 2v6h-4v-6l-2-2v-4l2-2V2h4z"/></svg> <span data-i18n="net.xchange">XCHANGE</span></a>
-      <a href="/memorial/" style="text-decoration:none;color:#fff;display:flex;align-items:center;gap:4px;padding-bottom:4px;border-bottom:3px solid transparent;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#16A34A"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg> <span data-i18n="net.memorial">MEMORIAL</span></a>
-      <a href="/news.html" style="text-decoration:none;color:#fff;display:flex;align-items:center;gap:4px;padding-bottom:4px;border-bottom:3px solid transparent;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#06B6D4"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6z"/></svg> <span data-i18n="net.news">NEWS</span></a>
+    <div id="iaai-network-bar" aria-label="Five doors">
+      <a class="net-tab is-active" href="https://www.infrastructure-academy.com" aria-current="page"><svg width="14" height="14" viewBox="0 0 24 24" fill="#DC2626" aria-hidden="true"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg> <span data-i18n="net.academy">ACADEMY</span></a>
+      <a class="net-tab" href="https://app.infrastructure-academy.com/portal"><svg width="14" height="14" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg> <span data-i18n="net.quest">QUEST</span></a>
+      <a class="net-tab" href="/xchange/"><svg width="14" height="14" viewBox="0 0 24 24" fill="#D4A843" aria-hidden="true"><path d="M6 2v6l-2 2v4l2 2v6h4v-6l2-2v-4L10 8V2H6zm12 0v6l-2 2v4l2 2v6h-4v-6l-2-2v-4l2-2V2h4z"/></svg> <span data-i18n="net.xchange">XCHANGE</span></a>
+      <a class="net-tab" href="/memorial/"><svg width="14" height="14" viewBox="0 0 24 24" fill="#16A34A" aria-hidden="true"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg> <span data-i18n="net.memorial">MEMORIAL</span></a>
+      <a class="net-tab" href="/news.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="#06B6D4" aria-hidden="true"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6z"/></svg> <span data-i18n="net.news">NEWS</span></a>
     </div><header role="banner">
         <div class="header-content">
                         <div class="header-brand">
@@ -535,73 +659,167 @@
                 <span></span>
             </button>
         </div>
-                <nav id="nav-menu" role="navigation" aria-label="Primary navigation">
-            <a href="https://www.infrastructure-academy.com" class="active" data-i18n="nav.home">HOME</a>
-            <a href="/pages/framework.html" data-i18n="nav.framework">FRAMEWORK</a>
-            <a href="/executive-precis.html" data-i18n="nav.precis">EXEC PR&Eacute;CIS</a>
-            <a href="/pages/resources.html" data-i18n="nav.resources">RESOURCES</a>
-            <a href="/library-landing.html" data-i18n="nav.documents">LIBRARY</a>
-            <a href="/pages/about-author.html" data-i18n="nav.author">AUTHOR</a>
-            <a href="/volumes/volume1/index.html" data-i18n="nav.ep1">EP.1: PERSPECTIVE</a>
-            <a href="/volumes/volume2/index.html" data-i18n="nav.ep2">EP.2: GUIDE</a>
-            <a href="/play" data-i18n="nav.ep3">EP.3: GAME</a>
-            <a href="/pages/la-menara.html" data-i18n="nav.lamenara" style="color:#ffd700;">LA MENARA</a>
+                <nav id="nav-menu" class="campus-nav" role="navigation" aria-label="Primary navigation">
+            <a href="https://www.infrastructure-academy.com" class="active campus-home" data-i18n="nav.home">HOME</a>
+            <div class="nav-group">
+                <span class="nav-group-label" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">READ</span>
+                <div class="nav-group-dropdown">
+                    <a href="/pages/start-here.html" data-i18n="nav.starthere">START HERE</a>
+                    <a href="/volumes/volume1/index.html" data-i18n="nav.ep1">EP.1: PERSPECTIVE</a>
+                    <a href="/volumes/volume2/index.html" data-i18n="nav.ep2">EP.2: GUIDE</a>
+                    <a href="/pages/la-menara.html" data-i18n="nav.lamenara">LA MENARA</a>
+                    <a href="/executive-precis.html" data-i18n="nav.precis">EXEC PR&Eacute;CIS</a>
+                    <a href="/pages/behind-the-thesis.html" data-i18n="nav.behind">BEHIND THE THESIS</a>
+                </div>
+            </div>
+            <div class="nav-group">
+                <span class="nav-group-label" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">EXPLORE</span>
+                <div class="nav-group-dropdown">
+                    <a href="/pages/framework.html" data-i18n="nav.framework">FRAMEWORK</a>
+                    <a href="/taxonomy.html" data-i18n="nav.taxonomy">TAXONOMY</a>
+                    <a href="/civilisation-clock.html" data-i18n="nav.civclock">CIVILISATION CLOCK</a>
+                    <a href="/mobilisation-clock.html" data-i18n="nav.clock">MOBILISATION CLOCK</a>
+                    <a href="/infrastructure-olympiad.html" data-i18n="nav.olympiad">OLYMPIAD</a>
+                    <a href="/visual-odyssey.html">VISUAL ODYSSEY</a>
+                    <a href="/pages/water-power-nexus.html" data-i18n="nav.nexus">FEW NEXUS</a>
+                    <a href="/pages/sdg-matrix.html" data-i18n="nav.sdgmatrix">SDG MATRIX</a>
+                    <a href="/pages/relay-tracker.html" data-i18n="nav.relaytracker">RELAY TRACKER</a>
+                    <a href="/pages/bitpoint-marketplace.html" data-i18n="nav.marketplace">BITPOINTS MARKETPLACE</a>
+                </div>
+            </div>
+            <div class="nav-group">
+                <span class="nav-group-label" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">PEOPLE</span>
+                <div class="nav-group-dropdown">
+                    <a href="/pages/about-author.html" data-i18n="nav.author">AUTHOR</a>
+                    <a href="/pioneers.html" data-i18n="nav.pioneers">PIONEERS</a>
+                    <a href="/masters.html" data-i18n="nav.masters">MASTERS</a>
+                    <a href="/institutions.html" data-i18n="nav.institutions">INSTITUTIONS</a>
+                    <a href="/play/founders" data-i18n="nav.founders">FOUNDERS WALL</a>
+                    <a href="/pages/roster-dashboard.html" data-i18n="nav.roster">ROSTER DASHBOARD</a>
+                    <a href="/pages/observer-register.html" data-i18n="nav.observers">OBSERVER REGISTER</a>
+                    <a href="/pages/governance-architecture.html" data-i18n="nav.governance">GOVERNANCE</a>
+                </div>
+            </div>
+            <div class="nav-group">
+                <span class="nav-group-label" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">RESOURCES</span>
+                <div class="nav-group-dropdown">
+                    <a href="/library-landing.html" data-i18n="nav.documents">LIBRARY</a>
+                    <a href="/pages/resources.html" data-i18n="nav.resources">RESOURCES</a>
+                    <a href="/pages/glossary.html" data-i18n="nav.glossary">GLOSSARY</a>
+                    <a href="/vault.html" data-i18n="nav.vault">VAULT</a>
+                    <a href="/icards" data-i18n="nav.icards">iCARD REGISTER</a>
+                    <a href="/icut-gallery.html" data-i18n="nav.gallery">ICUT GALLERY</a>
+                    <a href="site.html#charter" data-i18n="nav.charter">CHARTER</a>
+                    <a href="/pages/block-summary.html" data-i18n="nav.blocks">BLOCK SUMMARY</a>
+                    <a href="/pages/analytics-dashboard.html" data-i18n="nav.analytics">ANALYTICS</a>
+                    <a href="/pages/bridge-status.html" data-i18n="nav.bridge">BRIDGE STATUS</a>
+                    <a href="/pages/sitemap.html">SITE MAP</a>
+                </div>
+            </div>
             <a href="/pages/movies.html" data-i18n="nav.movies">MOVIES</a>
-        </nav>
-                <nav id="nav-row2" role="navigation" aria-label="Secondary navigation" class="nav-row2">
-            <a href="/pages/start-here.html" data-i18n="nav.starthere">START HERE</a>
-            <a href="/mobilisation-clock.html" data-i18n="nav.clock">MOBILISATION CLOCK</a>
-            <a href="/infrastructure-olympiad.html" data-i18n="nav.olympiad">OLYMPIAD</a>
-            <a href="/pioneers.html" data-i18n="nav.pioneers">PIONEERS</a>
-            <a href="/taxonomy.html" data-i18n="nav.taxonomy">TAXONOMY</a>
-            <a href="/masters.html" data-i18n="nav.masters">MASTERS</a>
-            <a href="/institutions.html" data-i18n="nav.institutions">INSTITUTIONS</a>
-            <a href="/pages/roster-dashboard.html" data-i18n="nav.roster" style="color:#22d3ee;">ROSTER DASHBOARD</a>
-            <a href="/pages/governance-architecture.html" data-i18n="nav.governance" style="color:#ef4444;">GOVERNANCE</a>
-            <a href="/civilisation-clock.html" data-i18n="nav.civclock">CIVILISATION CLOCK</a>
-            <a href="/play/founders" data-i18n="nav.founders">FOUNDERS WALL</a>
-            <a href="site.html#charter" data-i18n="nav.charter">CHARTER</a>
-            <a href="/pages/behind-the-thesis.html" data-i18n="nav.behind">BEHIND THE THESIS</a>
-            <a href="/pages/glossary.html" data-i18n="nav.glossary">GLOSSARY</a>
-            <a href="/vault.html" data-i18n="nav.vault">VAULT</a>
-            <a href="/icut-gallery.html" data-i18n="nav.gallery">ICUT GALLERY</a>
+            <a href="/play" data-i18n="nav.ep3">PLAY</a>
+            <a href="/play/igo/" class="campus-igo" data-i18n="nav.igo">iGO</a>
             <a href="/press.html" data-i18n="nav.press">PRESS KIT</a>
-            <a href="/pages/movies.html" data-i18n="nav.movies" style="color:#ffd700;">MOVIES</a>
-            <a href="/visual-odyssey.html" style="color:#ffd700;">VISUAL ODYSSEY</a>
-            <a href="/pages/movies.html" data-i18n="nav.videos" style="color:#ffd700;">FILM CATALOGUE</a>
-            <a href="/icards" data-i18n="nav.icards" style="color:#ffd700;">iCARD REGISTER</a>
-            <a href="/play/igo/" data-i18n="nav.igo" style="color:#ffd700; font-weight:bold;">iGO</a>
-            <a href="/pages/observer-register.html" data-i18n="nav.observers" style="color:#ffd700;">OBSERVER REGISTER</a>
-            <a href="/pages/block-summary.html" data-i18n="nav.blocks" style="color:#22c55e;">BLOCK SUMMARY</a>
-            <a href="/pages/water-power-nexus.html" data-i18n="nav.nexus" style="color:#26BDE2;">FEW NEXUS</a>
-            <a href="/pages/sdg-matrix.html" data-i18n="nav.sdgmatrix" style="color:#FD6925;">SDG MATRIX</a>
-            <a href="/pages/relay-tracker.html" data-i18n="nav.relaytracker" style="color:#d97706;">RELAY TRACKER</a>
-            <a href="/pages/analytics-dashboard.html" data-i18n="nav.analytics" style="color:#60a5fa;">ANALYTICS</a>
-            <a href="/pages/bridge-status.html" data-i18n="nav.bridge" style="color:#00ff88;">BRIDGE STATUS</a>
-            <a href="/pages/sitemap.html" style="color:#999;">SITE MAP</a>
-            <a href="/pages/bitpoint-marketplace.html" data-i18n="nav.marketplace" style="color:#D4AF37;">BITPOINTS MARKETPLACE</a>
         </nav>
 
         <div class="header-subtitle" data-i18n="header.subtitle">An Infrastructure Odyssey: Episode 1 - Calories to Consciousness</div>
     </header>
 
-    <!-- ===== MOBILE QUICK-NAV BAR — always visible on mobile ===== -->
-    <div class="mobile-quicknav" id="mobile-quicknav">
-        <a href="/site.html" class="mqn-home" data-i18n="home.qnav.home">&#127968; HOME</a>
-        <a href="/pages/start-here.html" data-i18n="home.qnav.start">&#128218; START</a>
-        <a href="/volumes/volume1/index.html" data-i18n="home.qnav.read">&#128214; READ</a>
-        <a href="/pages/framework.html" data-i18n="home.qnav.framework">&#128736; FRAMEWORK</a>
-        <a href="/play" data-i18n="home.qnav.play">&#127918; PLAY</a>
-        <a href="/shop/">SHOP</a>
-        <a href="/pages/movies.html" data-i18n="home.qnav.movies">&#127916; MOVIES</a>
-        <a href="/pages/resources.html" data-i18n="home.qnav.resources">&#128194; RESOURCES</a>
-        <a href="/press.html" data-i18n="home.qnav.press">&#128240; PRESS</a>
-    </div>
-
     <!-- ===== BACK TO TOP BUTTON ===== -->
     <button id="back-to-top-btn" aria-label="Back to top" title="Back to top">&#9650;</button>
 
     <main role="main">
+
+        <!-- HERO: Book · Movie · Game — The Edutainment Triptych -->
+        <div id="section-hero"></div>
+        <div class="hero-wrapper campus-hero" style="margin-bottom:0.5rem;">
+            <div class="hero-grid">
+                <!-- PANEL 1: BOOK -->
+                <div>
+                    <img class="hero-img"
+                         src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/hero_panorama_72059c83.webp"
+                         onerror="this.onerror=null;this.src='/site-media/vendor/caPZVsNveauGgqpO.JPG';"
+                         alt="From Calories to Consciousness: An Infrastructure Odyssey - The Civilisational Relay - 12 Chapters from Fire to Human Nodes"
+                         loading="eager">
+                    <p class="hero-video-label" data-i18n="home.hero.book">&#128214; Book</p>
+                </div>
+                <!-- PANEL 2: MOVIE (Rotating: Reality Engine + Principia Tectonica) -->
+                <div>
+                    <div class="hero-video-cell" id="heroMovieCell" onclick="playMovieVideo(this)">
+                        <div class="hero-expand-btn" onclick="event.stopPropagation();goFullscreen('heroMovieCell')" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></div>
+                        <!-- Video 0: Reality Engine Trailer -->
+                        <video class="movie-rotate-video" data-movie-idx="0" preload="none" playsinline muted loop style="opacity:0;">
+                            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/reality-engine-trailer_7e837497.mp4" type="video/mp4">
+                        </video>
+                        <!-- Video 1: Principia Tectonica -->
+                        <video class="movie-rotate-video" data-movie-idx="1" preload="none" playsinline muted loop style="opacity:0;">
+                            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/PRINCIPIA-TECTONICA-V5-MEGA-MOVIE(2)_f41e7154.mp4" type="video/mp4">
+                        </video>
+                        <!-- Video 2: iGO Architecture Movie -->
+                        <video class="movie-rotate-video" data-movie-idx="2" preload="none" playsinline muted loop style="opacity:0;">
+                            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/iGO_Movie_SHARE_WITH_TEAM_16x9_7c72b3fe.mp4" type="video/mp4">
+                        </video>
+                        <!-- Poster 0: Reality Engine -->
+                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="0" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/reality_engine_poster_bd73f47b.jpg" alt="Reality Engine Trailer" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity 0.6s;">
+                        <!-- Poster 1: Principia Tectonica -->
+                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="1" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/principia_poster_a3090690.jpg" alt="Principia Tectonica" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
+                        <!-- Poster 2: iGO Architecture Movie -->
+                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="2" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/igo_architecture_poster_4d90f4a7.jpg" alt="iGO Architecture Movie" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
+                        <div class="video-play-btn"></div>
+                        <div class="hero-sound-label">
+                            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                            <span data-i18n="home.hero.tapSound">Tap for sound</span>
+                        </div>
+                        <!-- Rotation dots -->
+                        <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px;">
+                            <span class="movie-dot" data-movie-idx="0" onclick="event.stopPropagation();switchMovieVideo(0)" style="width:8px;height:8px;border-radius:50%;background:#ffd700;cursor:pointer;transition:all 0.3s;"></span>
+                            <span class="movie-dot" data-movie-idx="1" onclick="event.stopPropagation();switchMovieVideo(1)" style="width:8px;height:8px;border-radius:50%;background:rgba(255,215,0,0.35);cursor:pointer;transition:all 0.3s;"></span>
+                            <span class="movie-dot" data-movie-idx="2" onclick="event.stopPropagation();switchMovieVideo(2)" style="width:8px;height:8px;border-radius:50%;background:rgba(255,215,0,0.35);cursor:pointer;transition:all 0.3s;"></span>
+                        </div>
+                    </div>
+                    <p class="hero-video-label" data-i18n="home.hero.movie">&#127916; Movie</p>
+                    <!-- Video title label -->
+                    <p id="movieVideoLabel" data-i18n="home.media.label.reality" style="text-align:center;margin-top:0.15rem;font-size:0.8rem;color:rgba(255,215,0,0.8);font-family:'Cinzel',serif;letter-spacing:1px;min-height:1em;">Reality Engine</p>
+                    <a href="/pages/movies.html" style="display:block;text-align:center;margin-top:0.4rem;padding:0.55rem 1rem;background:linear-gradient(135deg,#ffd700,#e6b800);color:#0a1628;font-family:'Cinzel',serif;font-size:0.875rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.3s;"data-i18n="home.hero.allMovies">&#127916; All Movies</a>
+                </div>
+                <!-- PANEL 3: GAME (Rotating: iGO Trailer + Investor Companion) -->
+                <div>
+                    <div class="hero-video-cell" id="heroGameCell" onclick="playGameVideo(this)">
+                        <div class="hero-expand-btn" onclick="event.stopPropagation();goFullscreen('heroGameCell')" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></div>
+                        <!-- Video 0: iGO Trailer v7 -->
+                        <video class="game-rotate-video" data-game-idx="0" preload="none" playsinline muted loop style="opacity:0;">
+                            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/iGO_trailer_v7_6a22857c.mp4" type="video/mp4">
+                        </video>
+                        <!-- Video 1: Investor Companion (original) -->
+                        <video class="game-rotate-video" data-game-idx="1" preload="none" playsinline muted loop style="opacity:0;">
+                            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/final_investor_companion_5aa32eb1.mp4" type="video/mp4">
+                        </video>
+                        <!-- Poster 0: iGO -->
+                        <img class="hero-poster-img game-rotate-poster" data-game-idx="0" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/igo_poster_9e81af3b.jpg" alt="iGO Game Trailer" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity 0.6s;">
+                        <!-- Poster 1: Investor Companion -->
+                        <img class="hero-poster-img game-rotate-poster" data-game-idx="1" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/investor_companion_poster_7943cb02.jpg" alt="Investor Companion" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
+                        <div class="video-play-btn"></div>
+                        <div class="hero-sound-label">
+                            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                            <span data-i18n="home.hero.tapSound">Tap for sound</span>
+                        </div>
+                        <!-- Rotation dots -->
+                        <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px;">
+                            <span class="game-dot" data-game-idx="0" onclick="event.stopPropagation();switchGameVideo(0)" style="width:8px;height:8px;border-radius:50%;background:#ffd700;cursor:pointer;transition:all 0.3s;"></span>
+                            <span class="game-dot" data-game-idx="1" onclick="event.stopPropagation();switchGameVideo(1)" style="width:8px;height:8px;border-radius:50%;background:rgba(255,215,0,0.35);cursor:pointer;transition:all 0.3s;"></span>
+                        </div>
+                    </div>
+                    <p class="hero-video-label" data-i18n="home.hero.game">&#127918; Game</p>
+                    <!-- Video title label -->
+                    <p id="gameVideoLabel" data-i18n="home.media.label.igo" style="text-align:center;margin-top:0.15rem;font-size:0.8rem;color:rgba(255,215,0,0.8);font-family:'Cinzel',serif;letter-spacing:1px;min-height:1em;">iGO Trailer</p>
+                    <a href="/play/igo/" style="display:block;text-align:center;margin-top:0.4rem;padding:0.55rem 1rem;background:linear-gradient(135deg,#ffd700,#e6b800);color:#0a1628;font-family:'Cinzel',serif;font-size:0.875rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.3s;" data-i18n="home.playigo">&#9654; Play iGO</a>
+                </div>
+            </div>
+            <p class="hero-caption" data-i18n="home.hero.caption">Edutainment: Book &middot; Movie &middot; Game &mdash; The Infrastructure Odyssey Trilogy</p>
+        </div>
+
+        <section id="issued-film-rails" class="issued-film-rails" data-issued-rails="public" aria-label="Issued film rails"></section>
+
         <!-- CSE / iAAi INSTITUTIONAL BANNER -->
         <div id="cse-banner" style="width:100%; background:linear-gradient(180deg, rgba(10,22,40,0.95) 0%, rgba(15,31,58,0.9) 100%); border-bottom:2px solid rgba(255,215,0,0.4); padding:0.5rem 2rem; text-align:center;">
             <p data-i18n="home.cse.banner" style="font-size:1.15rem; line-height:1.9; color:#e8e8e8; max-width:900px; margin:0 auto; font-family:Georgia,'Times New Roman',serif;">
@@ -673,96 +891,6 @@
                 <div style="margin-top:0.55rem; font-size:0.8rem; color:#ffd700; letter-spacing:0.04em;">Open the catalogue</div>
             </a>
         </div>
-
-        <!-- HERO: Book · Movie · Game — The Edutainment Triptych -->
-        <div id="section-hero"></div>
-        <div class="hero-wrapper" style="margin-bottom:0.5rem;">
-            <div class="hero-grid">
-                <!-- PANEL 1: BOOK -->
-                <div>
-                    <img class="hero-img"
-                         src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/hero_panorama_72059c83.webp"
-                         onerror="this.onerror=null;this.src='/site-media/vendor/caPZVsNveauGgqpO.JPG';"
-                         alt="From Calories to Consciousness: An Infrastructure Odyssey - The Civilisational Relay - 12 Chapters from Fire to Human Nodes"
-                         loading="eager">
-                    <p class="hero-video-label" data-i18n="home.hero.book">&#128214; Book</p>
-                </div>
-                <!-- PANEL 2: MOVIE (Rotating: Reality Engine + Principia Tectonica) -->
-                <div>
-                    <div class="hero-video-cell" id="heroMovieCell" onclick="playMovieVideo(this)">
-                        <div class="hero-expand-btn" onclick="event.stopPropagation();goFullscreen('heroMovieCell')" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></div>
-                        <!-- Video 0: Reality Engine Trailer -->
-                        <video class="movie-rotate-video" data-movie-idx="0" preload="none" playsinline muted loop style="opacity:0;">
-                            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/reality-engine-trailer_7e837497.mp4" type="video/mp4">
-                        </video>
-                        <!-- Video 1: Principia Tectonica -->
-                        <video class="movie-rotate-video" data-movie-idx="1" preload="none" playsinline muted loop style="opacity:0;">
-                            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/PRINCIPIA-TECTONICA-V5-MEGA-MOVIE(2)_f41e7154.mp4" type="video/mp4">
-                        </video>
-                        <!-- Video 2: iGO Architecture Movie -->
-                        <video class="movie-rotate-video" data-movie-idx="2" preload="none" playsinline muted loop style="opacity:0;">
-                            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/iGO_Movie_SHARE_WITH_TEAM_16x9_7c72b3fe.mp4" type="video/mp4">
-                        </video>
-                        <!-- Poster 0: Reality Engine -->
-                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="0" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/reality_engine_poster_bd73f47b.jpg" alt="Reality Engine Trailer" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity 0.6s;">
-                        <!-- Poster 1: Principia Tectonica -->
-                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="1" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/principia_poster_a3090690.jpg" alt="Principia Tectonica" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
-                        <!-- Poster 2: iGO Architecture Movie -->
-                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="2" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/igo_architecture_poster_4d90f4a7.jpg" alt="iGO Architecture Movie" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
-                        <div class="video-play-btn"></div>
-                        <div class="hero-sound-label">
-                            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                            <span data-i18n="home.hero.tapSound">Tap for sound</span>
-                        </div>
-                        <!-- Rotation dots -->
-                        <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px;">
-                            <span class="movie-dot" data-movie-idx="0" onclick="event.stopPropagation();switchMovieVideo(0)" style="width:8px;height:8px;border-radius:50%;background:#ffd700;cursor:pointer;transition:all 0.3s;"></span>
-                            <span class="movie-dot" data-movie-idx="1" onclick="event.stopPropagation();switchMovieVideo(1)" style="width:8px;height:8px;border-radius:50%;background:rgba(255,215,0,0.35);cursor:pointer;transition:all 0.3s;"></span>
-                            <span class="movie-dot" data-movie-idx="2" onclick="event.stopPropagation();switchMovieVideo(2)" style="width:8px;height:8px;border-radius:50%;background:rgba(255,215,0,0.35);cursor:pointer;transition:all 0.3s;"></span>
-                        </div>
-                    </div>
-                    <p class="hero-video-label" data-i18n="home.hero.movie">&#127916; Movie</p>
-                    <!-- Video title label -->
-                    <p id="movieVideoLabel" data-i18n="home.media.label.reality" style="text-align:center;margin-top:0.15rem;font-size:0.55rem;color:rgba(255,215,0,0.6);font-family:'Cinzel',serif;letter-spacing:1px;min-height:1em;">Reality Engine</p>
-                    <a href="/pages/movies.html" style="display:block;text-align:center;margin-top:0.4rem;padding:0.35rem 0.8rem;background:linear-gradient(135deg,#ffd700,#e6b800);color:#0a1628;font-family:'Cinzel',serif;font-size:0.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.3s;"data-i18n="home.hero.allMovies">&#127916; All Movies</a>
-                </div>
-                <!-- PANEL 3: GAME (Rotating: iGO Trailer + Investor Companion) -->
-                <div>
-                    <div class="hero-video-cell" id="heroGameCell" onclick="playGameVideo(this)">
-                        <div class="hero-expand-btn" onclick="event.stopPropagation();goFullscreen('heroGameCell')" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></div>
-                        <!-- Video 0: iGO Trailer v7 -->
-                        <video class="game-rotate-video" data-game-idx="0" preload="none" playsinline muted loop style="opacity:0;">
-                            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/iGO_trailer_v7_6a22857c.mp4" type="video/mp4">
-                        </video>
-                        <!-- Video 1: Investor Companion (original) -->
-                        <video class="game-rotate-video" data-game-idx="1" preload="none" playsinline muted loop style="opacity:0;">
-                            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/final_investor_companion_5aa32eb1.mp4" type="video/mp4">
-                        </video>
-                        <!-- Poster 0: iGO -->
-                        <img class="hero-poster-img game-rotate-poster" data-game-idx="0" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/igo_poster_9e81af3b.jpg" alt="iGO Game Trailer" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity 0.6s;">
-                        <!-- Poster 1: Investor Companion -->
-                        <img class="hero-poster-img game-rotate-poster" data-game-idx="1" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/investor_companion_poster_7943cb02.jpg" alt="Investor Companion" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
-                        <div class="video-play-btn"></div>
-                        <div class="hero-sound-label">
-                            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                            <span data-i18n="home.hero.tapSound">Tap for sound</span>
-                        </div>
-                        <!-- Rotation dots -->
-                        <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px;">
-                            <span class="game-dot" data-game-idx="0" onclick="event.stopPropagation();switchGameVideo(0)" style="width:8px;height:8px;border-radius:50%;background:#ffd700;cursor:pointer;transition:all 0.3s;"></span>
-                            <span class="game-dot" data-game-idx="1" onclick="event.stopPropagation();switchGameVideo(1)" style="width:8px;height:8px;border-radius:50%;background:rgba(255,215,0,0.35);cursor:pointer;transition:all 0.3s;"></span>
-                        </div>
-                    </div>
-                    <p class="hero-video-label" data-i18n="home.hero.game">&#127918; Game</p>
-                    <!-- Video title label -->
-                    <p id="gameVideoLabel" data-i18n="home.media.label.igo" style="text-align:center;margin-top:0.15rem;font-size:0.55rem;color:rgba(255,215,0,0.6);font-family:'Cinzel',serif;letter-spacing:1px;min-height:1em;">iGO Trailer</p>
-                    <a href="/play/igo/" style="display:block;text-align:center;margin-top:0.4rem;padding:0.35rem 0.8rem;background:linear-gradient(135deg,#ffd700,#e6b800);color:#0a1628;font-family:'Cinzel',serif;font-size:0.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.3s;" data-i18n="home.playigo">&#9654; Play iGO</a>
-                </div>
-            </div>
-            <p class="hero-caption" data-i18n="home.hero.caption">Edutainment: Book &middot; Movie &middot; Game &mdash; The Infrastructure Odyssey Trilogy</p>
-        </div>
-
-        <section id="issued-film-rails" class="issued-film-rails" data-issued-rails="public" aria-label="Issued film rails"></section>
 
         <!-- ═══ TRE ELEVATED CTA — Primary Revenue Driver ═══ -->
         <div style="max-width:900px; margin:0.8rem auto 0.5rem; padding:0.7rem 1.2rem; background:linear-gradient(135deg, rgba(37,99,235,0.15), rgba(37,99,235,0.05)); border:2px solid rgba(37,99,235,0.5); border-radius:8px; text-align:center; position:relative; overflow:hidden;">
@@ -2224,7 +2352,79 @@
     });
     </script>
 <script src="/js/site-search.js?v=20260603a"></script>
-    <script src="/js/nav-optimise.js?v=20261119b"></script>
+<script>
+    (function () {
+        function placeSearch() {
+            var nav = document.getElementById('nav-menu');
+            if (!nav || !window._siteSearchTrigger) return;
+            if (!nav.contains(window._siteSearchTrigger)) nav.appendChild(window._siteSearchTrigger);
+        }
+        function stickCampusHeader() {
+            var bar = document.getElementById('iaai-network-bar');
+            var banner = document.getElementById('iaai-press-play-banner');
+            if (!bar) return;
+            var top = bar.offsetHeight + (banner ? banner.offsetHeight : 0);
+            document.documentElement.style.setProperty('--campus-sticky-top', top + 'px');
+        }
+        function markHome() {
+            var path = window.location.pathname;
+            var home = document.querySelector('#nav-menu a.campus-home');
+            var here = path === '/' || path === '/index.html' || path === '/site.html' || /\/site\.html$/.test(path) || /\/index\.html$/.test(path);
+            if (home && here) home.classList.add('active');
+        }
+        function setGroups() {
+            var labels = document.querySelectorAll('#nav-menu .nav-group-label');
+            labels.forEach(function (label) {
+                label.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var parent = label.parentElement;
+                    document.querySelectorAll('#nav-menu .nav-group.open').forEach(function (group) {
+                        if (group !== parent) {
+                            group.classList.remove('open');
+                            var other = group.querySelector('.nav-group-label');
+                            if (other) other.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    var open = parent.classList.toggle('open');
+                    label.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+                label.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        label.click();
+                    }
+                });
+            });
+            document.addEventListener('click', function (event) {
+                if (event.target.closest && event.target.closest('#nav-menu')) return;
+                document.querySelectorAll('#nav-menu .nav-group.open').forEach(function (group) {
+                    group.classList.remove('open');
+                    var label = group.querySelector('.nav-group-label');
+                    if (label) label.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+        function boot() {
+            placeSearch();
+            markHome();
+            setGroups();
+            stickCampusHeader();
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+        else boot();
+        document.addEventListener('DOMContentLoaded', function () {
+            placeSearch();
+            markHome();
+            stickCampusHeader();
+        });
+        window.addEventListener('resize', stickCampusHeader);
+        var stickTries = 0;
+        var stickTimer = setInterval(function () {
+            stickCampusHeader();
+            if (document.getElementById('iaai-press-play-banner') || ++stickTries > 20) clearInterval(stickTimer);
+        }, 100);
+    })();
+    </script>
 
     <!-- WHAT'S NEW TOAST NOTIFICATION -->
     <div id="whats-new-toast" style="display:none; position:fixed; bottom:24px; left:24px; z-index:9999; max-width:360px; background:linear-gradient(135deg,#0f1f35,#0a1628); border:1px solid rgba(255,215,0,0.4); border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,0.6); overflow:hidden; animation:slideInToast 0.4s ease-out;">
