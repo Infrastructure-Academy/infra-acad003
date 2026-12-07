@@ -79,6 +79,10 @@
       "  outline: 2px solid #f0d78c;",
       "  outline-offset: -2px;",
       "}",
+      "#iaai-press-play-banner.iaai-press-play-after-legal {",
+      "  position: static;",
+      "  top: auto;",
+      "}",
       "body.iaai-press-play-rowfix {",
       "  flex-direction: column;",
       "  align-items: center;",
@@ -153,6 +157,13 @@
     ensureCss();
     var bar = document.getElementById("iaai-network-bar");
     var band = banner();
+    var legal = document.getElementById("legal-first-face");
+    if (legal) {
+      if (bar && !bar.querySelector(".iaai-press-play-mark")) bar.appendChild(markLink());
+      legal.insertAdjacentElement("afterend", band);
+      band.classList.add("iaai-press-play-after-legal");
+      return;
+    }
     if (bar) {
       if (!bar.querySelector(".iaai-press-play-mark")) bar.appendChild(markLink());
       bar.insertAdjacentElement("afterend", band);
