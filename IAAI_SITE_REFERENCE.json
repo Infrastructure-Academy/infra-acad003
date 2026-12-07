@@ -223,6 +223,10 @@
     {
       "time": "2026-11-30T19:30+08:00",
       "note": "This change places the 29 March 2026 Gutenberg first lock of La Menara (The Complete Compendium, v27.2, 297 letter pages, 21,026,905 bytes, created 29 March 2026 at 20:20:42 Hong Kong time, SHA256 0a912419e77fd81b418e74bd50333dc50a6f83c5c4ff49d91fcf41b5953d2875) alongside the earlier public cuts. File docs/site-media/assets/La_Menara_The_Remarkable_Relays_Complete_Compendium_v27.2_29_March_2026.pdf. Library, the La Menara timeline, and the La Menara series page each offer it as an additional labelled download. The February Volume 1 PDF, the DOCX (v19) button, the 28 March 254-page manuscript, and the 27 March 108-page cut stay in place with their hrefs unchanged. Volume 1 card-stats now read 126 pages, 25 February 2026, for the live Volume 1 PDF. Homepage, DPM page, and Press page were not edited."
+    },
+    {
+      "time": "2026-12-07T17:40+08:00",
+      "note": "Xchange door only, branch cursor/xchange-door-pay-to-play-6488, not merged, live host not overwritten. Visible Donate links to /donate.html. Pay to play links to /pages/stripe-live-payment.html and says enrolment is not yet open and no payment can be started. Sign in omitted: public account paths 404. Kit Prepay links unchanged. Exchange, Shop, enrolment pages, Library, and the landing were not recut. v68 legal-record host not overwritten."
     }
   ],
   "things_i_keep_rediscovering": {

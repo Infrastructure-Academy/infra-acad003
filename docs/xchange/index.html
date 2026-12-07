@@ -189,10 +189,53 @@
       text-decoration: none;
     }
     a.prepay:hover { background: #fff; }
-    a.prepay:focus-visible, button.interest-pick:focus-visible, .ages a:focus-visible, #interest-form button:focus-visible {
+    a.prepay:focus-visible, button.interest-pick:focus-visible, .ages a:focus-visible, #interest-form button:focus-visible, .door-action:focus-visible {
       outline: 2px solid #fff;
       outline-offset: 2px;
     }
+    .free-entry {
+      text-align: center;
+      margin: 0 auto 0.75rem;
+      max-width: 36rem;
+      color: rgba(255,255,255,0.82);
+    }
+    .door-actions {
+      display: grid;
+      gap: 0.65rem;
+      margin: 0 0 1rem;
+    }
+    .door-action {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.25rem;
+      box-sizing: border-box;
+      min-height: 48px;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      text-decoration: none;
+      background: #ffd700;
+      color: #0a1628;
+    }
+    .door-action.donate {
+      background: transparent;
+      color: #ffd700;
+      border: 2px solid #ffd700;
+    }
+    .door-label {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .door-detail {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: #0a1628;
+    }
+    .door-action.donate .door-detail {
+      color: rgba(255,255,255,0.82);
+    }
+    .door-action:hover { background: #fff; }
+    .door-action.donate:hover { background: rgba(255,215,0,0.12); }
     button.interest-pick, #interest-form button[type="submit"] {
       font-family: Georgia, 'Times New Roman', serif;
       background: transparent;
@@ -299,6 +342,17 @@
 
   <main>
     <h1>Xchange</h1>
+    <p class="free-entry">Teaching and play stay free to enter.</p>
+    <nav class="door-actions" aria-label="Pay to play and donate">
+      <a class="door-action" href="/pages/stripe-live-payment.html">
+        <span class="door-label">Pay to play</span>
+        <span class="door-detail">Library enrolment: Player USD 9.99 and Scholar USD 29.99. Enrolment is not yet open. No payment can be started from that page today.</span>
+      </a>
+      <a class="door-action donate" href="/donate.html">
+        <span class="door-label">Donate</span>
+        <span class="door-detail">Support the Academy from USD 1. A donation is support, not a kit sale.</span>
+      </a>
+    </nav>
     <p class="lede">One ladder, three ages. The items shown are available to pre-order.</p>
     <figure class="family">
       <img src="/shop/art/igo-dice-family-gold.jpg" width="1168" height="500" alt="Gold spinner, D6, D8, D10, D12 and D20 on navy. Official family art. Each kit card names its own die." fetchpriority="high">
