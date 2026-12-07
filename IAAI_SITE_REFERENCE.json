@@ -223,6 +223,10 @@
     {
       "time": "2026-11-30T19:30+08:00",
       "note": "This change places the 29 March 2026 Gutenberg first lock of La Menara (The Complete Compendium, v27.2, 297 letter pages, 21,026,905 bytes, created 29 March 2026 at 20:20:42 Hong Kong time, SHA256 0a912419e77fd81b418e74bd50333dc50a6f83c5c4ff49d91fcf41b5953d2875) alongside the earlier public cuts. File docs/site-media/assets/La_Menara_The_Remarkable_Relays_Complete_Compendium_v27.2_29_March_2026.pdf. Library, the La Menara timeline, and the La Menara series page each offer it as an additional labelled download. The February Volume 1 PDF, the DOCX (v19) button, the 28 March 254-page manuscript, and the 27 March 108-page cut stay in place with their hrefs unchanged. Volume 1 card-stats now read 126 pages, 25 February 2026, for the live Volume 1 PDF. Homepage, DPM page, and Press page were not edited."
+    },
+    {
+      "time": "2026-12-07T20:10+08:00",
+      "note": "Legal five-door restore prepared on cursor/legal-five-door-faces-ee02. Not merged. Not deployed. Live host unchanged. Academy first face is the mission opening, with Press Play, the book and the film beneath it. Memorial /memorial/ opens on Guardian of the Planet, then the Opus folder grid, then records, then Grateful Partners. Current canon golden Excel placed at docs/teaching-cse/GE-ISI_Master_v31_draft_lessons_register_LL049-LL058_graph_LL052-055_07Dec26.xlsx, SHA256 32bdc2971853da4a6bdffefee843c834889c78eb5dc1a8ae3ffbad74f7299938, linked from /memorial/ and /pages/turing-paper.html. Golden Excel v24 and ISI Golden Database v2 left unamended. PRs 24, 31, 40, 41 and 42 not used."
     }
   ],
   "things_i_keep_rediscovering": {

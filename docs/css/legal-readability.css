@@ -1,0 +1,248 @@
+/* Official-door type floor.
+   Required labels stay at least 1rem so a phone can be read without pinch-zoom.
+   Loaded after the page styles so it wins over the mobile compaction. */
+
+html { font-size: 100%; }
+
+#iaai-network-bar {
+  height: auto !important;
+  min-height: 3rem;
+  font-size: 1rem !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.02em !important;
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  align-items: stretch !important;
+}
+
+#iaai-network-bar > a,
+#iaai-network-bar a,
+#iaai-network-bar span {
+  font-size: 1rem !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.02em !important;
+}
+
+#iaai-network-bar > a,
+#iaai-network-bar > a.net-tab {
+  white-space: normal !important;
+  padding: 0.55rem 0.45rem !important;
+  min-height: 2.75rem;
+}
+
+.header-title,
+.header-tagline,
+#nav-menu.campus-nav > a,
+#nav-menu.campus-nav .nav-group-label,
+#nav-menu.campus-nav .nav-group-dropdown a,
+#nav-menu a,
+nav a,
+.lang-current,
+.game-cta .cta-title,
+.game-cta .cta-sub,
+#cse-banner p,
+#legal-first-face,
+#legal-first-face p,
+#legal-first-face a,
+#legal-first-face li,
+#legal-first-face h2,
+#legal-whats-new,
+#legal-whats-new p,
+#legal-whats-new a,
+#legal-whats-new li {
+  font-size: 1rem;
+}
+
+@media (max-width: 800px) {
+  #legal-first-face { margin-top: 2.75rem !important; }
+
+  nav.legal-doors {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0.4rem 0 0.2rem !important;
+    position: relative;
+    z-index: 1;
+  }
+
+  nav.legal-doors a {
+    width: auto !important;
+    display: inline-flex !important;
+    font-size: 1.05rem !important;
+    border: 0 !important;
+    white-space: normal !important;
+  }
+
+  .header-title {
+    font-size: 1rem !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    max-width: none !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+  }
+
+  .header-tagline {
+    font-size: 1rem !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    max-width: none !important;
+    display: block !important;
+  }
+
+  #nav-menu.campus-nav > a,
+  #nav-menu.campus-nav .nav-group-label,
+  #nav-menu.campus-nav .nav-group-dropdown a,
+  nav a {
+    font-size: 1rem !important;
+  }
+
+  .lang-current { font-size: 1rem !important; }
+
+  #cse-banner { padding: 1rem 1rem !important; }
+  #cse-banner p { font-size: 1.15rem !important; line-height: 1.55 !important; }
+
+  .game-cta .cta-title { font-size: 1.05rem !important; letter-spacing: 0.04em !important; }
+  .game-cta .cta-sub { font-size: 1rem !important; }
+
+  #section-book h1,
+  #section-book > p,
+  #section-media h3,
+  #section-media .video-card h4,
+  #section-media > p,
+  #section-knowledge h2,
+  #section-knowledge > p,
+  #section-framework > p,
+  #section-share p,
+  #section-share a,
+  .edu-header .edu-h-title,
+  .edu-header .edu-h-sub,
+  .edu-detail-inner .edu-facts,
+  #whats-new-toast,
+  #whats-new-toast a,
+  #whats-new-items,
+  #whats-new-items div {
+    font-size: 1rem !important;
+  }
+
+  #whats-new-toast #whats-new-items { display: block !important; }
+
+  #iaai-press-play-banner {
+    position: static !important;
+    top: auto !important;
+    font-size: 1.125rem !important;
+  }
+
+  .family figcaption,
+  .kit-visual figcaption,
+  .kit-copy .meta,
+  .kit-copy .tagline,
+  .ages em,
+  article .meta {
+    font-size: 1rem !important;
+  }
+}
+
+#legal-first-face {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 0.25rem;
+  text-align: center;
+}
+
+.legal-doors {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0.35rem 0 1rem;
+  max-height: none;
+  overflow: visible;
+  height: auto;
+  width: auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.legal-doors a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: #ffd700;
+  color: #0a1628 !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.legal-doors a[aria-current="page"] {
+  outline: 2px solid #fff;
+}
+
+.legal-memorial-link {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 1.05rem;
+}
+
+.legal-memorial-link a {
+  color: #ffd700;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+#legal-whats-new {
+  text-align: left;
+  max-width: 40rem;
+  margin: 0.4rem auto 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  border-radius: 10px;
+  background: rgba(15, 31, 58, 0.92);
+}
+
+#legal-whats-new h2 {
+  margin: 0 0 0.6rem;
+  color: #ffd700;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem !important;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+}
+
+#legal-whats-new ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+#legal-whats-new li {
+  margin: 0.4rem 0;
+  font-size: 1.05rem !important;
+  line-height: 1.45;
+  color: #f3f0e6;
+}
+
+#legal-whats-new a { color: #ffd700; font-size: 1.05rem !important; }
+
+.hero-wrapper a,
+.hero-video-label,
+#movieVideoLabel,
+#gameVideoLabel,
+.hero-caption,
+.game-cta .cta-title,
+.game-cta .cta-sub {
+  font-size: 1rem !important;
+}
