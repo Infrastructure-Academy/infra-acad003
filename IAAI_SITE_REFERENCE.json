@@ -231,6 +231,10 @@
     {
       "time": "2026-12-07T21:00+08:00",
       "note": "Memorial folder papers prepared on cursor/memorial-folder-papers-ee02 from main at b4e5ee9. Not merged. Legal Memorial landing order left in place. ELE paper, ELE executive summary, Human Quotient outline, and Modus Tecton II placed on official paths. Counterforce papers, Part 4 deck, ISI plate, and master equations register linked from existing official files and not amended. Canon Excel, Golden Excel v24, and ISI Golden Database v2 not amended. CSE quick start, formulae database, and VAL-001 named in the harvest but not placed. Several folder doors honestly record that no discrete paper was found."
+    },
+    {
+      "time": "2026-12-07T21:15+08:00",
+      "note": "Same branch cursor/memorial-folder-papers-ee02, pull request 44, not merged. Copied original harvest bytes for the CSE quick start guide, the formulae database, VAL-001, and the CSE master teaching workbook onto /memorial-records/. Checksums rematched. Linked the first two from /cse/ and VAL-001 from /vault/. Canon Excel, Golden Excel v24, ISI Golden Database v2, and the legal Memorial landing were not amended."
     }
   ],
   "things_i_keep_rediscovering": {
