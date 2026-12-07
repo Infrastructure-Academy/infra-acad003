@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2V0JTTFM97"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2V0JTTFM97');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grateful Partners</title>
@@ -108,11 +116,84 @@ a { color: var(--gold-bright); }
   font-size: 1.05rem;
 }
 .academy { display: inline-block; margin-top: 0.8rem; }
+.door {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: #081422;
+}
+.door-note, .door-hint, .pay-status {
+  margin: 0;
+  color: var(--silver);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.door-note { margin-bottom: 0.75rem; }
+.door-actions, .door-pay { display: flex; flex-direction: column; gap: 0.5rem; }
+.door-pay {
+  margin: 0;
+  padding: 0.65rem;
+  border: 1px solid rgba(212, 168, 67, 0.28);
+  border-radius: 0.35rem;
+}
+.door-label {
+  margin: 0;
+  color: var(--gold);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.door-link, .door-pay button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--gold-bright);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.door-link:hover, .door-link:focus, .door-pay button:hover, .door-pay button:focus {
+  color: var(--navy);
+  background: var(--gold-bright);
+}
+.door-pay button:disabled { opacity: 0.6; cursor: wait; }
+.pay-status { margin-top: 0.7rem; min-height: 1.3em; }
 </style>
   <script src="/js/press-play.js?v=20261120a" defer></script>
 </head>
 <body>
 <div class="wrap">
+<nav class="door" aria-label="Sign in, pay to play, and donate">
+<p class="door-note">Play stays free to enter. Playing and learning stay the intention.</p>
+<div class="door-actions">
+<a class="door-link" id="sign-in" href="https://manus.im/app-auth?appId=kUQZAex2uPvgKcHnt7bmh3&amp;redirectUri=https%3A%2F%2Finfra-acad-kuqzaex2.manus.space%2Fapi%2Foauth%2Fcallback&amp;state=aHR0cHM6Ly9pbmZyYS1hY2FkLWt1cXphZXgyLm1hbnVzLnNwYWNlL2FwaS9vYXV0aC9jYWxsYmFjaw%3D%3D&amp;type=signIn">Sign in</a>
+<div class="door-pay">
+<p class="door-label">Pay to play</p>
+<p class="door-hint">Library enrolment. Player $9.99 a month. Scholar $29.99 a month.</p>
+<button type="button" data-tier="player">Player $9.99</button>
+<button type="button" data-tier="scholar">Scholar $29.99</button>
+</div>
+<a class="door-link" href="/donate.html">Donate</a>
+</div>
+<p class="pay-status" id="pay-status" role="status"></p>
+</nav>
 <main>
 <p class="kicker">GRATEFUL PARTNERS</p>
 <p class="subtitle">The tools that built the tool</p>
@@ -270,5 +351,53 @@ a { color: var(--gold-bright); }
 <a class="academy" href="https://infrastructure-academy.com" target="_blank" rel="noopener noreferrer">Infrastructure Academy — An Infrastructure Odyssey</a>
 </footer>
 </div>
+<script>
+(function () {
+  var PAYMENT_API_ORIGIN = "https://infra-acad-kuqzaex2.manus.space";
+  var statusEl = document.getElementById("pay-status");
+
+  function setStatus(text) {
+    if (statusEl) statusEl.textContent = text;
+  }
+
+  function checkoutUrlFrom(data) {
+    return data && data.result && data.result.data && data.result.data.json && data.result.data.json.checkoutUrl;
+  }
+
+  async function startEnrolment(tier, button) {
+    button.disabled = true;
+    setStatus("Opening the library enrolment checkout.");
+    try {
+      var response = await fetch(PAYMENT_API_ORIGIN + "/api/trpc/checkout.createLibraryCheckout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ json: { tier: tier, origin: window.location.origin } })
+      });
+      if (response.status === 401) {
+        setStatus("Sign in to open the library enrolment checkout.");
+        window.location.assign(document.getElementById("sign-in").href);
+        return;
+      }
+      var data = await response.json();
+      var checkoutUrl = checkoutUrlFrom(data);
+      if (checkoutUrl) {
+        window.location.assign(checkoutUrl);
+        return;
+      }
+      setStatus("The library checkout did not return a payment link. No charge was started.");
+    } catch (err) {
+      setStatus("The library checkout could not be reached. No charge was started.");
+    }
+    button.disabled = false;
+  }
+
+  document.querySelectorAll(".door-pay button[data-tier]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      startEnrolment(button.getAttribute("data-tier"), button);
+    });
+  });
+})();
+</script>
 </body>
 </html>
