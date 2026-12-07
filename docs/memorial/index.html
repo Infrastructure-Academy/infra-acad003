@@ -15,11 +15,45 @@
   <a href="/memorial/" aria-current="page">Memorial</a>
   <a href="/news.html">News</a>
 </nav>
+<header class="clockbar" aria-label="Memorial clocks">
+  <div class="clockbar-row">
+    <div class="clock">
+      <span class="lbl">HKT</span>
+      <time id="clock-hkt">02:33:08</time>
+    </div>
+    <div class="clock">
+      <span class="lbl">Block</span>
+      <span class="val">1102</span>
+      <span class="day">D377</span>
+    </div>
+    <div class="clock">
+      <span class="lbl">Launch</span>
+      <span class="badge complete">Complete</span>
+    </div>
+    <div class="clock">
+      <span class="lbl">Elapsed</span>
+      <time id="clock-elapsed">+249d 02h 33m 08s</time>
+    </div>
+    <div class="clock">
+      <span class="lbl">D100</span>
+      <span class="meter" aria-hidden="true"><i><b></b></i></span>
+      <span class="val">100/100</span>
+    </div>
+    <div class="clock">
+      <span class="lbl">Sigtel</span>
+      <span class="badge active">Active</span>
+    </div>
+  </div>
+  <p class="clockbar-origin">
+    <span class="lbl">Ventral origin</span>
+    <time id="clock-ventral">260.01:02:08</time>
+    <span class="lbl">DSC</span>
+  </p>
+</header>
 
 <main>
 <section class="hero" id="guardian">
   <div class="hero-inner">
-    <p class="held">Block 1102 · Launch complete · Sigtel · Held legal clock, not recalculated</p>
     <p class="lede">Infrastructure survives when remembrance exceeds resistance. Civilisational Systems Engineering (CSE) quantifies this through the ISI equation. The Infrastructure Academy of Artificial Intelligence (iAAi) engineers the solution — 42 equations, 12 Relays, 12,000 generations of human progress, open to all.</p>
     <hr class="rule">
     <p class="tested">The line isn’t safe until the line is tested.</p>
@@ -234,5 +268,68 @@
   </div>
 </section>
 </main>
+<script>
+(function () {
+  // Confirmed readings, 17 November 2026, 02:33:08 Hong Kong time.
+  // HKT is live Hong Kong time. Elapsed and ventral origin advance from
+  // these readings. Block 1102, D377, and the status fields stay fixed.
+  var originAt = Date.parse("2026-11-17T02:33:08+08:00");
+  var originElapsed = 249 * 86400 + 2 * 3600 + 33 * 60 + 8;
+  var originVentral = 260 * 86400 + 1 * 3600 + 2 * 60 + 8;
+  var hktEl = document.getElementById("clock-hkt");
+  var elapsedEl = document.getElementById("clock-elapsed");
+  var ventralEl = document.getElementById("clock-ventral");
+  if (!hktEl || !elapsedEl || !ventralEl || isNaN(originAt)) return;
+
+  function pad(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function split(total) {
+    var days = Math.floor(total / 86400);
+    var rem = total % 86400;
+    var hours = Math.floor(rem / 3600);
+    rem = rem % 3600;
+    var minutes = Math.floor(rem / 60);
+    var seconds = rem % 60;
+    return { days: days, hours: hours, minutes: minutes, seconds: seconds };
+  }
+
+  function hongKongTime(now) {
+    var parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Hong_Kong",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(now);
+    var h = "00";
+    var m = "00";
+    var s = "00";
+    var i;
+    for (i = 0; i < parts.length; i++) {
+      if (parts[i].type === "hour") h = parts[i].value;
+      if (parts[i].type === "minute") m = parts[i].value;
+      if (parts[i].type === "second") s = parts[i].value;
+    }
+    if (h === "24") h = "00";
+    return h + ":" + m + ":" + s;
+  }
+
+  function paint() {
+    var now = Date.now();
+    var advance = Math.floor((now - originAt) / 1000);
+    if (advance < 0) advance = 0;
+    var elapsed = split(originElapsed + advance);
+    var ventral = split(originVentral + advance);
+    hktEl.textContent = hongKongTime(new Date(now));
+    elapsedEl.textContent = "+" + elapsed.days + "d " + pad(elapsed.hours) + "h " + pad(elapsed.minutes) + "m " + pad(elapsed.seconds) + "s";
+    ventralEl.textContent = ventral.days + "." + pad(ventral.hours) + ":" + pad(ventral.minutes) + ":" + pad(ventral.seconds);
+  }
+
+  paint();
+  setInterval(paint, 1000);
+})();
+</script>
 </body>
 </html>
