@@ -267,9 +267,45 @@ h2 { font-size: clamp(1.45rem, 3vw, 2.2rem); margin: 0.2rem 0 0.6rem; }
 
 .back { text-align: center; margin: 0.5rem 0 1rem; }
 
-.folder-page { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-
-.folder-page h1 { text-align: left; text-transform: none; letter-spacing: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.folder-page {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: #fff;
+  font-family: "Liberation Sans", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.folder-page h1 {
+  font-family: "Liberation Sans", Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #fff;
+  line-height: 1.25;
+}
+.folder-page h2 {
+  font-family: "Liberation Sans", Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #fff;
+  line-height: 1.3;
+}
+.folder-page p,
+.folder-page li,
+.folder-page a,
+.folder-page .kicker,
+.folder-page .note {
+  font-family: "Liberation Sans", Arial, sans-serif;
+  font-size: 20px;
+  text-align: left;
+}
+.folder-page .kicker { letter-spacing: 0.08em; }
 
 .folder-page .kicker, .folder-page p { text-align: left; }
 
