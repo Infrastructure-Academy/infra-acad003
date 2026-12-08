@@ -31,7 +31,7 @@
     footer { max-width:42rem; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:0.95rem; }
     .door-controls { display:flex; flex-direction:column; gap:12px; margin:0 0 28px; }
     .door-control { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
-    .door-control-link { display:inline-flex; align-items:center; max-width:100%; min-height:44px; padding:8px 14px; border-radius:8px; border:1px solid var(--accent); background:#083344; color:#fff; text-decoration:none; font-size:1.05rem; font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
+    .door-control-link { display:inline-flex; align-items:center; max-width:100%; min-height:44px; padding:8px 14px; border-radius:8px; border:1px solid var(--accent); background:#083344; color:#fff; text-decoration:none; font-size:1.05rem; font-weight:600; line-height:1.3; white-space:normal; overflow-wrap:break-word; }
     .door-control-link:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
     .door-control-note { margin:10px 0 0; color:var(--text); font-size:1rem; line-height:1.5; }
   </style>
@@ -51,18 +51,18 @@
     <h1>Chart Room — News</h1>
     <p class="sub">Public news and dated briefings a visitor can use. Not an internal project board. Play stays free.</p>
 
-    <section class="door-controls" aria-label="Sign in, Pay to play, and Donate">
+    <section class="door-controls" aria-label="Download Explore Decide, Donate, and Sign in">
       <div class="door-control">
-        <a class="door-control-link" href="#sign-in-note">Sign in</a>
-        <p class="door-control-note" id="sign-in-note">Sign-in is not yet available.</p>
-      </div>
-      <div class="door-control">
-        <a class="door-control-link" href="/library.html">Pay to play</a>
-        <p class="door-control-note">Not yet open. No payment is taken. The Library states that enrolment is not yet open and no payment is taken.</p>
+        <a class="door-control-link" href="https://app.infrastructure-academy.com/">Download Explore Decide</a>
+        <p class="door-control-note">Free play first. Opens the Quest door. No payment is taken.</p>
       </div>
       <div class="door-control">
         <a class="door-control-link" href="/donate.html">Donate</a>
         <p class="door-control-note">Opens the existing Donate page on this host.</p>
+      </div>
+      <div class="door-control">
+        <a class="door-control-link" href="#sign-in-note">Sign in</a>
+        <p class="door-control-note" id="sign-in-note">Sign-in is not yet available.</p>
       </div>
     </section>
 
