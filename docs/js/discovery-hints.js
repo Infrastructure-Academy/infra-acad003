@@ -88,16 +88,16 @@
       + '<div style="display:flex;flex-direction:column;gap:0.8rem;width:100%;max-width:320px;">'
       + '<div style="display:flex;align-items:center;gap:0.8rem;padding:0.7rem;border:1px solid rgba(255,215,0,0.3);border-radius:8px;background:rgba(10,22,40,0.6);">'
       + '<span style="font-size:1.5rem;">☰</span>'
-      + '<div><p style="color:#ffd700;font-size:0.85rem;font-weight:bold;">MENU</p><p style="color:rgba(255,255,255,0.5);font-size:0.7rem;">Top-right — all sections & pages</p></div></div>'
+      + '<div><p style="color:#ffd700;font-size:1rem;font-weight:bold;">MENU</p><p style="color:rgba(255,255,255,0.85);font-size:1rem;">Top-right — all sections and pages</p></div></div>'
       + '<div style="display:flex;align-items:center;gap:0.8rem;padding:0.7rem;border:1px solid rgba(255,215,0,0.3);border-radius:8px;background:rgba(10,22,40,0.6);">'
       + '<span style="font-size:1.5rem;">←→</span>'
-      + '<div><p style="color:#ffd700;font-size:0.85rem;font-weight:bold;">SWIPE</p><p style="color:rgba(255,255,255,0.5);font-size:0.7rem;">Horizontal carousels — swipe to explore</p></div></div>'
+      + '<div><p style="color:#ffd700;font-size:1rem;font-weight:bold;">SWIPE</p><p style="color:rgba(255,255,255,0.85);font-size:1rem;">Horizontal carousels — swipe to explore</p></div></div>'
       + '<div style="display:flex;align-items:center;gap:0.8rem;padding:0.7rem;border:1px solid rgba(255,215,0,0.3);border-radius:8px;background:rgba(10,22,40,0.6);">'
       + '<span style="font-size:1.5rem;">▼▲</span>'
-      + '<div><p style="color:#ffd700;font-size:0.85rem;font-weight:bold;">SCROLL NAV</p><p style="color:rgba(255,255,255,0.5);font-size:0.7rem;">Right edge — jump between sections</p></div></div>'
+      + '<div><p style="color:#ffd700;font-size:1rem;font-weight:bold;">SCROLL NAV</p><p style="color:rgba(255,255,255,0.85);font-size:1rem;">Right edge — jump between sections</p></div></div>'
       + '</div>'
-      + '<button id="skip-tour-btn" style="margin-top:0.5rem;padding:0.5rem 1.5rem;border:1px solid rgba(255,215,0,0.5);border-radius:4px;background:transparent;color:#ffd700;font-family:var(--font-heading,Georgia,serif);font-size:0.8rem;letter-spacing:0.15em;cursor:pointer;">SKIP TOUR</button>'
-      + '<p style="color:rgba(255,255,255,0.3);font-size:0.7rem;margin-top:0.3rem;">or tap anywhere to continue</p>';
+      + '<button id="skip-tour-btn" style="margin-top:0.5rem;padding:0.7rem 1.5rem;border:1px solid rgba(255,215,0,0.5);border-radius:4px;background:transparent;color:#ffd700;font-family:var(--font-heading,Georgia,serif);font-size:1rem;letter-spacing:0.08em;cursor:pointer;">SKIP TOUR</button>'
+      + '<p style="color:rgba(255,255,255,0.85);font-size:1rem;margin-top:0.3rem;">or tap anywhere to continue</p>';
     document.body.appendChild(overlay);
     // Fade in
     requestAnimationFrame(function() { overlay.style.opacity = '1'; });

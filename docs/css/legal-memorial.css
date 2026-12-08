@@ -1,0 +1,509 @@
+/* Legal Memorial door. Type is at least 1rem on phone and laptop. */
+
+:root {
+  --navy: #0b1a33;
+  --ink: #f4efe4;
+  --gold: #e8c55a;
+  --gold-deep: #d4a843;
+  --silver: #d5dced;
+  --line: rgba(232, 197, 90, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+a { color: var(--gold); }
+
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  padding: 0.7rem 0.75rem;
+  background: #07101f;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+}
+
+.doors a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.2rem;
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.doors a[aria-current="page"] {
+  color: var(--gold);
+  border-bottom: 3px solid #16a34a;
+}
+
+.clockbar {
+  background: #06101c;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0.85rem 0.65rem;
+  font-family: "Liberation Sans", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.clockbar-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 0.85rem;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  min-width: 0;
+}
+
+.clockbar .lbl {
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9aabc4;
+}
+
+.clockbar time,
+.clockbar .val {
+  font-size: 1.125rem;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+@media (max-width: 23rem) {
+  .clockbar-row .clock:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+}
+
+.clockbar .day {
+  font-size: 1rem;
+  color: #9aabc4;
+  letter-spacing: 0.04em;
+}
+
+.clockbar .badge {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid;
+  line-height: 1.3;
+}
+
+.clockbar .badge.complete {
+  color: #b7e7c8;
+  border-color: rgba(120, 190, 140, 0.85);
+}
+
+.clockbar .badge.active {
+  color: #f0b2a6;
+  border-color: rgba(196, 110, 98, 0.85);
+}
+
+.clockbar .meter {
+  display: inline-flex;
+  align-items: center;
+}
+
+.clockbar .meter i {
+  display: block;
+  width: 4.5rem;
+  height: 0.45rem;
+  background: #1c2838;
+}
+
+.clockbar .meter i b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #8dce7a;
+}
+
+.clockbar-origin {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  max-width: 76rem;
+  margin: 0.6rem auto 0;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(232, 197, 90, 0.22);
+  text-align: center;
+}
+
+@media (min-width: 64rem) {
+  .clockbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.55rem 1rem;
+  }
+}
+
+.hero {
+  position: relative;
+  padding: 1.5rem 1rem 1.25rem;
+  background:
+    linear-gradient(to bottom, rgba(11, 26, 51, 0.55), rgba(11, 26, 51, 0.82)),
+    url("/memorial/guardian-of-stars.jpeg") center 30% / cover no-repeat;
+}
+
+.hero-inner, .block, .wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.lede, .tested, .vectors {
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  margin: 0 auto 0.8rem;
+  max-width: 46rem;
+}
+
+.rule {
+  width: 5rem;
+  height: 2px;
+  margin: 0.6rem auto 0.8rem;
+  border: 0;
+  background: var(--gold);
+}
+
+.tested { color: var(--gold); }
+
+.kicker {
+  text-align: center;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 1rem;
+  margin: 0 0 0.4rem;
+}
+
+h1, h2 {
+  font-weight: normal;
+  text-align: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 3.4rem);
+  margin: 0 0 1rem;
+  line-height: 1.15;
+}
+
+.org {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.equations {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.eq {
+  border: 1px solid var(--line);
+  background: rgba(11, 26, 51, 0.88);
+  padding: 0.9rem 0.8rem;
+  text-align: center;
+}
+
+.eq strong {
+  display: block;
+  color: var(--gold);
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  font-weight: normal;
+  line-height: 1.35;
+}
+
+.eq span {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--silver);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.block { padding: 1.6rem 1rem 0.5rem; }
+
+.opus-head { margin-bottom: 0.4rem; }
+
+h2 { font-size: clamp(1.45rem, 3vw, 2.2rem); margin: 0.2rem 0 0.6rem; }
+
+.enter {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 3.25rem;
+  min-width: 14rem;
+  margin: 0.4rem auto 1.2rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+}
+
+.enter small {
+  display: block;
+  letter-spacing: 0.08em;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+#grateful-partners hr.rule {
+  width: 100%;
+  height: 1px;
+  margin: 1rem 0 1.25rem;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+}
+
+@media (min-width: 40rem) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 64rem) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.folder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 6.5rem;
+  padding: 0.9rem 0.85rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  background: rgba(8, 18, 36, 0.92);
+  border: 1px solid rgba(232, 197, 90, 0.35);
+}
+
+.folder:hover, .folder:focus { border-color: var(--gold); color: var(--gold); }
+
+.folder b {
+  display: block;
+  color: var(--gold);
+  font-weight: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+
+.folder strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.15rem;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.folder em {
+  display: block;
+  margin-top: 0.3rem;
+  font-style: normal;
+  color: var(--silver);
+  font-size: 1rem;
+}
+
+.records { list-style: none; padding: 0; margin: 0 auto 1rem; max-width: 46rem; }
+
+.records li {
+  border-bottom: 1px solid rgba(232, 197, 90, 0.2);
+  padding: 0.85rem 0;
+}
+
+.records a { font-size: 1.15rem; }
+
+.records p { margin: 0.25rem 0 0; color: var(--silver); font-size: 1rem; }
+
+.note {
+  max-width: 46rem;
+  margin: 0 auto 1rem;
+  color: var(--silver);
+  font-size: 1.05rem;
+}
+
+.back { text-align: center; margin: 0.5rem 0 1rem; }
+
+.folder-page {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: #fff;
+  font-family: "Liberation Sans", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.folder-page h1 {
+  font-family: "Liberation Sans", Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #fff;
+  line-height: 1.25;
+}
+.folder-page h2 {
+  font-family: "Liberation Sans", Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #fff;
+  line-height: 1.3;
+}
+.folder-page p,
+.folder-page li,
+.folder-page a,
+.folder-page .kicker,
+.folder-page .note {
+  font-family: "Liberation Sans", Arial, sans-serif;
+  font-size: 20px;
+  text-align: left;
+}
+.folder-page .kicker { letter-spacing: 0.08em; }
+
+.folder-page .kicker, .folder-page p { text-align: left; }
+
+/* Grateful Partners, enhanced in place at the end of the legal page. */
+#grateful-partners { padding-bottom: 2rem; }
+
+#grateful-partners .gp-wrap { max-width: 52rem; margin: 0 auto; padding: 0 1rem; }
+
+#grateful-partners .kicker { letter-spacing: 0.14em; text-align: left; }
+
+#grateful-partners .subtitle {
+  color: var(--silver);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  margin: 0 0 1rem;
+  text-align: left;
+}
+
+#grateful-partners .intent { font-size: 1.15rem; text-align: left; }
+
+#grateful-partners .group { margin: 2rem 0; }
+
+#grateful-partners .group h2 {
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin: 0 0 0.85rem;
+}
+
+#grateful-partners .partners {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  #grateful-partners .partners { grid-template-columns: 1fr 1fr; }
+}
+
+#grateful-partners .partners li {
+  background: #081422;
+  border: 1px solid rgba(232, 197, 90, 0.28);
+  border-radius: 0.35rem;
+  padding: 0.85rem 0.9rem;
+}
+
+#grateful-partners .partners a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  display: inline-block;
+  min-height: 2.75rem;
+}
+
+#grateful-partners .partners a:hover,
+#grateful-partners .partners a:focus {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+#grateful-partners .url,
+#grateful-partners .tightened {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--silver);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#grateful-partners .tightened { color: var(--gold); }
+
+#grateful-partners .more,
+#grateful-partners .tally { text-align: center; font-size: 1.15rem; }
+
+#grateful-partners .tally { color: var(--gold); font-size: 1.3rem; }
+
+#grateful-partners .site-footer {
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+#grateful-partners .footer-line { color: var(--gold); font-size: 1.35rem; margin: 0 0 0.6rem; }
+
+#grateful-partners .footer-motto,
+#grateful-partners .academy { color: var(--silver); font-size: 1.05rem; }
