@@ -614,7 +614,8 @@
             overflow-x: auto !important;
             align-items: stretch !important;
             min-height: 3rem !important;
-            background: #0a1628 !important;
+            background: #071422 !important;
+            box-shadow: inset 0 -1px 0 rgba(240, 215, 140, 0.45);
         }
         #iaai-network-bar > a.net-tab {
             flex: 1 0 auto !important;
@@ -629,11 +630,29 @@
         #iaai-network-bar > a.net-tab span {
             font-size: 1rem !important;
         }
-        #iaai-network-bar > a.net-tab:nth-child(1) { border-bottom-color: #DC2626 !important; }
-        #iaai-network-bar > a.net-tab:nth-child(2) { border-bottom-color: #2563EB !important; }
-        #iaai-network-bar > a.net-tab:nth-child(3) { border-bottom-color: #D4A843 !important; }
-        #iaai-network-bar > a.net-tab:nth-child(4) { border-bottom-color: #16A34A !important; }
-        #iaai-network-bar > a.net-tab:nth-child(5) { border-bottom-color: #06B6D4 !important; }
+        #iaai-network-bar > a.net-tab:nth-child(1) {
+            border-bottom-color: #DC2626 !important;
+            background: linear-gradient(180deg, rgba(220, 38, 38, 0.72), rgba(220, 38, 38, 0.16)) !important;
+        }
+        #iaai-network-bar > a.net-tab:nth-child(2) {
+            border-bottom-color: #2563EB !important;
+            background: linear-gradient(180deg, rgba(37, 99, 235, 0.72), rgba(37, 99, 235, 0.16)) !important;
+        }
+        #iaai-network-bar > a.net-tab:nth-child(3) {
+            border-bottom-color: #D4A843 !important;
+            background: linear-gradient(180deg, rgba(212, 168, 67, 0.95), rgba(212, 168, 67, 0.28)) !important;
+            color: #0a1628 !important;
+        }
+        #iaai-network-bar > a.net-tab:nth-child(3) span { color: #0a1628 !important; }
+        #iaai-network-bar > a.net-tab:nth-child(3) svg { fill: #0a1628 !important; }
+        #iaai-network-bar > a.net-tab:nth-child(4) {
+            border-bottom-color: #16A34A !important;
+            background: linear-gradient(180deg, rgba(22, 163, 74, 0.72), rgba(22, 163, 74, 0.16)) !important;
+        }
+        #iaai-network-bar > a.net-tab:nth-child(5) {
+            border-bottom-color: #06B6D4 !important;
+            background: linear-gradient(180deg, rgba(6, 182, 212, 0.72), rgba(6, 182, 212, 0.16)) !important;
+        }
         #iaai-network-bar > a.net-tab.is-active,
         #iaai-network-bar > a.net-tab:hover,
         #iaai-network-bar > a.net-tab:focus-visible {
@@ -662,11 +681,11 @@
             flex: 0 0 auto;
         }
         .header-social-buttons.desktop-social a {
-            background: transparent !important;
+            background: rgba(240, 215, 140, 0.14) !important;
             color: #f0d78c !important;
-            border: 1px solid rgba(212, 168, 67, 0.8) !important;
+            border: 1px solid rgba(240, 215, 140, 0.9) !important;
             border-radius: 999px !important;
-            box-shadow: none !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 215, 0, 0.18), 0 0 12px rgba(255, 215, 0, 0.12) !important;
         }
         .header-social-buttons.desktop-social a svg {
             fill: currentColor;
@@ -686,34 +705,148 @@
         }
         #nav-menu.campus-nav > a.campus-play,
         #nav-menu.campus-nav > a.campus-igo {
-            color: #ffd700;
+            background: #ffd700;
+            color: #0a1628;
             border-color: #ffd700;
             font-weight: 700;
         }
         #nav-menu.campus-nav > a.campus-play:hover,
         #nav-menu.campus-nav > a.campus-igo:hover {
-            background: #ffd700;
+            background: #fff4c2;
             color: #0a1628;
         }
         .hero-wrapper.campus-hero {
-            border: 2px solid rgba(212, 168, 67, 0.9);
+            border: 2px solid #d4a843;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 215, 0, 0.2), transparent 58%),
+                linear-gradient(180deg, #16325c 0%, #0a1628 72%);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 215, 0, 0.22);
+            padding: 0.85rem 0.85rem 1rem;
+        }
+        .campus-hero .hero-grid {
+            display: grid !important;
+            grid-template-columns: 1.35fr 0.85fr !important;
+            grid-template-areas:
+                "film book"
+                "film play" !important;
+            gap: 0.85rem 1rem !important;
+            align-items: stretch !important;
+        }
+        .campus-hero .film-stage {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+        .campus-hero .film-stage { grid-area: film; }
+        .campus-hero .book-stage { grid-area: book; }
+        .campus-hero .play-stage { grid-area: play; }
+        .campus-hero .hero-caption {
+            margin: 0.1rem 0 0.2rem !important;
+            font-family: var(--font-heading), Georgia, "Times New Roman", serif !important;
+            font-style: normal !important;
+            font-size: 1.35rem !important;
+            line-height: 1.3 !important;
+            color: #ffd700 !important;
+            letter-spacing: 0.03em;
+        }
+        .campus-hero .campus-stage-kicker {
+            margin: 0 auto 0.85rem;
+            max-width: 40rem;
+            text-align: center;
+            color: #f6edd4;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            line-height: 1.45;
         }
         .campus-hero a.book-door {
             display: block;
             line-height: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #d4a843;
+            background: #16325c;
         }
         .campus-hero .book-stage .hero-img {
-            aspect-ratio: 16 / 9;
             width: 100%;
             height: auto;
+            aspect-ratio: auto;
             object-fit: contain;
-            background: #000;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
         }
-        .campus-hero .hero-caption {
-            font-family: var(--font-heading), Georgia, "Times New Roman", serif;
-            font-style: normal;
-            color: #f0d78c;
-            letter-spacing: 0.03em;
+        .campus-hero .hero-video-cell {
+            overflow: hidden;
+            background: #16325c;
+            border-color: #d4a843;
+        }
+        .campus-hero .film-stage .hero-video-cell {
+            border-width: 3px;
+            box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.35), 0 14px 36px rgba(0, 0, 0, 0.4);
+        }
+        @media (min-width: 641px) {
+            .campus-hero .film-stage .hero-video-cell {
+                flex: 1 1 auto;
+                aspect-ratio: auto;
+                height: auto;
+                min-height: 280px;
+            }
+        }
+        .campus-hero .film-stage .hero-poster-img {
+            object-fit: cover !important;
+        }
+        .campus-hero .film-stage .video-play-btn {
+            width: 88px;
+            height: 88px;
+            background: #ffd700;
+            box-shadow: 0 0 0 8px rgba(10, 22, 40, 0.38), 0 0 36px rgba(255, 215, 0, 0.72);
+        }
+        .campus-hero .film-stage .video-play-btn::after {
+            border-width: 16px 0 16px 28px;
+        }
+        .campus-hero .film-stage .hero-video-label {
+            font-size: 1.15rem !important;
+            letter-spacing: 0.16em;
+            color: #ffd700;
+            margin-top: 0.65rem;
+        }
+        .campus-hero .poster-fill {
+            object-fit: cover !important;
+            filter: blur(18px) saturate(1.35) brightness(0.78);
+            transform: scale(1.18);
+            z-index: 0 !important;
+        }
+        .campus-hero .play-stage .hero-poster-img:not(.poster-fill) {
+            object-fit: contain !important;
+            z-index: 1;
+        }
+        .campus-play-seat {
+            height: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            overflow: visible;
+        }
+        #iaai-press-play-banner.iaai-press-play-after-legal {
+            position: static !important;
+            top: auto !important;
+            max-width: 1180px;
+            width: calc(100% - 1.4rem) !important;
+            margin: 0.45rem auto 0.15rem !important;
+            border-radius: 10px !important;
+            background: linear-gradient(90deg, #8a6a1a, #ffd700 16%, #fff6cc 50%, #ffd700 84%, #8a6a1a) !important;
+            color: #0a1628 !important;
+            border: 2px solid #f0d78c !important;
+            box-shadow: 0 10px 28px rgba(255, 215, 0, 0.28);
+            font-family: Georgia, "Times New Roman", serif !important;
+        }
+        #iaai-press-play-banner.iaai-press-play-after-legal::before {
+            border-color: transparent transparent transparent #0a1628;
+        }
+        #issued-film-rails.issued-film-rails {
+            background: #102444;
+            border-top-color: rgba(212, 168, 67, 0.7);
+            border-bottom-color: rgba(212, 168, 67, 0.7);
         }
         .legal-opening {
             max-width: 46rem;
@@ -805,6 +938,38 @@
                 height: 18px !important;
             }
         }
+        @media (max-width: 640px) {
+            .campus-hero,
+            .campus-hero .hero-grid,
+            .campus-hero .film-stage,
+            .campus-hero .book-stage,
+            .campus-hero .play-stage {
+                min-width: 0;
+                max-width: 100%;
+            }
+            .campus-hero .hero-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+                grid-template-areas:
+                    "film"
+                    "book"
+                    "play" !important;
+            }
+            .campus-hero .film-stage .hero-video-cell {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                aspect-ratio: 16 / 9;
+                flex: 0 0 auto;
+                min-height: 0;
+            }
+            .campus-hero .hero-caption {
+                font-size: 1.15rem !important;
+            }
+            .campus-hero .film-stage .video-play-btn {
+                width: 72px;
+                height: 72px;
+            }
+        }
         @media (max-width: 768px) {
             #nav-menu.campus-nav.open {
                 display: grid !important;
@@ -812,12 +977,15 @@
                 gap: 8px;
                 align-content: start;
                 justify-items: stretch;
+                padding: 0.6rem !important;
+                background: #0c1c33;
             }
             #nav-menu.campus-nav.open > a,
             #nav-menu.campus-nav.open > .nav-group,
             #nav-menu.campus-nav.open > #site-search-trigger {
                 width: 100% !important;
                 min-width: 0 !important;
+                max-width: 100%;
                 box-sizing: border-box;
             }
             #nav-menu.campus-nav.open > a,
@@ -827,16 +995,60 @@
                 justify-content: center;
                 min-height: 44px;
                 text-align: center;
+                font-size: 14px !important;
+                letter-spacing: 0.01em !important;
+                line-height: 1.15;
+                padding: 0.35rem 0.3rem !important;
+                color: #f6edd4 !important;
+                background: #17345c;
+                border: 1px solid rgba(240, 215, 140, 0.9) !important;
+                border-radius: 8px;
+                box-shadow: inset 0 1px 0 rgba(255, 215, 0, 0.28);
+                white-space: nowrap;
+            }
+            #nav-menu.campus-nav.open > a.campus-play,
+            #nav-menu.campus-nav.open > a.campus-igo,
+            #nav-menu.campus-nav.open > a.active {
+                background: #ffd700 !important;
+                color: #0a1628 !important;
+                border-color: #ffd700 !important;
             }
             #nav-menu.campus-nav.open .nav-group.open {
                 grid-column: 1 / -1;
                 display: flex !important;
                 flex-direction: column;
                 align-items: stretch;
+                gap: 8px;
             }
             #nav-menu.campus-nav.open .nav-group.open .nav-group-label {
                 width: auto !important;
                 align-self: center;
+                min-width: min(100%, 12rem);
+            }
+            #nav-menu.campus-nav.open .nav-group-dropdown {
+                background: #1b3d6b !important;
+                border: 1px solid rgba(240, 215, 140, 0.75) !important;
+                box-shadow: none !important;
+            }
+            #nav-menu.campus-nav.open .nav-group-dropdown a {
+                color: #f6edd4 !important;
+                font-size: 14px !important;
+                letter-spacing: 0.01em;
+                white-space: normal;
+                background: transparent;
+            }
+        }
+        @media (max-width: 320px) {
+            #nav-menu.campus-nav.open {
+                gap: 6px;
+                padding: 0.45rem !important;
+            }
+            #nav-menu.campus-nav.open > a,
+            #nav-menu.campus-nav.open .nav-group-label,
+            #nav-menu.campus-nav.open > #site-search-trigger {
+                font-size: 14px !important;
+                padding: 0.3rem 0.15rem !important;
+                gap: 0.2rem;
             }
         }
     </style>
@@ -970,6 +1182,8 @@
         <!-- HERO: Book · Movie · Game — The Edutainment Triptych -->
         <div id="section-hero"></div>
         <div class="hero-wrapper campus-hero" style="margin-bottom:0.5rem;">
+            <p class="hero-caption" data-i18n="home.hero.caption">Edutainment: Book &middot; Movie &middot; Game &mdash; The Infrastructure Odyssey Trilogy</p>
+            <p class="campus-stage-kicker">The issued film plays first. The book and the game stand with it.</p>
             <div class="hero-grid">
                 <!-- PANEL 1: BOOK -->
                 <div class="book-stage">
@@ -983,7 +1197,7 @@
                     <p class="hero-video-label" data-i18n="home.hero.book">&#128214; Book</p>
                 </div>
                 <!-- PANEL 2: MOVIE (Rotating: Reality Engine + Principia Tectonica) -->
-                <div>
+                <div class="film-stage">
                     <div class="hero-video-cell" id="heroMovieCell" onclick="playMovieVideo(this)">
                         <div class="hero-expand-btn" onclick="event.stopPropagation();goFullscreen('heroMovieCell')" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></div>
                         <!-- Video 0: Reality Engine Trailer -->
@@ -999,11 +1213,11 @@
                             <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/iGO_Movie_SHARE_WITH_TEAM_16x9_7c72b3fe.mp4" type="video/mp4">
                         </video>
                         <!-- Poster 0: Reality Engine -->
-                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="0" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/reality_engine_poster_bd73f47b.jpg" alt="Reality Engine Trailer" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity 0.6s;">
+                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="0" data-lightbox="false" data-no-lightbox="" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/reality_engine_poster_bd73f47b.jpg" alt="Reality Engine Trailer" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity 0.6s;">
                         <!-- Poster 1: Principia Tectonica -->
-                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="1" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/principia_poster_a3090690.jpg" alt="Principia Tectonica" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
+                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="1" data-lightbox="false" data-no-lightbox="" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/principia_poster_a3090690.jpg" alt="Principia Tectonica" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
                         <!-- Poster 2: iGO Architecture Movie -->
-                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="2" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/igo_architecture_poster_4d90f4a7.jpg" alt="iGO Architecture Movie" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
+                        <img class="hero-poster-img movie-rotate-poster" data-movie-idx="2" data-lightbox="false" data-no-lightbox="" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/igo_architecture_poster_4d90f4a7.jpg" alt="iGO Architecture Movie" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
                         <div class="video-play-btn"></div>
                         <div class="hero-sound-label">
                             <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
@@ -1022,7 +1236,7 @@
                     <a href="/pages/movies.html" style="display:block;text-align:center;margin-top:0.4rem;padding:0.55rem 1rem;background:linear-gradient(135deg,#ffd700,#e6b800);color:#0a1628;font-family:'Cinzel',serif;font-size:0.875rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.3s;"data-i18n="home.hero.allMovies">&#127916; All Movies</a>
                 </div>
                 <!-- PANEL 3: GAME (Rotating: iGO Trailer + Investor Companion) -->
-                <div>
+                <div class="play-stage">
                     <div class="hero-video-cell" id="heroGameCell" onclick="playGameVideo(this)">
                         <div class="hero-expand-btn" onclick="event.stopPropagation();goFullscreen('heroGameCell')" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></div>
                         <!-- Video 0: iGO Trailer v7 -->
@@ -1033,10 +1247,12 @@
                         <video class="game-rotate-video" data-game-idx="1" preload="none" playsinline muted loop style="opacity:0;">
                             <source src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/final_investor_companion_5aa32eb1.mp4" type="video/mp4">
                         </video>
-                        <!-- Poster 0: iGO -->
-                        <img class="hero-poster-img game-rotate-poster" data-game-idx="0" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/igo_poster_9e81af3b.jpg" alt="iGO Game Trailer" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity 0.6s;">
+                        <!-- Poster 0: iGO. The fill is the same issued poster, so the 16:9 frame is not an empty black well. -->
+                        <img class="hero-poster-img game-rotate-poster poster-fill" data-game-idx="0" data-lightbox="false" data-no-lightbox="" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/igo_poster_9e81af3b.jpg" alt="" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:opacity 0.6s;">
+                        <img class="hero-poster-img game-rotate-poster" data-game-idx="0" data-lightbox="false" data-no-lightbox="" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/igo_poster_9e81af3b.jpg" alt="iGO Game Trailer" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;z-index:1;transition:opacity 0.6s;">
                         <!-- Poster 1: Investor Companion -->
-                        <img class="hero-poster-img game-rotate-poster" data-game-idx="1" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/investor_companion_poster_7943cb02.jpg" alt="Investor Companion" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 0.6s;">
+                        <img class="hero-poster-img game-rotate-poster poster-fill" data-game-idx="1" data-lightbox="false" data-no-lightbox="" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/investor_companion_poster_7943cb02.jpg" alt="" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 0.6s;">
+                        <img class="hero-poster-img game-rotate-poster" data-game-idx="1" data-lightbox="false" data-no-lightbox="" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/investor_companion_poster_7943cb02.jpg" alt="Investor Companion" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;z-index:1;opacity:0;transition:opacity 0.6s;">
                         <div class="video-play-btn"></div>
                         <div class="hero-sound-label">
                             <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
@@ -1054,8 +1270,8 @@
                     <a href="/play/igo/" style="display:block;text-align:center;margin-top:0.4rem;padding:0.55rem 1rem;background:linear-gradient(135deg,#ffd700,#e6b800);color:#0a1628;font-family:'Cinzel',serif;font-size:0.875rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all 0.3s;" data-i18n="home.playigo">&#9654; Play iGO</a>
                 </div>
             </div>
-            <p class="hero-caption" data-i18n="home.hero.caption">Edutainment: Book &middot; Movie &middot; Game &mdash; The Infrastructure Odyssey Trilogy</p>
         </div>
+        <div id="legal-first-face" class="campus-play-seat"></div>
 
         <section id="issued-film-rails" class="issued-film-rails" data-issued-rails="public" aria-label="Issued film rails"></section>
 
@@ -2630,7 +2846,8 @@
             var bar = document.getElementById('iaai-network-bar');
             var banner = document.getElementById('iaai-press-play-banner');
             if (!bar) return;
-            var top = bar.offsetHeight + (banner ? banner.offsetHeight : 0);
+            var bannerInBar = banner && banner.previousElementSibling === bar && !banner.classList.contains('iaai-press-play-after-legal');
+            var top = bar.offsetHeight + (bannerInBar ? banner.offsetHeight : 0);
             document.documentElement.style.setProperty('--campus-sticky-top', top + 'px');
         }
         function markHome() {
