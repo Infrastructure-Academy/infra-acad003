@@ -32,3 +32,7 @@ The twelve final rendered browser screenshots are stored in `docs/reviewer-proof
 ## Deployment correction record
 
 EH3 was initially published to the wrong temporary Twin Earth host. That was a deployment-source mistake. The corrected production source is now `Infrastructure-Academy/infra-acad003`, serving `www.infrastructure-academy.com`; the Academy homepage and existing EH2/archive material were preserved. This record is evidence of the corrected production publication and must not be interpreted as authorising Twin Earth as a source of truth.
+
+## Readability update — commit 6cca42b
+
+The shared `RelayICardLanding` component was updated so all twelve Hall routes use larger sensory specification text: 15 px with 1.5 line-height on compact screens and 16 px from the small-screen breakpoint, with sensory labels increased to 12 px. TypeScript checks passed. All twelve live Academy route shells were then checked over HTTP and reference the new bundle `assets/index-CRnZe5Re.js`. A final post-load browser screenshot of the enlarged Hall 12 panel is preserved as `eh3-public-hall-12-readable-6cca42b.webp`.
