@@ -605,6 +605,34 @@
   <script src="/js/issued-film-rails.js?v=20261123a" defer></script>
     <meta property="og:url" content="https://infrastructure-academy.com/">
     <link rel="stylesheet" href="/css/legal-readability.css">
+    <style>
+      /* 320px: the brand column is narrower than the word INFRASTRUCTURE, and overflow clips it. */
+      @media (max-width: 360px) {
+        .header-content { flex-wrap: wrap !important; align-items: center; }
+        .header-brand { display: contents; }
+        .header-text-group {
+          order: 200;
+          flex: 1 0 100% !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          min-width: 0 !important;
+          overflow: visible !important;
+          align-items: center;
+          text-align: center;
+        }
+        .header-title,
+        .header-tagline {
+          display: block !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          overflow: visible !important;
+          white-space: normal !important;
+          text-overflow: unset !important;
+          text-align: center;
+          height: auto !important;
+        }
+      }
+    </style>
 </head>
 <body>
     <!-- ═══ iAAi NETWORK BAR ═══ -->
@@ -755,16 +783,6 @@
                 <div class="cta-sub" data-i18n="home.isi.proto.sub">Launch the Infrastructure Significance Index Instrument &mdash; Live v68</div>
             </a>
           </div>
-          <section id="legal-whats-new" aria-label="What's new">
-            <h2>What's new</h2>
-            <ul>
-              <li>La Menara — complete compendium. All 12 relay documents, panoramic landscapes, and iCards, from La Menara or Resources.</li>
-              <li>The cycle returns — completion ceremony. R12 feeds back to R1.</li>
-              <li>La Menara — interactive timeline of the 12 civilisational relays.</li>
-              <li>La Menara deep dives for the relays, from Fire through Human Nodes, remain on this page.</li>
-            </ul>
-            <p><a href="#recent-feed">View full changelog</a></p>
-          </section>
         </section>
 
         <!-- HERO: Book · Movie · Game — The Edutainment Triptych -->
@@ -2390,9 +2408,13 @@
         }
         function stickCampusHeader() {
             var bar = document.getElementById('iaai-network-bar');
-            var banner = document.getElementById('iaai-press-play-banner');
             if (!bar) return;
-            var top = bar.offsetHeight + (banner ? banner.offsetHeight : 0);
+            var top = bar.offsetHeight;
+            var banner = document.getElementById('iaai-press-play-banner');
+            if (banner && !banner.classList.contains('iaai-press-play-after-legal')) {
+                var pos = window.getComputedStyle(banner).position;
+                if (pos === 'sticky' || pos === 'fixed') top += banner.offsetHeight;
+            }
             document.documentElement.style.setProperty('--campus-sticky-top', top + 'px');
         }
         function markHome() {
@@ -2447,6 +2469,10 @@
             stickCampusHeader();
         });
         window.addEventListener('resize', stickCampusHeader);
+        if (window.ResizeObserver) {
+            var stickBar = document.getElementById('iaai-network-bar');
+            if (stickBar) new ResizeObserver(stickCampusHeader).observe(stickBar);
+        }
         var stickTries = 0;
         var stickTimer = setInterval(function () {
             stickCampusHeader();
