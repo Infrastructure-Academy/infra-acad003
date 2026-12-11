@@ -251,6 +251,10 @@
     {
       "time": "2026-12-11T13:20+08:00",
       "note": "Academy landing header gap prepared on cursor/landing-header-gap-3793. Not merged. Live host unchanged. The sticky header no longer adds the Press Play banner height when that banner sits after the legal opening, so the network bar and header meet on laptop and phone, at the top and after scroll. The central What's new panel is removed from the landing. The lower changelog feed stays. At 320px the title and tagline sit on their own row so the words are not clipped. The four Quest hrefs stay on the Exhibition EH2 portal. docs/index.html and docs/site.html stay byte-identical. Press Play wording is unchanged."
+    },
+    {
+      "time": "2026-12-11T13:40+08:00",
+      "note": "Same branch cursor/landing-header-gap-3793, pull request 57, not merged. Live host unchanged. Laptop opening #legal-first-face now uses the main column, the same width as the film rails, instead of the 46rem cap. The tagline keeps of Both together. Below 1366 the tracking is tightened so 1280 stays one line. At 390 the tagline uses the full row, so BOTH is not left on a line with the beta mark. Phone layouts do not overflow. Quest hrefs and Press Play wording stay."
     }
   ],
   "things_i_keep_rediscovering": {

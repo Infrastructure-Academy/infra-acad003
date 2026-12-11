@@ -606,8 +606,19 @@
     <meta property="og:url" content="https://infrastructure-academy.com/">
     <link rel="stylesheet" href="/css/legal-readability.css">
     <style>
-      /* 320px: the brand column is narrower than the word INFRASTRUCTURE, and overflow clips it. */
-      @media (max-width: 360px) {
+      .header-tagline .tagline-keep { white-space: nowrap; }
+      @media (max-width: 1340px) and (min-width: 801px) {
+        .header-tagline { letter-spacing: 0.12em !important; }
+      }
+      @media (min-width: 801px) {
+        #legal-first-face {
+          max-width: none;
+          width: 100%;
+        }
+        #cse-banner p { max-width: none !important; }
+      }
+      /* Narrow phones: the brand column is narrower than the word INFRASTRUCTURE, and overflow clips it. */
+      @media (max-width: 480px) {
         .header-content { flex-wrap: wrap !important; align-items: center; }
         .header-brand { display: contents; }
         .header-text-group {
@@ -651,7 +662,7 @@
                 <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/iaai_correct_gold_logo_cebb3b74.jpeg" alt="IAAI" class="iaai-logo-box">
                 <div class="header-text-group">
                     <div class="header-title" data-i18n="header.title">INFRASTRUCTURE ACADEMY <span class="beta-badge" data-i18n="badge.beta">BETA</span></div>
-                    <div class="header-tagline">Infrastructure &bull; Infostructure &bull; The Academy of Both</div>
+                    <div class="header-tagline">Infrastructure &bull; Infostructure &bull; The Academy <span class="tagline-keep">of Both</span></div>
                 </div>
             </div>
             <!-- 8th Scholar icon — outside header-brand to prevent mobile squeeze -->
