@@ -247,6 +247,10 @@
     {
       "time": "2026-12-08T18:30+08:00",
       "note": "Xchange, Shop and Exchange face prepared on cursor/xchange-fulfilment-centre-1b7b. Not merged. Live host unchanged. Nigel’s 8 December 2026 correction: the door is a beta purchase and fulfilment centre in test mode. Closed pull request 42 stays closed and is not the source. Instruments on the face: Browse, Register interest as a transmission, kit Prepay on the existing Payment Links as a hold for the first batch, and Donate via /donate.html. True charges named as kit Prepay and Donate. The USD 1.00 Stripe test of 23 August 2026 is surfaced as the Donate proof. Enrolment stays not open. No new checkout. Kit art, three ages, interest form, shelf prices, first-batch window and workshop singles stay. The sitewide Press Play script is unamended; these three doors hide that banner. Memorial, Quest, the v68 host and CNAME were not touched."
+    },
+    {
+      "time": "2026-12-11T13:20+08:00",
+      "note": "Academy landing header gap prepared on cursor/landing-header-gap-3793. Not merged. Live host unchanged. The sticky header no longer adds the Press Play banner height when that banner sits after the legal opening, so the network bar and header meet on laptop and phone, at the top and after scroll. The central What's new panel is removed from the landing. The lower changelog feed stays. At 320px the title and tagline sit on their own row so the words are not clipped. The four Quest hrefs stay on the Exhibition EH2 portal. docs/index.html and docs/site.html stay byte-identical. Press Play wording is unchanged."
     }
   ],
   "things_i_keep_rediscovering": {
