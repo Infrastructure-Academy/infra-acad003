@@ -1,0 +1,34 @@
+# EH3 Public Academy Verification — commit 261ed24
+
+**Exhibition:** An Infrastructure Odyssey  
+**Authoritative source:** `Infrastructure-Academy/infra-acad003`, `main`, GitHub Pages `/docs`  
+**Public host:** https://www.infrastructure-academy.com  
+**Verification method:** public browser render, final post-load view, page text inspection, and screenshot capture  
+**Verification date:** 12 December 2026 (Asia/Singapore session)
+
+## Result
+
+All twelve public Hall routes were opened on the authoritative Academy host and checked after the supplied iCard image finished rendering. Each route showed its correct Hall marker, relay title, era, supplied card image, and the five authored sensory fields: Sight, Sound, Touch, Smell, and Temperature.
+
+| Hall | Relay | Public route | Permanent screenshot |
+|---:|---|---|---|
+| 1 | Fire | [Hall 1](https://www.infrastructure-academy.com/explore/1/?proof=261ed24) | `eh3-public-hall-01.webp` |
+| 2 | Tree | [Hall 2](https://www.infrastructure-academy.com/explore/2/?proof=261ed24) | `eh3-public-hall-02.webp` |
+| 3 | River | [Hall 3](https://www.infrastructure-academy.com/explore/3/?proof=261ed24) | `eh3-public-hall-03.webp` |
+| 4 | Horse | [Hall 4](https://www.infrastructure-academy.com/explore/4/?proof=261ed24) | `eh3-public-hall-04.webp` |
+| 5 | Roads | [Hall 5](https://www.infrastructure-academy.com/explore/5/?proof=261ed24) | `eh3-public-hall-05.webp` |
+| 6 | Ships | [Hall 6](https://www.infrastructure-academy.com/explore/6/?proof=261ed24) | `eh3-public-hall-06.webp` |
+| 7 | Loom | [Hall 7](https://www.infrastructure-academy.com/explore/7/?proof=261ed24) | `eh3-public-hall-07.webp` |
+| 8 | Rail | [Hall 8](https://www.infrastructure-academy.com/explore/8/?proof=261ed24) | `eh3-public-hall-08.webp` |
+| 9 | Engine | [Hall 9](https://www.infrastructure-academy.com/explore/9/?proof=261ed24) | `eh3-public-hall-09.webp` |
+| 10 | AAA Triad | [Hall 10](https://www.infrastructure-academy.com/explore/10/?proof=261ed24) | `eh3-public-hall-10.webp` |
+| 11 | Orbit | [Hall 11](https://www.infrastructure-academy.com/explore/11/?proof=261ed24) | `eh3-public-hall-11.webp` |
+| 12 | Human Nodes | [Hall 12](https://www.infrastructure-academy.com/explore/12/?proof=261ed24) | `eh3-public-hall-12.webp` |
+
+## Evidence directory
+
+The twelve final rendered browser screenshots are stored in `docs/reviewer-proof/eh3-public/`. The earlier Hall 1–3 browser HTML records remain in the sandbox evidence directory; final rendered public views were also captured for Halls 4–12. SHA-256 checksums for the evidence files were generated at capture time in the session log.
+
+## Deployment correction record
+
+EH3 was initially published to the wrong temporary Twin Earth host. That was a deployment-source mistake. The corrected production source is now `Infrastructure-Academy/infra-acad003`, serving `www.infrastructure-academy.com`; the Academy homepage and existing EH2/archive material were preserved. This record is evidence of the corrected production publication and must not be interpreted as authorising Twin Earth as a source of truth.
