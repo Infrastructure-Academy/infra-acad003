@@ -611,6 +611,13 @@
         .header-tagline { letter-spacing: 0.12em !important; }
       }
       @media (min-width: 801px) {
+        #leigo-line { white-space: nowrap; }
+        a.isi-landing-card { max-width: none !important; width: 100%; box-sizing: border-box; }
+      }
+      @media (max-width: 800px) {
+        #leigo-line { white-space: normal; }
+      }
+      @media (min-width: 801px) {
         #legal-first-face {
           max-width: none;
           width: 100%;
@@ -780,6 +787,7 @@
           </nav>
           <p class="legal-memorial-link"><a href="/memorial/">Official Memorial</a></p>
           <div id="cse-banner" style="width:100%; background:linear-gradient(180deg, rgba(10,22,40,0.95) 0%, rgba(15,31,58,0.9) 100%); border-bottom:2px solid rgba(255,215,0,0.4); padding:1rem 1.25rem; text-align:center;">
+            <p id="leigo-line" style="font-size:1.2rem; line-height:1.6; color:#ffd700; margin:0 0 0.6rem; font-family:Georgia,'Times New Roman',serif; font-weight:700;">Living Experiment (LE) &amp; infrastructure Ghost Odyssey (iGO) LEiGO</p>
             <p data-i18n="home.cse.banner" style="font-size:1.2rem; line-height:1.6; color:#e8e8e8; max-width:40rem; margin:0 auto; font-family:Georgia,'Times New Roman',serif;">
                 How does civilisation remember? How does infrastructure survive?<br>
                 <strong style="color:#ffd700;">Civilisational Systems Engineering (CSE)</strong> answers these questions mathematically.<br>
@@ -788,7 +796,7 @@
             </p>
           </div>
           <div style="text-align:center; margin:1.2rem auto 0.4rem; padding:0 1rem;">
-            <a href="https://isicalc-uwdgcubw.manus.space" target="_blank" rel="noopener" class="game-cta" style="max-width:28rem; display:block; margin:0 auto; border-color:rgba(255,215,0,0.8); background:linear-gradient(135deg, rgba(26,58,92,0.95), rgba(10,22,40,0.98));">
+            <a href="https://isicalc-uwdgcubw.manus.space" target="_blank" rel="noopener" class="game-cta isi-landing-card" style="max-width:28rem; display:block; margin:0 auto; border-color:rgba(255,215,0,0.8); background:linear-gradient(135deg, rgba(26,58,92,0.95), rgba(10,22,40,0.98));">
                 <div class="cta-title" style="font-size:1.15rem; letter-spacing:0.08em;">&#9881; ISI CALCULATOR</div>
                 <div style="font-family:var(--font-heading); font-size:1rem; color:rgba(255,215,0,0.9); letter-spacing:0.08em; margin-top:0.3rem;">PROTOTYPE</div>
                 <div class="cta-sub" data-i18n="home.isi.proto.sub">Launch the Infrastructure Significance Index Instrument &mdash; Live v68</div>
