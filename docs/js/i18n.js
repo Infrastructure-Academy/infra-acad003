@@ -39,8 +39,9 @@
      * Initialize the i18n system
      */
     function init() {
-        // v5 migration: force reset all users to English (July 2026 fix)
-        const migrationKey = 'ia-lang-v5';
+        // v6 migration: restore the public default to English after the Academy language-state incident.
+        // Manual language choices remain available and persist after this one-time reset.
+        const migrationKey = 'ia-lang-v6';
         if (!localStorage.getItem(migrationKey)) {
             localStorage.setItem(STORAGE_KEY, 'en');
             localStorage.setItem(migrationKey, '1');
