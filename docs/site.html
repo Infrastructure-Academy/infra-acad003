@@ -387,7 +387,7 @@
             border-bottom-color: #DC2626;
         }
         header {
-            top: var(--campus-sticky-top, 120px) !important;
+            top: var(--campus-sticky-top, 3rem) !important;
         }
         #nav-menu.campus-nav {
             border-bottom: 2px solid rgba(255, 215, 0, 0.85);
@@ -623,7 +623,7 @@
                 <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/iaai_correct_gold_logo_cebb3b74.jpeg" alt="IAAI" class="iaai-logo-box">
                 <div class="header-text-group">
                     <div class="header-title" data-i18n="header.title">INFRASTRUCTURE ACADEMY <span class="beta-badge" data-i18n="badge.beta">BETA</span></div>
-                    <div class="header-tagline">Infrastructure &bull; Infostructure &bull; The Academy of Both</div>
+                    <div class="header-tagline">Infrastructure &bull; Infostructure &bull; The Academy of&nbsp;Both</div>
                 </div>
             </div>
             <!-- 8th Scholar icon — outside header-brand to prevent mobile squeeze -->
@@ -725,6 +725,13 @@
 
         <div class="header-subtitle" data-i18n="header.subtitle">An Infrastructure Odyssey: Episode 1 - Calories to Consciousness</div>
     </header>
+    <script>
+    (function () {
+        var bar = document.getElementById('iaai-network-bar');
+        if (!bar) return;
+        document.documentElement.style.setProperty('--campus-sticky-top', Math.ceil(bar.getBoundingClientRect().height) + 'px');
+    })();
+    </script>
 
     <!-- ===== BACK TO TOP BUTTON ===== -->
     <button id="back-to-top-btn" aria-label="Back to top" title="Back to top">&#9650;</button>
@@ -755,16 +762,6 @@
                 <div class="cta-sub" data-i18n="home.isi.proto.sub">Launch the Infrastructure Significance Index Instrument &mdash; Live v68</div>
             </a>
           </div>
-          <section id="legal-whats-new" aria-label="What's new">
-            <h2>What's new</h2>
-            <ul>
-              <li>La Menara — complete compendium. All 12 relay documents, panoramic landscapes, and iCards, from La Menara or Resources.</li>
-              <li>The cycle returns — completion ceremony. R12 feeds back to R1.</li>
-              <li>La Menara — interactive timeline of the 12 civilisational relays.</li>
-              <li>La Menara deep dives for the relays, from Fire through Human Nodes, remain on this page.</li>
-            </ul>
-            <p><a href="#recent-feed">View full changelog</a></p>
-          </section>
         </section>
 
         <!-- HERO: Book · Movie · Game — The Edutainment Triptych -->
@@ -1804,6 +1801,17 @@
         </div>
     </section>
 
+    <section id="legal-whats-new" aria-label="What's new">
+        <h2>What's new</h2>
+        <ul>
+            <li>La Menara — complete compendium. All 12 relay documents, panoramic landscapes, and iCards, from La Menara or Resources.</li>
+            <li>The cycle returns — completion ceremony. R12 feeds back to R1.</li>
+            <li>La Menara — interactive timeline of the 12 civilisational relays.</li>
+            <li>La Menara deep dives for the relays, from Fire through Human Nodes, remain on this page.</li>
+        </ul>
+        <p><a href="#recent-feed">View full changelog</a></p>
+    </section>
+
     <!-- RECENTLY UPDATED FEED -->
     <section style="max-width:900px; margin:2rem auto; padding:1.5rem 2rem; background:rgba(10,22,40,0.85); border:1px solid rgba(255,215,0,0.15); border-radius:8px;">
         <h2 data-i18n="home.recent.title" style="text-align:center; font-family:Georgia,serif; color:#ffd700; font-size:1.3rem; letter-spacing:2px; margin-bottom:1rem;">RECENTLY UPDATED</h2>
@@ -2390,9 +2398,15 @@
         }
         function stickCampusHeader() {
             var bar = document.getElementById('iaai-network-bar');
-            var banner = document.getElementById('iaai-press-play-banner');
             if (!bar) return;
-            var top = bar.offsetHeight + (banner ? banner.offsetHeight : 0);
+            var banner = document.getElementById('iaai-press-play-banner');
+            var header = document.querySelector('header');
+            var bannerInStack = false;
+            if (banner && header && !banner.classList.contains('iaai-press-play-after-legal')) {
+                bannerInStack = (banner.compareDocumentPosition(header) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+            }
+            var top = Math.ceil(bar.getBoundingClientRect().height);
+            if (bannerInStack) top += Math.ceil(banner.getBoundingClientRect().height);
             document.documentElement.style.setProperty('--campus-sticky-top', top + 'px');
         }
         function markHome() {
