@@ -30,6 +30,12 @@ html { font-size: 100%; }
   min-height: 2.75rem;
 }
 
+.header-tagline {
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
 .header-title,
 .header-tagline,
 #nav-menu.campus-nav > a,
@@ -54,7 +60,7 @@ nav a,
 }
 
 @media (max-width: 800px) {
-  #legal-first-face { margin-top: 2.75rem !important; }
+  #legal-first-face { margin-top: 0 !important; }
 
   nav.legal-doors {
     display: flex !important;
@@ -94,6 +100,8 @@ nav a,
     white-space: normal !important;
     max-width: none !important;
     display: block !important;
+    text-wrap: pretty;
+    line-height: 1.35;
   }
 
   #nav-menu.campus-nav > a,
