@@ -36,3 +36,7 @@ EH3 was initially published to the wrong temporary Twin Earth host. That was a d
 ## Readability update — commit 6cca42b
 
 The shared `RelayICardLanding` component was updated so all twelve Hall routes use larger sensory specification text: 15 px with 1.5 line-height on compact screens and 16 px from the small-screen breakpoint, with sensory labels increased to 12 px. TypeScript checks passed. All twelve live Academy route shells were then checked over HTTP and reference the new bundle `assets/index-CRnZe5Re.js`. A final post-load browser screenshot of the enlarged Hall 12 panel is preserved as `eh3-public-hall-12-readable-6cca42b.webp`.
+
+## EH3 navigation correction — source fix
+
+The mobile screenshot review identified that the EH3 bottom-nav item was hard-coded to the temporary `realityeng-epdhlkrn.manus.space` host. The source navigation was corrected to `https://www.infrastructure-academy.com/explore/prologue`, and the public prologue header now visibly identifies itself as `EH3 · DAVID PROLOGUE`. The corrected bundle is deployed to all twelve Academy Hall shells; the new bundle contains the Academy EH3 URL and no Twin Earth URL.
