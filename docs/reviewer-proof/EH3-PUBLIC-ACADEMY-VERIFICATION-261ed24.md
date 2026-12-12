@@ -40,3 +40,7 @@ The shared `RelayICardLanding` component was updated so all twelve Hall routes u
 ## EH3 navigation correction — source fix
 
 The mobile screenshot review identified that the EH3 bottom-nav item was hard-coded to the temporary `realityeng-epdhlkrn.manus.space` host. The source navigation was corrected to `https://www.infrastructure-academy.com/explore/prologue`, and the public prologue header now visibly identifies itself as `EH3 · DAVID PROLOGUE`. The corrected bundle is deployed to all twelve Academy Hall shells; the new bundle contains the Academy EH3 URL and no Twin Earth URL.
+
+## Public navigation screenshot — commit 419083c
+
+The corrected public prologue was rendered at `https://www.infrastructure-academy.com/explore/prologue/?proof=419083c`. The final screenshot shows the explicit `EH3 · DAVID PROLOGUE` marker, while the live bundle check confirms the EH3 navigation destination is the Academy host and contains no `realityeng-epdhlkrn.manus.space` URL. Evidence: `eh3-public-prologue-navigation-419083c.webp`.
