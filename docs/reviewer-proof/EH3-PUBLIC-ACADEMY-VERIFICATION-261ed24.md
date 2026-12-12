@@ -44,3 +44,7 @@ The mobile screenshot review identified that the EH3 bottom-nav item was hard-co
 ## Public navigation screenshot — commit 419083c
 
 The corrected public prologue was rendered at `https://www.infrastructure-academy.com/explore/prologue/?proof=419083c`. The final screenshot shows the explicit `EH3 · DAVID PROLOGUE` marker, while the live bundle check confirms the EH3 navigation destination is the Academy host and contains no `realityeng-epdhlkrn.manus.space` URL. Evidence: `eh3-public-prologue-navigation-419083c.webp`.
+
+## Independent audit — 12 December 2026
+
+The independent audit is recorded in `EH3-INDEPENDENT-AUDIT-2026-12-12.md`. It confirms the twelve supplied iCards and Hall routes as a credible prototype specification layer, but records that the Guimet-equivalent continuous 3D digital-twin claim is not yet met on the public Academy deployment: the source walk scene exists, while `https://www.infrastructure-academy.com/eh3/` returned HTTP 404 during the audit. The report includes the auditor-facing mission statement, benchmark comparison, M+ accessibility comparison, evidence inventory, and release blockers.
