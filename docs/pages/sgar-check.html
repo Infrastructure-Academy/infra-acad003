@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3-Minute SGAR Governance Check · Infrastructure Academy</title>
+  <meta name="description" content="3-Minute SGAR Governance Check on the Infrastructure Academy.">
+  <style>
+    body { margin:0; background:#0a1628; color:#e8e8e8; font-family:Georgia,'Times New Roman',serif; }
+    a { color:#ffd700; }
+    .back { padding:1rem clamp(1rem, 3vw, 2.5rem); }
+  </style>
+</head>
+<body>
+  <p class="back"><a href="/">Infrastructure Academy</a> · <a href="/#sgar-governance-check">Homepage check</a></p>
+  <!-- SGAR GOVERNANCE CHECK — additive enhancement. Nothing above or below this block is removed. -->
+        <section id="sgar-governance-check" aria-label="3-Minute SGAR Governance Check" style="width:100%; max-width:none; margin:1.25rem 0 1.5rem; padding:1.25rem clamp(1rem, 3vw, 2.5rem); box-sizing:border-box; background:#0a1628; border-top:2px solid rgba(255,215,0,0.45); border-bottom:2px solid rgba(255,215,0,0.45); color:#e8e8e8; font-family:Georgia,'Times New Roman',serif;">
+          <p style="margin:0 0 0.4rem; letter-spacing:0.12em; color:#ffd700; font-size:1rem;">3-MINUTE SGAR GOVERNANCE CHECK</p>
+          <h2 style="margin:0 0 0.6rem; color:#ffd700; font-size:clamp(1.35rem, 2.4vw, 2rem); line-height:1.25;">Where Does Accountability Sit When Capability Is Delegated to AI?</h2>
+          <p style="margin:0 0 1rem; font-size:1.05rem; line-height:1.5;">Five triage stages from the Manus gateway sequence: Consequence, Delegation, Liability, Control, Record. The sentences below ask only where you place each stage. They are not an issued question set.</p>
+          <button type="button" id="sgar-start" style="display:inline-flex; align-items:center; min-height:2.75rem; padding:0.7rem 1.2rem; border:0; border-radius:6px; background:#ffd700; color:#0a1628; font:700 1.05rem Georgia,'Times New Roman',serif; letter-spacing:0.04em; cursor:pointer;">START 3-MINUTE GOVERNANCE CHECK</button>
+          <form id="sgar-form" hidden style="margin-top:1.1rem;">
+            <fieldset style="border:1px solid rgba(255,215,0,0.35); border-radius:8px; margin:0 0 0.8rem; padding:0.8rem 1rem;">
+              <legend style="color:#ffd700; padding:0 0.4rem;">1 · Consequence</legend>
+              <p style="margin:0.2rem 0 0.6rem;">If this capability is used and the result is wrong, is the consequence identified?</p>
+              <label style="margin-right:1rem;"><input type="radio" name="consequence" value="2" required> Yes</label>
+              <label style="margin-right:1rem;"><input type="radio" name="consequence" value="1"> Partly</label>
+              <label><input type="radio" name="consequence" value="0"> No</label>
+            </fieldset>
+            <fieldset style="border:1px solid rgba(255,215,0,0.35); border-radius:8px; margin:0 0 0.8rem; padding:0.8rem 1rem;">
+              <legend style="color:#ffd700; padding:0 0.4rem;">2 · Delegation</legend>
+              <p style="margin:0.2rem 0 0.6rem;">Is the capability being delegated to AI named?</p>
+              <label style="margin-right:1rem;"><input type="radio" name="delegation" value="2" required> Yes</label>
+              <label style="margin-right:1rem;"><input type="radio" name="delegation" value="1"> Partly</label>
+              <label><input type="radio" name="delegation" value="0"> No</label>
+            </fieldset>
+            <fieldset style="border:1px solid rgba(255,215,0,0.35); border-radius:8px; margin:0 0 0.8rem; padding:0.8rem 1rem;">
+              <legend style="color:#ffd700; padding:0 0.4rem;">3 · Liability</legend>
+              <p style="margin:0.2rem 0 0.6rem;">Is the person or body who remains liable named?</p>
+              <label style="margin-right:1rem;"><input type="radio" name="liability" value="2" required> Yes</label>
+              <label style="margin-right:1rem;"><input type="radio" name="liability" value="1"> Partly</label>
+              <label><input type="radio" name="liability" value="0"> No</label>
+            </fieldset>
+            <fieldset style="border:1px solid rgba(255,215,0,0.35); border-radius:8px; margin:0 0 0.8rem; padding:0.8rem 1rem;">
+              <legend style="color:#ffd700; padding:0 0.4rem;">4 · Control</legend>
+              <p style="margin:0.2rem 0 0.6rem;">Can someone stop it, let it proceed, or set the ratio?</p>
+              <label style="margin-right:1rem;"><input type="radio" name="control" value="2" required> Yes</label>
+              <label style="margin-right:1rem;"><input type="radio" name="control" value="1"> Partly</label>
+              <label><input type="radio" name="control" value="0"> No</label>
+            </fieldset>
+            <fieldset style="border:1px solid rgba(255,215,0,0.35); border-radius:8px; margin:0 0 0.8rem; padding:0.8rem 1rem;">
+              <legend style="color:#ffd700; padding:0 0.4rem;">5 · Record</legend>
+              <p style="margin:0.2rem 0 0.6rem;">Is the record of that decision held, and can it be found?</p>
+              <label style="margin-right:1rem;"><input type="radio" name="record" value="2" required> Yes</label>
+              <label style="margin-right:1rem;"><input type="radio" name="record" value="1"> Partly</label>
+              <label><input type="radio" name="record" value="0"> No</label>
+            </fieldset>
+            <button type="submit" style="display:inline-flex; align-items:center; min-height:2.75rem; padding:0.7rem 1.2rem; border:0; border-radius:6px; background:#ffd700; color:#0a1628; font:700 1.05rem Georgia,'Times New Roman',serif; cursor:pointer;">Show instant score and checklist</button>
+          </form>
+          <div id="sgar-result" hidden style="margin-top:1rem; padding:1rem; border:1px solid rgba(255,215,0,0.45); border-radius:8px;">
+            <p id="sgar-score" style="margin:0 0 0.5rem; color:#ffd700; font-size:1.15rem;"></p>
+            <div id="sgar-meter" aria-hidden="true" style="height:0.7rem; background:#1b2c48; border-radius:99px; overflow:hidden; margin:0 0 0.8rem;"><div id="sgar-meter-fill" style="height:100%; width:0; background:#ffd700;"></div></div>
+            <ol id="sgar-checklist" style="margin:0 0 0.8rem 1.2rem; padding:0;"></ol>
+            <button type="button" id="sgar-print" style="display:inline-flex; align-items:center; min-height:2.75rem; padding:0.6rem 1rem; border:1px solid #ffd700; border-radius:6px; background:transparent; color:#ffd700; font:700 1rem Georgia,'Times New Roman',serif; cursor:pointer;">Print 1-page checklist</button>
+          </div>
+          <form id="sgar-dispatch" style="margin-top:1.1rem;" onsubmit="return false;">
+            <label for="sgar-email" style="display:block; margin:0 0 0.4rem; color:#ffd700;">JOIN THE FIELD DISPATCH: Enter email for your 1-Page Checklist &amp; Bi-Weekly Governance Brief.</label>
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+              <input id="sgar-email" name="email" type="email" autocomplete="email" placeholder="Email" style="flex:1 1 16rem; min-height:2.75rem; padding:0.5rem 0.7rem; border:1px solid rgba(255,215,0,0.5); border-radius:6px; background:#0f1f3a; color:#fff; font-size:1rem;">
+              <button type="submit" style="min-height:2.75rem; padding:0.6rem 1rem; border:0; border-radius:6px; background:#ffd700; color:#0a1628; font:700 1rem Georgia,'Times New Roman',serif; cursor:pointer;">Join</button>
+            </div>
+            <p id="sgar-dispatch-note" style="margin:0.5rem 0 0; font-size:1rem;">Dispatch signup is not connected yet. This field does not store or send an email address.</p>
+          </form>
+          <p style="margin:1rem 0 0; color:#ffd700;">Prove before you build. Capability may be delegated; accountability cannot.</p>
+        </section>
+        <script>
+        (function () {
+          var start = document.getElementById('sgar-start');
+          var form = document.getElementById('sgar-form');
+          var result = document.getElementById('sgar-result');
+          var stages = [
+            ['consequence', 'Consequence'],
+            ['delegation', 'Delegation'],
+            ['liability', 'Liability'],
+            ['control', 'Control'],
+            ['record', 'Record']
+          ];
+          var words = { '2': 'Yes', '1': 'Partly', '0': 'No' };
+          if (!start || !form) return;
+          start.addEventListener('click', function () {
+            form.hidden = false;
+            start.setAttribute('aria-expanded', 'true');
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var total = 0;
+            var list = document.getElementById('sgar-checklist');
+            list.innerHTML = '';
+            stages.forEach(function (stage) {
+              var picked = form.querySelector('input[name="' + stage[0] + '"]:checked');
+              var value = picked ? picked.value : '';
+              total += value === '' ? 0 : Number(value);
+              var item = document.createElement('li');
+              item.textContent = stage[1] + ': ' + (words[value] || 'Not answered');
+              list.appendChild(item);
+            });
+            document.getElementById('sgar-score').textContent = 'Instant SGAR score: ' + total + ' of 10. This is a count of your own answers: Yes = 2, Partly = 1, No = 0.';
+            document.getElementById('sgar-meter-fill').style.width = (total * 10) + '%';
+            result.hidden = false;
+          });
+          var printBtn = document.getElementById('sgar-print');
+          if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+          var dispatch = document.getElementById('sgar-dispatch');
+          if (dispatch) dispatch.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var note = document.getElementById('sgar-dispatch-note');
+            if (note) note.textContent = 'Dispatch signup is not connected yet. This field does not store or send an email address.';
+          });
+        })();
+        </script>
+</body>
+</html>
