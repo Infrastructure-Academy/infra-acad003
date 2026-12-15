@@ -431,6 +431,12 @@
       .inheritance-journey a strong { display:block; color:#ffd700; font-size:.95rem; margin-bottom:.18rem; }
       .inheritance-journey a:hover,.inheritance-journey a:focus-visible { border-color:#ffd700; }
       .inheritance-unfold { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+      /* Recently Updated roll-up: collapsed expandable section in the landing roll-up style */
+      .recent-rollup > summary { cursor:pointer; list-style:none; }
+      .recent-rollup > summary::-webkit-details-marker { display:none; }
+      .recent-rollup > summary::after { content:'\25BE  TAP TO OPEN'; display:block; text-align:center; color:#ffd700; font-size:0.75rem; letter-spacing:1px; margin-top:0.25rem; }
+      .recent-rollup[open] > summary::after { content:'\25B4  TAP TO CLOSE'; }
+      .recent-rollup > summary:focus-visible { outline:2px solid #ffd700; outline-offset:2px; }
       .inheritance-unfold details { border:1px solid rgba(255,215,0,.35); border-radius:7px; background:rgba(10,22,40,.75); overflow:hidden; }
       .inheritance-unfold summary { cursor:pointer; list-style:none; padding:.7rem .8rem; color:#fff; font-weight:700; font-size:.95rem; }
       .inheritance-unfold summary::-webkit-details-marker { display:none; }
@@ -821,7 +827,7 @@
                 });
               });
             })();
-          <\/script>
+          </script>
         </section>
 
         <!-- ACTIVE FRONT DOOR · ADDITIVE SGAR GOVERNANCE GATEWAY -->
@@ -1202,37 +1208,37 @@
                 <p style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;" data-i18n="home.framework.silk.caption">The Silk Road Paradox &mdash; Outriders controlled trade routes but built none of the infrastructure</p>
             </div>
             <div class="fw-img" style="margin-top:1.5rem;">
-                <img src="/manus-storage/Four_Clocks_Final_d7c9f66a_dfb1e6db.png"
+                <img src="/site-media/assets/Four_Clocks_Final_d7c9f66a_dfb1e6db.png"
                      alt="The Elemental Clock — Four Nested Views: Cosmic, Planetary, Civilisation, Expansion Ends"
                      loading="lazy" onclick="openLightbox(this.src)">
                 <p data-i18n="home.fw.elemental" style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;">The Elemental Clock &mdash; Four Nested Views: From the Big Bang to the End of Territorial Expansion</p>
             </div>
             <div class="fw-img" style="margin-top:1.5rem;">
-                <img src="/manus-storage/ELE_planetary_clock_56d5c2d6.png"
+                <img src="/site-media/assets/ELE_planetary_clock_56d5c2d6.png"
                      alt="ELE Planetary Clock — Earth: 4.5 Billion Years, 5 Extinction Level Events, ELE 6 Civilisational at 2050 CE"
                      loading="lazy" onclick="openLightbox(this.src)">
                 <p data-i18n="home.fw.ele_planetary" style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;">ELE Planetary Clock &mdash; Earth: 4.5 Billion Years. Five resets. ELE 6 is civilisational &mdash; 2050 CE. Act now or lose dominance.</p>
             </div>
             <div class="fw-img" style="margin-top:1.5rem;">
-                <img src="/manus-storage/GRID_IMAGE1_CORRECTED_786e844a.png"
+                <img src="/site-media/assets/GRID_IMAGE1_CORRECTED_786e844a.png"
                      alt="The Full Continuity Grid — 300,000 Years as a 1,200-Page Book: 24 Rows × 50 Columns"
                      loading="lazy" onclick="openLightbox(this.src)">
                 <p data-i18n="home.fw.continuity_grid" style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;">The Full Continuity Grid &mdash; If human history were a 1,200-page book. 24 rows = 24 hours. The grid IS the clock. Row 24 = the last hour.</p>
             </div>
             <div class="fw-img" style="margin-top:1.5rem;">
-                <img src="/manus-storage/GRID_IMAGE2_CORRECTED_67db15fe.png"
+                <img src="/site-media/assets/GRID_IMAGE2_CORRECTED_67db15fe.png"
                      alt="Row 24 Expanded — The Last Hour: 12,000 Years, Seven Scholars, 12 Relays, 500 Generations"
                      loading="lazy" onclick="openLightbox(this.src)">
                 <p data-i18n="home.fw.row24" style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;">Row 24 Expanded &mdash; The Last Hour. 12,000 years (10,000 BCE &rarr; 2050 CE). 500 generations. The only row where humanity harnesses relays. Seven Scholars. Six relays in 246 years. All still running.</p>
             </div>
             <div class="fw-img" style="margin-top:1.5rem;">
-                <img src="/manus-storage/Expansion_to_Consolidation_Timeline_f24ca2cd_c9f9975b.png"
+                <img src="/site-media/assets/Expansion_to_Consolidation_Timeline_f24ca2cd_c9f9975b.png"
                      alt="The End of Territorial Expansion: From Westphalia to Human Nodes - The Civilisational Arc"
                      loading="lazy" onclick="openLightbox(this.src)">
                 <p data-i18n="home.fw.territorial" style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;">The End of Territorial Expansion &mdash; From Westphalia to Human Nodes</p>
             </div>
             <div class="fw-img" style="margin-top:1.5rem;">
-                <img src="/manus-storage/Civilisation_Clock_Final_9318abfa_b8ba7ec9.png"
+                <img src="/site-media/assets/Civilisation_Clock_Final_9318abfa_b8ba7ec9.png"
                      alt="The Civilisation Clock — End of Territorial Expansion: 12,000 Years = 24 Hours"
                      loading="lazy" onclick="openLightbox(this.src)">
                 <p data-i18n="home.fw.timeline" style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;">End of Territorial Expansion timeline &mdash; 11 minutes to midnight on our 12,000 year clock looking to 2050. But the frontier is not land or orbit but the human frontier of the mind, body and cognition.</p>
@@ -1244,7 +1250,7 @@
                 <p data-i18n="home.fw.reading" style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;">Reading the Civilisation Clock &mdash; Four key moments in the final 43 minutes: Westphalia, Map Full, UN Charter, and Now (2026)</p>
             </div>
             <div class="fw-img" style="margin-top:1.5rem;">
-                <img src="/manus-storage/IMG_5623_e381b5c4.PNG"
+                <img src="/site-media/assets/IMG_5623_e381b5c4.PNG"
                      alt="The Relay Cone — 500 Generations of Civilisation Compressed into 12 Infrastructure Relays"
                      loading="lazy" onclick="openLightbox(this.src)">
                 <p data-i18n="home.fw.relay_cone" style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;">The Relay Cone &mdash; 500 generations of civilisation compressed into 12 infrastructure relays. Side view, top-down view, and the Seven Scholars. The first six relays span 11,500 years; the last six compress into 246 years.</p>
@@ -1253,20 +1259,20 @@
             <div style="margin-top:2.5rem;">
                 <h3 data-i18n="home.relays.title" style="text-align:center; color:var(--color-gold); font-family:Georgia,serif; font-size:1.3rem; margin-bottom:1rem;">EPISODE 1 &mdash; THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR</h3>
                 <div style="display:flex; overflow-x:auto; gap:1rem; padding:1rem 0; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;">
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/10b50af4-139a-4194-8b93-de4856eff3dc_9146bdd3_12a90e03.jpg" alt="Relay Bands - The 12 Civilisational Relays Temporal Map" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/82f11f50-0df7-40c1-9018-fe3738f8aff2_31060bf7_9a8b911a.jpg" alt="R01 FIRE — Ignition" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/9c0c3bf6-f497-44f9-8fa8-3ba3d885dcb5_00fb5a5f_0fbf6e00.jpg" alt="R02 TREE — Settlement" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/relay_r03_river_cropped_7b101d85_450053ad.jpg" alt="R03 RIVER — Water Engineering" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/relay_r04_horse_cropped_14bc4a46_b170c331.jpg" alt="R04 HORSE — Domestication" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/b6cf56b4-b863-4c78-a9df-4a3c0f986245_8bb56926_ab354d44.jpg" alt="R05 ROADS — Networks" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/11ea3068-ea4e-4f9b-823b-cf46daaf04b1_bb23fd77_c36a7c5e.jpg" alt="R06 SHIPS — Discovery" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/60191938-25d6-4330-b9d0-5b2dd26d2811_9e3229c9_2d1b352a.jpg" alt="R07 LOOM — Pattern" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/c2b8c9cc-68f5-48a8-8a52-4b739a7d9bd6_12311993_82031ea6.jpg" alt="R08 RAIL — Industry" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/43e264f2-fdaa-467f-9a91-318382426e48_d91cc38c_16e133e5.jpg" alt="R09 ENGINE — Modernity" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/a02b3156-e2a1-48c9-820d-fcab560dcaff_80549d93_77171290.jpg" alt="R10 AAA TRIAD — Triple Revolution" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/c47969d6-e1e7-4237-8498-71d42a2da5d1_1fdae64f_eeeb46e0.jpg" alt="R11 ORBIT — Space" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/e9cfd1b1-98e9-4ad9-bab6-266e99cac609_8b673dc7_7440529a.jpg" alt="R12 HUMAN NODES — Consciousness" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
-                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/manus-storage/fbe2a66a-c63e-4c3e-9fc6-979ee4a617cc_f848441b_20780c00.jpg" alt="R13 FRACTAL CONNECTOR" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/10b50af4-139a-4194-8b93-de4856eff3dc_9146bdd3_12a90e03.jpg" alt="Relay Bands - The 12 Civilisational Relays Temporal Map" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/82f11f50-0df7-40c1-9018-fe3738f8aff2_31060bf7_9a8b911a.jpg" alt="R01 FIRE — Ignition" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/9c0c3bf6-f497-44f9-8fa8-3ba3d885dcb5_00fb5a5f_0fbf6e00.jpg" alt="R02 TREE — Settlement" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/relay_r03_river_cropped_7b101d85_450053ad.jpg" alt="R03 RIVER — Water Engineering" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/relay_r04_horse_cropped_14bc4a46_b170c331.jpg" alt="R04 HORSE — Domestication" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/b6cf56b4-b863-4c78-a9df-4a3c0f986245_8bb56926_ab354d44.jpg" alt="R05 ROADS — Networks" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/11ea3068-ea4e-4f9b-823b-cf46daaf04b1_bb23fd77_c36a7c5e.jpg" alt="R06 SHIPS — Discovery" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/60191938-25d6-4330-b9d0-5b2dd26d2811_9e3229c9_2d1b352a.jpg" alt="R07 LOOM — Pattern" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/c2b8c9cc-68f5-48a8-8a52-4b739a7d9bd6_12311993_82031ea6.jpg" alt="R08 RAIL — Industry" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/43e264f2-fdaa-467f-9a91-318382426e48_d91cc38c_16e133e5.jpg" alt="R09 ENGINE — Modernity" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/a02b3156-e2a1-48c9-820d-fcab560dcaff_80549d93_77171290.jpg" alt="R10 AAA TRIAD — Triple Revolution" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/c47969d6-e1e7-4237-8498-71d42a2da5d1_1fdae64f_eeeb46e0.jpg" alt="R11 ORBIT — Space" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/e9cfd1b1-98e9-4ad9-bab6-266e99cac609_8b673dc7_7440529a.jpg" alt="R12 HUMAN NODES — Consciousness" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
+                    <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/site-media/assets/fbe2a66a-c63e-4c3e-9fc6-979ee4a617cc_f848441b_20780c00.jpg" alt="R13 FRACTAL CONNECTOR" style="height:280px; border-radius:8px; display:block;" onclick="openLightbox(this.src)"></div>
                 </div>
             </div>
 
@@ -2060,11 +2066,15 @@
 
     <!-- RECENTLY UPDATED FEED -->
     <section style="max-width:900px; margin:2rem auto; padding:1.5rem 2rem; background:rgba(10,22,40,0.85); border:1px solid rgba(255,215,0,0.15); border-radius:8px;">
+      <details class="recent-rollup" id="recent-rollup">
+        <summary class="recent-rollup-summary">
         <h2 data-i18n="home.recent.title" style="text-align:center; font-family:Georgia,serif; color:#ffd700; font-size:1.3rem; letter-spacing:2px; margin-bottom:1rem;">RECENTLY UPDATED</h2>
         <p data-i18n="home.recent.subtitle" style="text-align:center; color:rgba(255,255,255,0.5); font-size:0.75rem; margin-bottom:1.2rem;">Latest additions and modifications across the Infrastructure Academy</p>
+        </summary>
         <div id="recent-feed" style="font-family:'Courier New',monospace; font-size:0.85rem; color:#ccc;">
             <div style="text-align:center; color:#666;">Loading recent updates...</div>
         </div>
+          </details>
     </section>
     <script>
     (function() {
@@ -2841,5 +2851,23 @@
     })();
     </script>
         <script defer src="/js/sitewide-uix.js?v=20260905d"></script>
+    <script>
+    (function () {
+        // Open the Recently Updated roll-up when a link points at it (e.g. the What's New toast, #recent-feed).
+        function openRecent() {
+            var h = location.hash;
+            if (h === '#recent-feed' || h === '#recent-rollup') {
+                var d = document.getElementById('recent-rollup');
+                if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({ behavior: 'smooth' }); }, 50); }
+            }
+        }
+        document.addEventListener('click', function (e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[href="#recent-feed"], a[href="#recent-rollup"]') : null;
+            if (a) { var d = document.getElementById('recent-rollup'); if (d) d.open = true; }
+        });
+        window.addEventListener('hashchange', openRecent);
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openRecent); else openRecent();
+    })();
+    </script>
 </body>
 </html>
