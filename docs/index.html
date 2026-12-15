@@ -416,7 +416,7 @@
             background: rgba(255,215,0,0.2);
         }
 
-    <style id="inheritance-gateway-styles">
+        <style id="inheritance-gateway-styles">
       #inheritance-gateway { max-width:1180px; margin:1rem auto 1.25rem; padding:1.1rem; background:linear-gradient(135deg,rgba(9,28,51,.99),rgba(10,22,40,.98)); border:2px solid rgba(255,215,0,.65); border-radius:14px; box-shadow:0 10px 32px rgba(0,0,0,.28); }
       #inheritance-gateway .inheritance-kicker { text-align:center; color:#8dd8ff; text-transform:uppercase; letter-spacing:2px; font-size:.7rem; font-weight:700; margin:0 0 .35rem; }
       #inheritance-gateway h2 { text-align:center; color:#ffd700; font-family:'Cinzel','Georgia',serif; font-size:clamp(1.45rem,3vw,2.35rem); letter-spacing:1px; line-height:1.1; margin:.1rem 0 .4rem; }
@@ -440,6 +440,22 @@
       .inheritance-unfold .unfold-body { padding:.65rem .8rem .75rem; color:rgba(255,255,255,.75); font-size:.78rem; line-height:1.5; }
       .inheritance-unfold .unfold-body a { color:#ffd700; }
       .inheritance-discovery { display:none; }
+      .inheritance-card-rail { display:flex; gap:.55rem; overflow-x:auto; padding:.15rem .1rem .45rem; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+      .inheritance-card { flex:0 0 160px; scroll-snap-align:start; border:1px solid rgba(141,216,255,.4); border-radius:8px; background:rgba(15,39,66,.92); padding:.7rem .65rem; color:#eaf5ff; text-decoration:none; min-height:108px; }
+      .inheritance-card:hover,.inheritance-card:focus-visible { border-color:#ffd700; box-shadow:0 0 12px rgba(255,215,0,.22); }
+      .inheritance-card .card-kicker { display:block; color:#8dd8ff; font-size:.62rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:.2rem; }
+      .inheritance-card strong { display:block; color:#ffd700; font-family:'Cinzel','Georgia',serif; font-size:.95rem; margin-bottom:.25rem; }
+      .inheritance-card span { display:block; font-size:.72rem; line-height:1.35; color:rgba(255,255,255,.78); }
+      .inheritance-rail-actions { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.65rem; }
+      .inheritance-rail-actions a { display:inline-block; padding:.45rem .7rem; border:1px solid #ffd700; border-radius:6px; color:#ffd700; text-decoration:none; font-size:.72rem; letter-spacing:.5px; text-transform:uppercase; }
+      .inheritance-rail-actions a:hover,.inheritance-rail-actions a:focus-visible { background:rgba(255,215,0,.12); }
+      .inheritance-flow { margin-top:1rem; padding:.85rem .7rem .7rem; border:1px solid rgba(255,215,0,.28); border-radius:9px; background:rgba(8,18,34,.7); }
+      .inheritance-flow-title { text-align:center; color:#8dd8ff; font-size:.68rem; letter-spacing:2px; text-transform:uppercase; margin:0 0 .55rem; }
+      .inheritance-flow-steps { display:flex; gap:.35rem; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding-bottom:.2rem; }
+      .inheritance-flow-steps li { list-style:none; flex:0 0 auto; scroll-snap-align:start; min-width:118px; padding:.55rem .5rem; border:1px solid rgba(141,216,255,.35); border-radius:7px; background:rgba(15,39,66,.85); text-align:center; }
+      .inheritance-flow-steps strong { display:block; color:#ffd700; font-size:.78rem; margin-bottom:.15rem; }
+      .inheritance-flow-steps span { display:block; color:rgba(255,255,255,.75); font-size:.68rem; line-height:1.3; }
+      .inheritance-flow-tag { text-align:center; margin:.65rem 0 0; color:#ffd700; font-family:'Cinzel','Georgia',serif; letter-spacing:2px; font-size:.78rem; }
       @media(max-width:700px){
         #inheritance-gateway { margin:.65rem .65rem 1rem; padding:.85rem .7rem; }
         #inheritance-gateway .inheritance-lede { font-size:.96rem; }
@@ -449,6 +465,7 @@
         .inheritance-journey a { flex:0 0 72%; scroll-snap-align:start; }
         .inheritance-unfold { grid-template-columns:1fr; }
         .inheritance-discovery { display:block; margin:.15rem 0 .35rem; color:rgba(255,215,0,.72); text-align:right; font-size:.62rem; letter-spacing:1px; text-transform:uppercase; }
+        .inheritance-card { flex-basis:70%; }
       }
     </style>
 
@@ -674,29 +691,120 @@
 
 
         <!-- INHERITANCE-FIRST FRONT DOOR: additive UX layer over the existing Odyssey -->
-        <section id="inheritance-gateway" aria-labelledby="inheritance-title">
+                <section id="inheritance-gateway" aria-labelledby="inheritance-title">
           <p class="inheritance-kicker">Infrastructure Academy · Civilisational Systems Engineering</p>
           <h2 id="inheritance-title">Claim Your Inheritance</h2>
           <p class="inheritance-lede">The knowledge was always yours. The Academy helps you recover it.</p>
           <div class="inheritance-actions" aria-label="Choose how to enter the Academy">
-            <a class="inheritance-action" href="#section-book"><strong>▣ READ</strong><span>Discover the 12 Civilisational Relays</span></a>
-            <a class="inheritance-action" href="#issued-film-rails"><strong>▶ WATCH</strong><span>Follow the Infrastructure Odyssey</span></a>
-            <a class="inheritance-action" href="https://realityeng-epdhlkrn.manus.space" target="_blank" rel="noopener"><strong>⚙ PLAY</strong><span>Begin your journey with DAVID</span></a>
+            <a class="inheritance-action" href="#section-book" data-inherit-track="read"><strong>▣ READ</strong><span>Discover the 12 Civilisational Relays</span></a>
+            <a class="inheritance-action" href="#issued-film-rails" data-inherit-track="watch"><strong>▶ WATCH</strong><span>Follow the Infrastructure Odyssey</span></a>
+            <a class="inheritance-action" href="https://realityeng-epdhlkrn.manus.space" target="_blank" rel="noopener" data-inherit-track="play"><strong>⚙ PLAY</strong><span>Begin your journey with DAVID</span></a>
           </div>
           <p class="inheritance-discovery">Swipe to choose your journey →</p>
           <div class="inheritance-journey" aria-label="Choose your journey">
-            <a href="/pages/start-here.html"><strong>Student</strong>Learn, play and build real skills</a>
-            <a href="/pages/framework.html"><strong>Professional</strong>Apply CSE to real-world practice</a>
-            <a href="/pages/about-author.html"><strong>Institution</strong>Adopt, teach and co-develop</a>
-            <a href="#section-hero"><strong>Explorer</strong>Discover, watch and be inspired</a>
+            <a href="/pages/start-here.html" data-inherit-track="journey-student"><strong>Student</strong>Learn, play and build real skills</a>
+            <a href="/pages/framework.html" data-inherit-track="journey-professional"><strong>Professional</strong>Apply CSE to real-world practice</a>
+            <a href="/pages/about-author.html" data-inherit-track="journey-institution"><strong>Institution</strong>Adopt, teach and co-develop</a>
+            <a href="#section-hero" data-inherit-track="journey-explorer"><strong>Explorer</strong>Discover, watch and be inspired</a>
           </div>
           <div class="inheritance-unfold" aria-label="Explore the Academy">
-            <details><summary>12 Civilisational Relays</summary><div class="unfold-body">From Fire to Human Nodes — 12,000 years of progress. <a href="#section-framework">Explore the relay map ↓</a></div></details>
-            <details><summary>Featured Films &amp; Media</summary><div class="unfold-body">La Menara · Principia Tectonica · iGO · The Reality Engine. <a href="#issued-film-rails">Open the film rails ↓</a></div></details>
-            <details><summary>The CSE Framework</summary><div class="unfold-body">Method · Governance · ISI · DPM · IUMC. <a href="/pages/framework.html">Read the framework →</a></div></details>
-            <details><summary>Tools &amp; Platforms</summary><div class="unfold-body">Reality Engine · Quest · ISI Calculator · Memorial. <a href="#section-framework">Find the instruments ↓</a></div></details>
-            <details><summary>People, Partners &amp; Opportunities</summary><div class="unfold-body">Collaborate · Adopt · Invest · Contact. <a href="/pages/about-author.html">Meet the project →</a></div></details>
+            <details>
+              <summary>Choose Your Journey</summary>
+              <div class="unfold-body">
+                Four paths into the Academy — Student, Professional, Institution and Explorer.
+                <div class="inheritance-card-rail" aria-label="Journey paths">
+                  <a class="inheritance-card" href="/pages/start-here.html" data-inherit-track="path-student"><span class="card-kicker">Path</span><strong>Student</strong><span>Learn, play and build real skills</span></a>
+                  <a class="inheritance-card" href="/pages/framework.html" data-inherit-track="path-professional"><span class="card-kicker">Path</span><strong>Professional</strong><span>Apply CSE to real-world practice</span></a>
+                  <a class="inheritance-card" href="/pages/about-author.html" data-inherit-track="path-institution"><span class="card-kicker">Path</span><strong>Institution</strong><span>Adopt, teach and co-develop</span></a>
+                  <a class="inheritance-card" href="#section-hero" data-inherit-track="path-explorer"><span class="card-kicker">Path</span><strong>Explorer</strong><span>Discover, watch and be inspired</span></a>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>The 12 Civilisational Relays</summary>
+              <div class="unfold-body">
+                From Fire to Human Nodes — 12,000 years of progress.
+                <div class="inheritance-card-rail" aria-label="First four Civilisational Relays">
+                  <a class="inheritance-card" href="/volumes/volume1/relay-01-fire.html" data-inherit-track="relay-r1"><span class="card-kicker">R1</span><strong>Fire</strong><span>~10,000 BCE</span></a>
+                  <a class="inheritance-card" href="/volumes/volume1/relay-02-tree.html" data-inherit-track="relay-r2"><span class="card-kicker">R2</span><strong>Tree</strong><span>~8,000 BCE</span></a>
+                  <a class="inheritance-card" href="/volumes/volume1/relay-03-river.html" data-inherit-track="relay-r3"><span class="card-kicker">R3</span><strong>River</strong><span>~5,000 BCE</span></a>
+                  <a class="inheritance-card" href="/volumes/volume1/relay-04-horse.html" data-inherit-track="relay-r4"><span class="card-kicker">R4</span><strong>Horse</strong><span>~4,000 BCE</span></a>
+                </div>
+                <div class="inheritance-rail-actions">
+                  <a href="/pages/relay-tracker.html" data-inherit-track="explore-all-relays">Explore all 12 Relays</a>
+                  <a href="#section-framework" data-inherit-track="view-full-map">View the full map</a>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>Featured Films &amp; Media</summary>
+              <div class="unfold-body">
+                A horizontal media rail — swipe on mobile.
+                <div class="inheritance-card-rail" aria-label="Featured films and media">
+                  <a class="inheritance-card" href="/pages/la-menara.html" data-inherit-track="media-la-menara"><span class="card-kicker">Film</span><strong>La Menara</strong><span>An Infrastructure Legacy</span></a>
+                  <a class="inheritance-card" href="#issued-film-rails" data-inherit-track="media-principia"><span class="card-kicker">Film</span><strong>Principia Tectonica</strong><span>The civilisational film rail</span></a>
+                  <a class="inheritance-card" href="/play/igo" data-inherit-track="media-igo"><span class="card-kicker">Game</span><strong>iGO</strong><span>The Game</span></a>
+                  <a class="inheritance-card" href="https://realityeng-epdhlkrn.manus.space" target="_blank" rel="noopener" data-inherit-track="media-reality-engine"><span class="card-kicker">Platform</span><strong>The Reality Engine</strong><span>Begin with DAVID</span></a>
+                </div>
+                <div class="inheritance-rail-actions">
+                  <a href="#issued-film-rails" data-inherit-track="open-film-rails">Open the film rails</a>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>The CSE Framework</summary>
+              <div class="unfold-body">Method · Governance · ISI · DPM · IUMC. <a href="/pages/framework.html" data-inherit-track="cse-framework">Read the framework →</a></div>
+            </details>
+            <details>
+              <summary>Tools &amp; Platforms</summary>
+              <div class="unfold-body">
+                Reality Engine · Quest · ISI Calculator · Memorial.
+                <div class="inheritance-card-rail" aria-label="Tools and platforms">
+                  <a class="inheritance-card" href="https://realityeng-epdhlkrn.manus.space" target="_blank" rel="noopener" data-inherit-track="tool-reality"><span class="card-kicker">Tool</span><strong>Reality Engine</strong><span>Guided learning platform</span></a>
+                  <a class="inheritance-card" href="/play" data-inherit-track="tool-quest"><span class="card-kicker">Tool</span><strong>Quest</strong><span>Play and learn modes</span></a>
+                  <a class="inheritance-card" href="https://isicalc-uwdgcubw.manus.space" target="_blank" rel="noopener" data-inherit-track="tool-isi"><span class="card-kicker">Tool</span><strong>ISI Calculator</strong><span>Infrastructure Survival Index</span></a>
+                  <a class="inheritance-card" href="/memorial/" data-inherit-track="tool-memorial"><span class="card-kicker">Tool</span><strong>Memorial</strong><span>Permanent record</span></a>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>People, Partners &amp; Opportunities</summary>
+              <div class="unfold-body">Collaborate · Adopt · Invest · Contact. <a href="/pages/about-author.html" data-inherit-track="people-partners">Meet the project →</a></div>
+            </details>
           </div>
+          <div class="inheritance-flow" aria-label="The Inheritance Journey">
+            <p class="inheritance-flow-title">User journey flow</p>
+            <ol class="inheritance-flow-steps">
+              <li><strong>Discover</strong><span>Landing</span></li>
+              <li><strong>Choose</strong><span>Your Journey</span></li>
+              <li><strong>Engage</strong><span>Read / Watch / Play</span></li>
+              <li><strong>Explore</strong><span>Relays / CSE / Tools</span></li>
+              <li><strong>Join</strong><span>Academy / Xchange</span></li>
+              <li><strong>Contribute</strong><span>Build &amp; Inherit</span></li>
+            </ol>
+            <p class="inheritance-flow-tag">THE INHERITANCE JOURNEY</p>
+          </div>
+          <script>
+            (function () {
+              function track(action, label) {
+                try {
+                  if (typeof gtag === 'function') {
+                    gtag('event', action, { event_category: 'inheritance_gateway', event_label: label || action });
+                  } else if (window.dataLayer && Array.isArray(window.dataLayer)) {
+                    window.dataLayer.push({ event: 'inheritance_gateway', action: action, label: label || action });
+                  }
+                } catch (e) {}
+              }
+              document.querySelectorAll('#inheritance-gateway [data-inherit-track]').forEach(function (el) {
+                el.addEventListener('click', function () {
+                  var key = el.getAttribute('data-inherit-track') || 'click';
+                  var kind = key.indexOf('play') === 0 || key === 'play' || key === 'media-igo' || key === 'media-reality-engine' ? 'game_start'
+                    : (key === 'watch' || key.indexOf('media-') === 0 ? 'video_intent' : 'click');
+                  track(kind, key);
+                });
+              });
+            })();
+          <\/script>
         </section>
 
         <!-- ACTIVE FRONT DOOR · ADDITIVE SGAR GOVERNANCE GATEWAY -->
