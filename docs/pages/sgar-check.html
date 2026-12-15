@@ -9,6 +9,8 @@
     body { margin:0; background:#0a1628; color:#e8e8e8; font-family:Georgia,'Times New Roman',serif; }
     a { color:#ffd700; }
     .back { padding:1rem clamp(1rem, 3vw, 2.5rem); }
+    .sgar-five-roles{width:100%;max-width:none;margin:1.2rem 0 0;padding:0 clamp(1rem, 3vw, 2.5rem) 2rem;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}.sgar-five-roles .sgar-five-role{border:1px solid rgba(255,215,0,.45);border-radius:6px;padding:.65rem .4rem;text-align:center;color:#e7f1f8;font-size:.72rem}.sgar-five-roles .sgar-five-role strong{display:block;color:#ffd700;font-size:.78rem;margin-bottom:.18rem}
+    @media(max-width:700px){.sgar-five-roles{grid-template-columns:repeat(2,minmax(0,1fr))}.sgar-five-roles .sgar-five-role:last-child{grid-column:span 2}}
   </style>
 </head>
 <body>
@@ -119,5 +121,8 @@
           });
         })();
         </script>
+  <section class="sgar-five-roles" aria-label="Five governance roles">
+      <div class="sgar-five-role"><strong>MAX · ACADEMY</strong>LEARN · HARDENING</div><div class="sgar-five-role"><strong>DAVID · QUEST</strong>PLAY · QUENCHING</div><div class="sgar-five-role"><strong>ATLAS · XCHANGE</strong>PAY · FORGING</div><div class="sgar-five-role"><strong>ISAAC · MEMORIAL</strong>FEEL · TEMPERING</div><div class="sgar-five-role"><strong>JENNY · KANTEI</strong>KNOW · OBSERVER</div>
+    </section>
 </body>
 </html>
