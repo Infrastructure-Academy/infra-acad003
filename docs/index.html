@@ -440,6 +440,13 @@
       .inheritance-unfold .unfold-body { padding:.65rem .8rem .75rem; color:rgba(255,255,255,.75); font-size:.78rem; line-height:1.5; }
       .inheritance-unfold .unfold-body a { color:#ffd700; }
       .inheritance-discovery { display:none; }
+      .inheritance-map { display:flex; align-items:center; gap:.8rem; margin:0 auto 1rem; max-width:900px; padding:.55rem .7rem; border:1px solid rgba(255,215,0,.45); border-radius:8px; background:rgba(15,39,66,.78); }
+      .inheritance-map img { width:132px; height:74px; object-fit:cover; border:1px solid rgba(255,215,0,.65); border-radius:5px; cursor:zoom-in; flex-shrink:0; }
+      .inheritance-map-copy { flex:1; min-width:0; }
+      .inheritance-map-copy strong { display:block; color:#ffd700; font-family:'Cinzel','Georgia',serif; font-size:.85rem; letter-spacing:1px; }
+      .inheritance-map-copy span { display:block; color:rgba(255,255,255,.72); font-size:.72rem; margin-top:.18rem; }
+      .inheritance-map-download { display:inline-block; margin-top:.3rem; color:#ffd700; font-size:.68rem; font-weight:700; text-decoration:underline; }
+      @media(max-width:700px){ .inheritance-map { align-items:flex-start; } .inheritance-map img { width:106px; height:71px; } .inheritance-map-copy strong { font-size:.72rem; } .inheritance-map-copy span { font-size:.65rem; } }
       .inheritance-card-rail { display:flex; gap:.55rem; overflow-x:auto; padding:.15rem .1rem .45rem; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
       .inheritance-card { flex:0 0 160px; scroll-snap-align:start; border:1px solid rgba(141,216,255,.4); border-radius:8px; background:rgba(15,39,66,.92); padding:.7rem .65rem; color:#eaf5ff; text-decoration:none; min-height:108px; }
       .inheritance-card:hover,.inheritance-card:focus-visible { border-color:#ffd700; box-shadow:0 0 12px rgba(255,215,0,.22); }
@@ -695,6 +702,11 @@
           <p class="inheritance-kicker">Infrastructure Academy · Civilisational Systems Engineering</p>
           <h2 id="inheritance-title">Claim Your Inheritance</h2>
           <p class="inheritance-lede">The knowledge was always yours. The Academy helps you recover it.</p>
+          <div class="inheritance-map" aria-label="iAAi Landing Page Map">
+            <img src="/assets/iaai-landing-page-map.png" alt="iAAi Landing Page Map — Website Enhancement Plan" loading="eager" onclick="openLightbox(this.src)" title="Expand map">
+            <div class="inheritance-map-copy"><strong>iAAi LANDING PAGE MAP</strong><span>See the site at a glance · structure · navigation · unfold · experience</span><a class="inheritance-map-download" href="/assets/iaai-landing-page-map.png" download="iAAi-Landing-Page-Map.png">Expand / download PNG →</a></div>
+          </div>
+
           <div class="inheritance-actions" aria-label="Choose how to enter the Academy">
             <a class="inheritance-action" href="#section-book" data-inherit-track="read"><strong>▣ READ</strong><span>Discover the 12 Civilisational Relays</span></a>
             <a class="inheritance-action" href="#issued-film-rails" data-inherit-track="watch"><strong>▶ WATCH</strong><span>Follow the Infrastructure Odyssey</span></a>
@@ -739,7 +751,7 @@
             <details>
               <summary>Featured Films &amp; Media</summary>
               <div class="unfold-body">
-                A horizontal media rail — swipe on mobile.
+                La Menara · Principia Tectonica · iGO · The Reality Engine. A horizontal media rail — swipe on mobile.
                 <div class="inheritance-card-rail" aria-label="Featured films and media">
                   <a class="inheritance-card" href="/pages/la-menara.html" data-inherit-track="media-la-menara"><span class="card-kicker">Film</span><strong>La Menara</strong><span>An Infrastructure Legacy</span></a>
                   <a class="inheritance-card" href="#issued-film-rails" data-inherit-track="media-principia"><span class="card-kicker">Film</span><strong>Principia Tectonica</strong><span>The civilisational film rail</span></a>
