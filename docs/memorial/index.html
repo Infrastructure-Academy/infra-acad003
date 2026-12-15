@@ -6,6 +6,25 @@
 <title>Guardian of the Planet — Official Memorial</title>
 <link rel="stylesheet" href="/css/legal-readability.css">
 <link rel="stylesheet" href="/css/legal-memorial.css">
+<style>
+#grateful-partners .institutions li.with-logo { display: flex; flex-direction: column; gap: 0.55rem; }
+#grateful-partners .institutions a.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; text-decoration: none; }
+#grateful-partners .logo-plate { display: flex; align-items: center; justify-content: flex-start; min-height: 3.4rem; width: 100%; box-sizing: border-box; padding: 0.35rem 0.5rem; border-radius: 4px; }
+#grateful-partners .logo-plate.light { background: #f4f1e8; }
+#grateful-partners .logo-plate.dark { background: transparent; padding-left: 0; }
+#grateful-partners .logo-plate img { display: block; max-height: 3.1rem; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+#grateful-partners .institutions .brand-name { font-size: 1.15rem; }
+</style>
+
+<style>
+#grateful-partners details.group { margin: 0.55rem 0; border-top: 1px solid rgba(232, 197, 90, 0.28); }
+#grateful-partners details.group summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0; }
+#grateful-partners details.group summary::-webkit-details-marker { display: none; }
+#grateful-partners details.group summary::before { content: "+"; color: var(--gold); font-size: 1.3rem; line-height: 1; width: 1rem; }
+#grateful-partners details.group[open] summary::before { content: "–"; }
+#grateful-partners details.group summary h2 { margin: 0; }
+#grateful-partners details.group ul.partners { margin-top: 0.4rem; }
+</style>
 </head>
 <body>
 <nav class="doors" aria-label="Five doors">
@@ -114,8 +133,20 @@
 <p class="subtitle">The tools that built the tool</p>
 <hr class="rule">
 <p class="intent">No sponsorship. No partnership. No contract. These companies built the instruments — I built with them. 120,000 hours, one engineer, and the tools he chose. By naming them here, iAAi becomes the mirror: the builder honours the tool by what he creates, and the tool is elevated by what was built. This is free branding by association — the highest tier. The human condition: you are known by what you make possible.</p>
-<section class="group">
-<h2>THE FORGE — Personal Tools That Built iAAi</h2>
+<details class="group">
+<summary><h2>THE INSTITUTIONS — Professional Bodies</h2></summary>
+<ul class="partners institutions">
+<li class="with-logo"><a class="brand" href="https://www.engc.org.uk" target="_blank" rel="noopener noreferrer" title="Engineering Council UK — the regulatory body for the engineering profession, setting the framework for professional registration and accountability."><span class="logo-plate light"><img src="/memorial/logos/engineering-council.svg" alt="Engineering Council UK logo"></span><span class="brand-name">Engineering Council UK</span></a><span class="url">https://www.engc.org.uk</span></li>
+<li class="with-logo"><a class="brand" href="https://www.ice.org.uk" target="_blank" rel="noopener noreferrer" title="Institution of Civil Engineers."><span class="logo-plate dark"><img src="/memorial/logos/ice.png" alt="Institution of Civil Engineers logo"></span><span class="brand-name">ICE</span></a><span class="url">https://www.ice.org.uk</span></li>
+<li class="with-logo"><a class="brand" href="https://www.hkie.org.hk" target="_blank" rel="noopener noreferrer" title="Hong Kong Institution of Engineers."><span class="logo-plate light"><img src="/memorial/logos/hkie.png" alt="Hong Kong Institution of Engineers logo"></span><span class="brand-name">HKIE</span></a><span class="url">https://www.hkie.org.hk</span></li>
+<li class="with-logo"><a class="brand" href="https://www.istructe.org" target="_blank" rel="noopener noreferrer" title="Institution of Structural Engineers."><span class="logo-plate dark"><img src="/memorial/logos/istructe.svg" alt="Institution of Structural Engineers logo"></span><span class="brand-name">IStructE</span></a><span class="url">https://www.istructe.org</span></li>
+<li class="with-logo"><a class="brand" href="https://www.ciwem.org" target="_blank" rel="noopener noreferrer" title="Chartered Institution of Water and Environmental Management."><span class="logo-plate dark"><img src="/memorial/logos/ciwem.svg" alt="CIWEM logo"></span><span class="brand-name">CIWEM</span></a><span class="url">https://www.ciwem.org</span></li>
+<li class="with-logo"><a class="brand" href="https://www.theiet.org" target="_blank" rel="noopener noreferrer" title="Institution of Engineering and Technology."><span class="logo-plate light"><img src="/memorial/logos/iet.webp" alt="Institution of Engineering and Technology logo"></span><span class="brand-name">IET</span></a><span class="url">https://www.theiet.org</span></li>
+<li class="with-logo"><a class="brand" href="https://theiam.org" target="_blank" rel="noopener noreferrer" title="Institute of Asset Management — stewardship and accountability of long-life infrastructure assets."><span class="logo-plate dark"><img src="/memorial/logos/iam.svg" alt="Institute of Asset Management logo"></span><span class="brand-name">IAM</span></a><span class="url">https://theiam.org</span></li>
+</ul>
+</details>
+<details class="group">
+<summary><h2>THE FORGE — Personal Tools That Built iAAi</h2></summary>
 <ul class="partners">
 <li><a href="https://www.shokz.com" target="_blank" rel="noopener noreferrer" title="Bone conduction headsets — 10,000+ hours of audio learning while walking, running, and thinking. The ears stayed open to the world while the mind absorbed civilisations.">Shokz</a><span class="url">https://www.shokz.com</span></li>
 <li><a href="https://www.hp.com" target="_blank" rel="noopener noreferrer" title="Beamer glasses and displays — the visual interface where every iCard, every thesis, every equation was composed and reviewed at arm’s length.">HP</a><span class="url">https://www.hp.com</span></li>
@@ -129,9 +160,9 @@
 <li><a href="https://www.sony.com" target="_blank" rel="noopener noreferrer" title="Walkman to PlayStation. Sony invented personal audio and then personal gaming — two revolutions in consciousness delivery.">Sony</a><span class="url">https://www.sony.com</span></li>
 <li><a href="https://www.samsung.com" target="_blank" rel="noopener noreferrer" title="Displays, chips, phones, appliances. The Korean conglomerate that builds everything from the screen you’re reading to the memory inside it.">Samsung</a><span class="url">https://www.samsung.com</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE DIGITAL ARCHITECTURE — AI, Cloud &amp; Software</h2>
+</details>
+<details class="group">
+<summary><h2>THE DIGITAL ARCHITECTURE — AI, Cloud &amp; Software</h2></summary>
 <ul class="partners">
 <li><a href="https://www.google.com" target="_blank" rel="noopener noreferrer" title="Search, Maps, Earth, Translate, Scholar. The index of human knowledge — and the engine that made 120,000 hours of research possible.">Google</a><span class="url">https://www.google.com</span></li>
 <li><a href="https://www.microsoft.com" target="_blank" rel="noopener noreferrer" title="Windows, Office, Teams, Azure. The operating system of modern work — 40 years of infrastructure that every engineer depends on.">Microsoft</a><span class="url">https://www.microsoft.com</span></li>
@@ -142,9 +173,9 @@
 <li><a href="https://www.cisco.com" target="_blank" rel="noopener noreferrer" title="The plumbing of the internet. Every router, every switch, every packet. Cisco built the network layer that connects 5 billion people.">Cisco</a><span class="url">https://www.cisco.com</span></li>
 <li><a href="https://www.starlink.com" target="_blank" rel="noopener noreferrer" title="SpaceX satellite internet — connectivity from orbit. Starlink proved that infrastructure can be deployed from space to serve the unserved.">Starlink</a><span class="url">https://www.starlink.com</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE STORYTELLERS — Media, Film &amp; Entertainment</h2>
+</details>
+<details class="group">
+<summary><h2>THE STORYTELLERS — Media, Film &amp; Entertainment</h2></summary>
 <ul class="partners">
 <li><a href="https://www.disney.com" target="_blank" rel="noopener noreferrer" title="The multi-sensory experience blueprint. Theme parks as consciousness architecture — Disney proved that immersion teaches more than instruction.">Disney</a><span class="url">https://www.disney.com</span></li>
 <li><a href="https://www.marvel.com" target="_blank" rel="noopener noreferrer" title="The cinematic universe model. Interconnected narratives, character arcs across decades, and the proof that a shared universe scales.">Marvel</a><span class="url">https://www.marvel.com</span></li>
@@ -155,9 +186,9 @@
 <li><a href="https://www.bbc.com" target="_blank" rel="noopener noreferrer" title="The world’s public broadcaster — 100 years of trusted information infrastructure. From radio to digital, the BBC set the standard.">BBC</a><span class="url">https://www.bbc.com</span></li>
 <li><a href="https://www.espn.com" target="_blank" rel="noopener noreferrer" title="Sports broadcasting infrastructure — live events at global scale. ESPN made sport a 24-hour information system.">ESPN</a><span class="url">https://www.espn.com</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE RECORD KEEPERS — News, Publishing &amp; Media</h2>
+</details>
+<details class="group">
+<summary><h2>THE RECORD KEEPERS — News, Publishing &amp; Media</h2></summary>
 <ul class="partners">
 <li><a href="https://www.reuters.com" target="_blank" rel="noopener noreferrer" title="The wire service — raw information at the speed of light since 1851. Reuters built the nervous system of global news.">Reuters</a><span class="url">https://www.reuters.com</span></li>
 <li><a href="https://www.ap.org" target="_blank" rel="noopener noreferrer" title="The Associated Press — the cooperative that feeds every newsroom on Earth. 175 years of factual infrastructure.">AP</a><span class="url">https://www.ap.org</span></li>
@@ -169,9 +200,9 @@
 <li><a href="https://time.com" target="_blank" rel="noopener noreferrer" title="TIME Magazine — the Person of the Year. 100 years of framing who matters and why.">TIME</a><span class="url">https://time.com</span></li>
 <li><a href="https://www.nationalgeographic.com" target="_blank" rel="noopener noreferrer" title="135 years of exploration documented. National Geographic proved that storytelling and science are the same discipline when done at the highest level.">National Geographic</a><span class="url">https://www.nationalgeographic.com</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE JOURNALS — Scientific Publishing &amp; Standards</h2>
+</details>
+<details class="group">
+<summary><h2>THE JOURNALS — Scientific Publishing &amp; Standards</h2></summary>
 <ul class="partners">
 <li><a href="https://www.nature.com" target="_blank" rel="noopener noreferrer" title="Nature — the world’s most cited scientific journal since 1869. Where breakthroughs are published, peer-reviewed, and made permanent.">Nature</a><span class="url">https://www.nature.com</span></li>
 <li><a href="https://www.science.org" target="_blank" rel="noopener noreferrer" title="Science (AAAS) — the journal that published Watson &amp; Crick, the Human Genome, and the first image of a black hole.">Science</a><span class="url">https://www.science.org</span></li>
@@ -179,9 +210,9 @@
 <li><a href="https://www.ieee.org" target="_blank" rel="noopener noreferrer" title="IEEE — the Institute of Electrical and Electronics Engineers. 400,000 members, the standards body that defines how technology communicates.">IEEE</a><span class="url">https://www.ieee.org</span></li>
 <li><a href="https://www.asce.org" target="_blank" rel="noopener noreferrer" title="ASCE — the American Society of Civil Engineers. Founded 1852. The professional home of infrastructure engineering worldwide.">ASCE</a><span class="url">https://www.asce.org</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE MUSEUMS — Permanent Archives of Human Achievement</h2>
+</details>
+<details class="group">
+<summary><h2>THE MUSEUMS — Permanent Archives of Human Achievement</h2></summary>
 <ul class="partners">
 <li><a href="https://www.si.edu" target="_blank" rel="noopener noreferrer" title="The world’s largest museum complex — 154 million artefacts. The Smithsonian is the permanent archive of human achievement. The Vault’s spiritual ancestor.">Smithsonian</a><span class="url">https://www.si.edu</span></li>
 <li><a href="https://www.britishmuseum.org" target="_blank" rel="noopener noreferrer" title="The British Museum — 8 million objects, the Rosetta Stone, the Parthenon Marbles. The world’s first public national museum, est. 1753.">British Museum</a><span class="url">https://www.britishmuseum.org</span></li>
@@ -191,9 +222,9 @@
 <li><a href="https://www.guggenheim.org" target="_blank" rel="noopener noreferrer" title="The Guggenheim — Frank Lloyd Wright’s spiral in New York, Gehry’s titanium in Bilbao. Architecture as art, art as infrastructure.">Guggenheim</a><span class="url">https://www.guggenheim.org</span></li>
 <li><a href="https://www.mplus.org.hk" target="_blank" rel="noopener noreferrer" title="M+ Museum Hong Kong — Asia’s largest museum of visual culture. 65,000 sq m of consciousness architecture on the Victoria Harbour waterfront.">M+ Museum HK</a><span class="url">https://www.mplus.org.hk</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE NATIONAL LIBRARIES — Civilisation’s Memory</h2>
+</details>
+<details class="group">
+<summary><h2>THE NATIONAL LIBRARIES — Civilisation’s Memory</h2></summary>
 <ul class="partners">
 <li><a href="https://www.bl.uk" target="_blank" rel="noopener noreferrer" title="170 million items. The British National Library holds the Magna Carta, the Gutenberg Bible, and Leonardo’s notebooks. Knowledge preserved is civilisation preserved.">British Library</a><span class="url">https://www.bl.uk</span></li>
 <li><a href="https://www.loc.gov" target="_blank" rel="noopener noreferrer" title="The Library of Congress — 170 million items, the largest library on Earth. America’s memory, and the world’s reference.">Library of Congress</a><span class="url">https://www.loc.gov</span></li>
@@ -202,18 +233,18 @@
 <li><a href="https://www.nlc.cn" target="_blank" rel="noopener noreferrer" title="National Library of China — 37 million items. 5,000 years of continuous civilisation, archived and indexed.">NLC (China)</a><span class="url">https://www.nlc.cn</span></li>
 <li><a href="https://royalsociety.org" target="_blank" rel="noopener noreferrer" title="The Royal Society — est. 1660. Newton, Darwin, Hawking. The oldest scientific institution in continuous existence. Nullius in verba — take nobody’s word for it.">Royal Society</a><span class="url">https://royalsociety.org</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE FRONTIER — Space, Science &amp; Humanitarian</h2>
+</details>
+<details class="group">
+<summary><h2>THE FRONTIER — Space, Science &amp; Humanitarian</h2></summary>
 <ul class="partners">
 <li><a href="https://www.nasa.gov" target="_blank" rel="noopener noreferrer" title="The National Aeronautics and Space Administration — from Mercury to Mars. NASA proved that infrastructure extends beyond the atmosphere.">NASA</a><span class="url">https://www.nasa.gov</span></li>
 <li><a href="https://home.cern" target="_blank" rel="noopener noreferrer" title="The European Organization for Nuclear Research — the Large Hadron Collider. CERN built the machine that found the Higgs boson and invented the World Wide Web.">CERN</a><span class="url">https://home.cern</span></li>
 <li><a href="https://www.seti.org" target="_blank" rel="noopener noreferrer" title="The Search for Extraterrestrial Intelligence — listening to the cosmos. SETI is infrastructure for the question that defines us: are we alone?">SETI</a><span class="url">https://www.seti.org</span></li>
 <li><a href="https://www.ifrc.org" target="_blank" rel="noopener noreferrer" title="The International Red Cross — humanitarian infrastructure since 1863. 192 national societies, 14 million volunteers. When civilisation breaks, the Red Cross holds.">Red Cross</a><span class="url">https://www.ifrc.org</span><span class="tightened">Tightened official destination</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE GLOBAL FRAMEWORKS — International Bodies</h2>
+</details>
+<details class="group">
+<summary><h2>THE GLOBAL FRAMEWORKS — International Bodies</h2></summary>
 <ul class="partners">
 <li><a href="https://www.un.org" target="_blank" rel="noopener noreferrer" title="The United Nations — the global governance framework. 193 member states, one planetary infrastructure.">United Nations</a><span class="url">https://www.un.org</span></li>
 <li><a href="https://sdgs.un.org" target="_blank" rel="noopener noreferrer" title="17 Sustainable Development Goals — the planetary checklist. ISI₁ maps directly to the UN SDG framework. The survival index starts here.">UN SDGs</a><span class="url">https://sdgs.un.org</span></li>
@@ -224,17 +255,17 @@
 <li><a href="https://www.olympics.com" target="_blank" rel="noopener noreferrer" title="The Olympic Games — the oldest continuous human competition. 3,000 years of athletic infrastructure, from Olympia to Paris.">Olympics</a><span class="url">https://www.olympics.com</span></li>
 <li><a href="https://www.fifa.com" target="_blank" rel="noopener noreferrer" title="5 billion viewers — the most-watched event in human history. FIFA proved that sport is the universal language of infrastructure.">FIFA</a><span class="url">https://www.fifa.com</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE FINANCIAL INFRASTRUCTURE — Banks &amp; Capital</h2>
+</details>
+<details class="group">
+<summary><h2>THE FINANCIAL INFRASTRUCTURE — Banks &amp; Capital</h2></summary>
 <ul class="partners">
 <li><a href="https://www.jpmorganchase.com" target="_blank" rel="noopener noreferrer" title="JPMorgan Chase — 225 years of financial infrastructure. The bank that survived every crisis and still moves $6 trillion daily.">JPMorgan Chase</a><span class="url">https://www.jpmorganchase.com</span><span class="tightened">Tightened official destination</span></li>
 <li><a href="https://www.hsbc.com" target="_blank" rel="noopener noreferrer" title="The Hongkong and Shanghai Banking Corporation — East meets West since 1865. The financial bridge between civilisations.">HSBC</a><span class="url">https://www.hsbc.com</span></li>
 <li><a href="https://www.wellsfargo.com" target="_blank" rel="noopener noreferrer" title="Stagecoach to digital banking. Wells Fargo moved gold across the frontier and now moves capital across the planet — 163 years of financial infrastructure.">Wells Fargo</a><span class="url">https://www.wellsfargo.com</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE ENGINEERS — Automotive &amp; Industrial</h2>
+</details>
+<details class="group">
+<summary><h2>THE ENGINEERS — Automotive &amp; Industrial</h2></summary>
 <ul class="partners">
 <li><a href="https://www.rolls-royce.com" target="_blank" rel="noopener noreferrer" title="Engineering excellence — aero engines that power half the world’s wide-body aircraft. The Spirit of Ecstasy is a thesis in metal.">Rolls-Royce</a><span class="url">https://www.rolls-royce.com</span></li>
 <li><a href="https://www.astonmartin.com" target="_blank" rel="noopener noreferrer" title="British engineering art — the DB5 is a thesis in aluminium. Aston Martin proved that beauty and engineering are the same discipline.">Aston Martin</a><span class="url">https://www.astonmartin.com</span></li>
@@ -247,18 +278,18 @@
 <li><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer" title="Electric revolution — Musk proved the incumbents wrong. Tesla made sustainable transport desirable, not dutiful.">Tesla</a><span class="url">https://www.tesla.com</span></li>
 <li><a href="https://www.ge.com" target="_blank" rel="noopener noreferrer" title="Edison’s company — power generation, aviation, healthcare. GE built the infrastructure that electrified the world.">GE</a><span class="url">https://www.ge.com</span></li>
 </ul>
-</section>
-<section class="group">
-<h2>THE LIFESTYLE ARCHITECTS — Luxury, Travel &amp; Commerce</h2>
+</details>
+<details class="group">
+<summary><h2>THE LIFESTYLE ARCHITECTS — Luxury, Travel &amp; Commerce</h2></summary>
 <ul class="partners">
 <li><a href="https://www.tiffany.com" target="_blank" rel="noopener noreferrer" title="The standard of craft. When you name something Tiffany-class, everyone knows what you mean — precision, permanence, and zero compromise.">Tiffany &amp; Co.</a><span class="url">https://www.tiffany.com</span></li>
 <li><a href="https://www.virgin.com" target="_blank" rel="noopener noreferrer" title="Branson’s empire — music, airlines, space. The proof that one brand can span every domain if the founder’s vision is strong enough.">Virgin</a><span class="url">https://www.virgin.com</span></li>
 <li><a href="https://www.alibaba.com" target="_blank" rel="noopener noreferrer" title="The Eastern bridge. Alibaba connected 10 million SMEs to global trade — infrastructure at civilisational scale, built from Hangzhou.">Alibaba</a><span class="url">https://www.alibaba.com</span></li>
 <li><a href="https://www.wework.com" target="_blank" rel="noopener noreferrer" title="The shared workspace where ideas collided with strangers. Co-working as consciousness accelerator — proximity breeds innovation.">WeWork</a><span class="url">https://www.wework.com</span></li>
 </ul>
-</section>
+</details>
 <p class="more">…and more yet to be named. The list grows as the work continues. Sentinel mode — platform class.</p>
-<p class="tally">83 partners · 12 categories · Tier-One Mirror Class</p>
+<p class="tally">90 partners · 13 categories · Tier-One Mirror Class</p>
 
     <footer class="site-footer">
 <p class="footer-line">Join us for the Journey of your LIFE - the Journey is the WORK</p>
