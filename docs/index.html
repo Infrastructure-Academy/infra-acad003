@@ -440,6 +440,13 @@
       .inheritance-unfold .unfold-body { padding:.65rem .8rem .75rem; color:rgba(255,255,255,.75); font-size:.78rem; line-height:1.5; }
       .inheritance-unfold .unfold-body a { color:#ffd700; }
       .inheritance-discovery { display:none; }
+      .inheritance-map { display:flex; align-items:center; gap:.8rem; margin:0 auto 1rem; max-width:900px; padding:.55rem .7rem; border:1px solid rgba(255,215,0,.45); border-radius:8px; background:rgba(15,39,66,.78); }
+      .inheritance-map img { width:132px; height:74px; object-fit:cover; border:1px solid rgba(255,215,0,.65); border-radius:5px; cursor:zoom-in; flex-shrink:0; }
+      .inheritance-map-copy { flex:1; min-width:0; }
+      .inheritance-map-copy strong { display:block; color:#ffd700; font-family:'Cinzel','Georgia',serif; font-size:.85rem; letter-spacing:1px; }
+      .inheritance-map-copy span { display:block; color:rgba(255,255,255,.72); font-size:.72rem; margin-top:.18rem; }
+      .inheritance-map-download { display:inline-block; margin-top:.3rem; color:#ffd700; font-size:.68rem; font-weight:700; text-decoration:underline; }
+      @media(max-width:700px){ .inheritance-map { align-items:flex-start; } .inheritance-map img { width:106px; height:71px; } .inheritance-map-copy strong { font-size:.72rem; } .inheritance-map-copy span { font-size:.65rem; } }
       @media(max-width:700px){
         #inheritance-gateway { margin:.65rem .65rem 1rem; padding:.85rem .7rem; }
         #inheritance-gateway .inheritance-lede { font-size:.96rem; }
@@ -678,6 +685,11 @@
           <p class="inheritance-kicker">Infrastructure Academy · Civilisational Systems Engineering</p>
           <h2 id="inheritance-title">Claim Your Inheritance</h2>
           <p class="inheritance-lede">The knowledge was always yours. The Academy helps you recover it.</p>
+          <div class="inheritance-map" aria-label="iAAi Landing Page Map">
+            <img src="/assets/iaai-landing-page-map.png" alt="iAAi Landing Page Map — Website Enhancement Plan" loading="eager" onclick="openLightbox(this.src)" title="Expand map">
+            <div class="inheritance-map-copy"><strong>iAAi LANDING PAGE MAP</strong><span>See the site at a glance · structure · navigation · unfold · experience</span><a class="inheritance-map-download" href="/assets/iaai-landing-page-map.png" download="iAAi-Landing-Page-Map.png">Expand / download PNG →</a></div>
+          </div>
+
           <div class="inheritance-actions" aria-label="Choose how to enter the Academy">
             <a class="inheritance-action" href="#section-book"><strong>▣ READ</strong><span>Discover the 12 Civilisational Relays</span></a>
             <a class="inheritance-action" href="#issued-film-rails"><strong>▶ WATCH</strong><span>Follow the Infrastructure Odyssey</span></a>
