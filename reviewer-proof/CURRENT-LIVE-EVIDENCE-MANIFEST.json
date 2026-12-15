@@ -1,0 +1,193 @@
+{
+  "captured_at": "2026-12-15T19:31:12+08:00",
+  "deployment_commit": "83a72e9",
+  "authoritative_parent_commit": "cccb950",
+  "capture_method": "Playwright Chromium browser-rendered public pages at 1440px and 390px widths. Nonessential media/font requests were blocked only to prevent external media timeout; page HTML, CSS, layout, images and visible text were rendered from the public site.",
+  "live_routes": {
+    "homepage": {
+      "url": "https://www.infrastructure-academy.com/",
+      "observed_http_status": 200
+    },
+    "alternate": {
+      "url": "https://www.infrastructure-academy.com/site.html",
+      "observed_http_status": 200
+    },
+    "sgar": {
+      "url": "https://www.infrastructure-academy.com/pages/sgar-check.html",
+      "observed_http_status": 200
+    },
+    "mobilisation_clock": {
+      "url": "https://www.infrastructure-academy.com/mobilisation-clock.html",
+      "observed_http_status": 200
+    },
+    "civilisation_clock": {
+      "url": "https://www.infrastructure-academy.com/civilisation-clock.html",
+      "observed_http_status": 200
+    },
+    "landing_page_map": {
+      "url": "https://www.infrastructure-academy.com/assets/iaai-landing-page-map.png",
+      "observed_http_status": 200,
+      "content_type": "image/png",
+      "bytes": 3223401
+    }
+  },
+  "visible_checks": {
+    "inheritance_gateway_desktop_and_mobile": [
+      "Claim Your Inheritance heading",
+      "READ / WATCH / PLAY entry actions",
+      "iAAi Landing Page Map thumbnail",
+      "Map opens in the existing lightbox",
+      "Map download returns iAAi-Landing-Page-Map.png",
+      "Choose Your Journey and five discovery roll-ups render"
+    ],
+    "sgar_cleanup": [
+      "Exactly one homepage SGAR gateway",
+      "No duplicate inline homepage SGAR checker",
+      "Dedicated /pages/sgar-check.html route preserved"
+    ],
+    "recently_updated": [
+      "Five entries visible initially at desktop and iPhone widths",
+      "SHOW ALL control present at both widths",
+      "Full feed can be expanded deliberately"
+    ],
+    "history_discoverability": [
+      "Tools & Platforms roll-up opens",
+      "Mobilisation Clock link visible after opening Tools",
+      "Civilisation Clock link visible after opening Tools",
+      "Writing History link visible after opening Tools",
+      "Writing history content remains in the Knowledge Web section"
+    ],
+    "preserved_baseline": [
+      "LEiGO banner",
+      "six public layers",
+      "five-agent strip",
+      "films and media rails",
+      "framework, archive, Memorial, Xchange and separated domains"
+    ]
+  },
+  "browser_checks": {
+    "desktop_1440": {
+      "gateway": true,
+      "read": true,
+      "watch": true,
+      "play": true,
+      "rollups": 6,
+      "map_expanded": true,
+      "map_download_filename": true,
+      "initial_recent_entries": 5
+    },
+    "iphone_390": {
+      "gateway": true,
+      "read": true,
+      "watch": true,
+      "play": true,
+      "rollups": 6,
+      "map_expanded": true,
+      "map_download_filename": true,
+      "initial_recent_entries": 5
+    }
+  },
+  "screenshots": [
+    {
+      "file": "reviewer-proof/current-live-inheritance-desktop.png",
+      "dimensions": "1180px gateway element at 1440px viewport",
+      "sha256": "2ab5c6fdfbdb7c146d5144b8f3d083e7a910f09222b6b34b949a8771732465c5"
+    },
+    {
+      "file": "reviewer-proof/current-live-inheritance-iphone.png",
+      "dimensions": "376px gateway element at 390px viewport",
+      "sha256": "0b28b0f8ca0a49ecf0e18914c751c24d9451aac3354ab87282e26d339fe1bee8"
+    },
+    {
+      "file": "reviewer-proof/current-live-performance-desktop.png",
+      "dimensions": "1440x1000",
+      "sha256": "843623cbcb7f9d181a251df96177d9574874ef3e1beccc292f562ee5ebcd2eb0",
+      "capture": "live public homepage after 83a72e9"
+    },
+    {
+      "file": "reviewer-proof/current-live-performance-iphone.png",
+      "dimensions": "390x844",
+      "sha256": "81eb9e184bf6d183e0235facfee9189886aeb7cd04b820913cde854a8e4e07b6",
+      "capture": "live public homepage after 83a72e9"
+    }
+  ],
+  "notes": [
+    "The clock routes already existed and remain live; the change improves discoverability rather than replacing them.",
+    "The writing-history section remains the homepage Knowledge Web section: The Written Word as Infrastructure.",
+    "The Field Dispatch remains explicitly disconnected and does not store or send an email address.",
+    "Performance optimization deployed in 83a72e9 and verified on the live custom domain after Pages/CDN propagation. Lighthouse remains variable on mobile; remaining principal bottleneck is the large image/media surface below the gateway."
+  ],
+  "performance_optimization": {
+    "status": "deployed_and_live_verified",
+    "changes": [
+      "Generated docs/assets/iaai-landing-page-map-thumb.webp at 640x427, preserving aspect ratio; original PNG unchanged.",
+      "Homepage map now loads the thumbnail and opens/downloads the full-resolution PNG on demand.",
+      "Two large below-the-fold deck images now use loading=\"lazy\".",
+      "docs/index.html and docs/site.html remain synchronized."
+    ],
+    "live_asset_checks": {
+      "thumbnail_url": "https://www.infrastructure-academy.com/assets/iaai-landing-page-map-thumb.webp",
+      "thumbnail_http_status": 200,
+      "thumbnail_content_type": "image/webp",
+      "thumbnail_bytes": 82388,
+      "full_map_http_status": 200,
+      "full_map_content_type": "image/png",
+      "full_map_bytes": 3223401,
+      "homepage_markup_contains_thumbnail": true,
+      "homepage_markup_contains_full_map_lightbox_handler": true
+    },
+    "lighthouse_before": {
+      "mobile": {
+        "score": 78,
+        "fcp": "2.3 s",
+        "lcp": "2.3 s",
+        "speed_index": "10.2 s",
+        "tbt": "340 ms",
+        "cls": "0.065",
+        "tti": "22.3 s",
+        "total_transfer": "approximately 12.3 MB",
+        "image_transfer": "approximately 12.1 MB"
+      },
+      "desktop": {
+        "score": 75,
+        "fcp": "1.6 s",
+        "lcp": "1.6 s",
+        "speed_index": "3.4 s",
+        "tbt": "10 ms",
+        "cls": "0.158",
+        "tti": "1.7 s",
+        "total_transfer": "approximately 12.3 MB",
+        "image_transfer": "approximately 12.1 MB"
+      }
+    },
+    "lighthouse_after": {
+      "mobile": {
+        "score": 66,
+        "fcp": "3.7 s",
+        "lcp": "3.7 s",
+        "speed_index": "9.7 s",
+        "tbt": "310 ms",
+        "cls": "0.065",
+        "tti": "5.3 s",
+        "total_transfer": "8,207 KiB",
+        "image_transfer": "7,955,227 bytes"
+      },
+      "desktop": {
+        "score": 78,
+        "fcp": "1.5 s",
+        "lcp": "1.5 s",
+        "speed_index": "2.5 s",
+        "tbt": "10 ms",
+        "cls": "0.159",
+        "tti": "1.6 s",
+        "total_transfer": "8,949 KiB",
+        "image_transfer": "8,715,866 bytes"
+      }
+    },
+    "interpretation": "The mobile score is run-to-run variable under Lighthouse throttling, but transfer fell substantially in the fresh live run; desktop improved from 75 to 78 and Speed Index improved from 3.4 s to 2.5 s. Mobile TTI is materially lower than the earlier 22.3 s reading, while the page still has a large media surface and remains image-heavy.",
+    "fresh_lighthouse_reports": [
+      "reviewer-proof/lighthouse/homepage-mobile-optimized-final.json",
+      "reviewer-proof/lighthouse/homepage-desktop-optimized-final.json"
+    ]
+  }
+}
