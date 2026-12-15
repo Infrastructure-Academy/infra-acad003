@@ -777,6 +777,11 @@
                   <a class="inheritance-card" href="https://isicalc-uwdgcubw.manus.space" target="_blank" rel="noopener" data-inherit-track="tool-isi"><span class="card-kicker">Tool</span><strong>ISI Calculator</strong><span>Infrastructure Survival Index</span></a>
                   <a class="inheritance-card" href="/memorial/" data-inherit-track="tool-memorial"><span class="card-kicker">Tool</span><strong>Memorial</strong><span>Permanent record</span></a>
                 </div>
+                <div class="inheritance-rail-actions" aria-label="Clocks and writing history">
+                  <a href="/mobilisation-clock.html" data-inherit-track="tool-mobilisation-clock">Open the Mobilisation Clock</a>
+                  <a href="/civilisation-clock.html" data-inherit-track="tool-civilisation-clock">Open the Civilisation Clock</a>
+                  <a href="#section-knowledge" data-inherit-track="tool-writing-history">Open Writing History</a>
+                </div>
               </div>
             </details>
             <details>
@@ -2137,23 +2142,21 @@
             html += '</div></div>';
         });
         document.getElementById('recent-feed').innerHTML = html;
-        // Mobile: add show-more button for collapsed changelog
-        if (window.innerWidth <= 600 && updates.length > 5) {
+        // Keep the changelog compact on every device; visitors can expand it deliberately.
+        var feed = document.getElementById('recent-feed');
+        var entries = Array.prototype.slice.call(feed.children);
+        entries.slice(5).forEach(function (entry) { entry.style.display = 'none'; });
+        if (updates.length > 5) {
             var btn = document.createElement('div');
             btn.className = 'changelog-show-more';
             btn.textContent = 'SHOW ALL ' + updates.length + ' UPDATES \u25BC';
-            btn.style.display = 'none';
+            btn.style.cssText = 'display:block; text-align:center; padding:0.65rem; color:#ffd700; font-size:0.75rem; cursor:pointer; letter-spacing:1px; border:1px solid rgba(255,215,0,0.35); border-radius:4px; margin-top:0.65rem; background:rgba(255,215,0,0.05);';
             btn.addEventListener('click', function() {
-                var feed = document.getElementById('recent-feed');
-                if (feed.classList.contains('expanded')) {
-                    feed.classList.remove('expanded');
-                    btn.textContent = 'SHOW ALL ' + updates.length + ' UPDATES \u25BC';
-                } else {
-                    feed.classList.add('expanded');
-                    btn.textContent = 'SHOW LESS \u25B2';
-                }
+                var expanded = feed.classList.toggle('expanded');
+                entries.slice(5).forEach(function (entry) { entry.style.display = expanded ? 'flex' : 'none'; });
+                btn.textContent = expanded ? 'SHOW LESS \u25B2' : 'SHOW ALL ' + updates.length + ' UPDATES \u25BC';
             });
-            document.getElementById('recent-feed').parentNode.appendChild(btn);
+            feed.parentNode.appendChild(btn);
         }
     })();
     </script>
