@@ -415,6 +415,41 @@
             transform: scale(0.9);
             background: rgba(255,215,0,0.2);
         }
+
+    <style id="inheritance-gateway-styles">
+      #inheritance-gateway { max-width:1180px; margin:1rem auto 1.25rem; padding:1.1rem; background:linear-gradient(135deg,rgba(9,28,51,.99),rgba(10,22,40,.98)); border:2px solid rgba(255,215,0,.65); border-radius:14px; box-shadow:0 10px 32px rgba(0,0,0,.28); }
+      #inheritance-gateway .inheritance-kicker { text-align:center; color:#8dd8ff; text-transform:uppercase; letter-spacing:2px; font-size:.7rem; font-weight:700; margin:0 0 .35rem; }
+      #inheritance-gateway h2 { text-align:center; color:#ffd700; font-family:'Cinzel','Georgia',serif; font-size:clamp(1.45rem,3vw,2.35rem); letter-spacing:1px; line-height:1.1; margin:.1rem 0 .4rem; }
+      #inheritance-gateway .inheritance-lede { max-width:760px; margin:0 auto 1rem; text-align:center; color:#fff; font:1.08rem/1.5 Georgia,'Times New Roman',serif; }
+      .inheritance-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; max-width:900px; margin:0 auto 1rem; }
+      .inheritance-action { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:86px; padding:.7rem .6rem; border:2px solid #ffd700; border-radius:9px; background:linear-gradient(135deg,#173a60,#0f2440); color:#fff!important; text-decoration:none; text-align:center; transition:transform .2s,box-shadow .2s,background .2s; }
+      .inheritance-action:hover,.inheritance-action:focus-visible { transform:translateY(-2px); box-shadow:0 0 18px rgba(255,215,0,.35); background:linear-gradient(135deg,#244d76,#132c4b); }
+      .inheritance-action strong { display:block; color:#ffd700; font-family:'Cinzel','Georgia',serif; font-size:1.1rem; letter-spacing:1px; }
+      .inheritance-action span { display:block; font-size:.72rem; margin-top:.25rem; color:rgba(255,255,255,.8); }
+      .inheritance-journey { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; margin:.5rem 0 1rem; }
+      .inheritance-journey a { display:block; padding:.65rem .55rem; border:1px solid rgba(141,216,255,.5); border-radius:7px; color:#eaf5ff; text-decoration:none; text-align:center; background:rgba(15,39,66,.8); font-size:.8rem; line-height:1.35; }
+      .inheritance-journey a strong { display:block; color:#ffd700; font-size:.86rem; margin-bottom:.18rem; }
+      .inheritance-journey a:hover,.inheritance-journey a:focus-visible { border-color:#ffd700; }
+      .inheritance-unfold { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+      .inheritance-unfold details { border:1px solid rgba(255,215,0,.35); border-radius:7px; background:rgba(10,22,40,.75); overflow:hidden; }
+      .inheritance-unfold summary { cursor:pointer; list-style:none; padding:.7rem .8rem; color:#fff; font-weight:700; font-size:.86rem; }
+      .inheritance-unfold summary::-webkit-details-marker { display:none; }
+      .inheritance-unfold summary::after { content:'⌄'; float:right; color:#ffd700; font-size:1rem; }
+      .inheritance-unfold details[open] summary::after { content:'⌃'; }
+      .inheritance-unfold details[open] summary { color:#ffd700; border-bottom:1px solid rgba(255,215,0,.2); }
+      .inheritance-unfold .unfold-body { padding:.65rem .8rem .75rem; color:rgba(255,255,255,.75); font-size:.78rem; line-height:1.5; }
+      .inheritance-unfold .unfold-body a { color:#ffd700; }
+      .inheritance-discovery { display:none; }
+      @media(max-width:700px){
+        #inheritance-gateway { margin:.65rem .65rem 1rem; padding:.85rem .7rem; }
+        #inheritance-gateway .inheritance-lede { font-size:.96rem; }
+        .inheritance-actions { grid-template-columns:1fr; gap:.5rem; }
+        .inheritance-action { min-height:64px; }
+        .inheritance-journey { display:flex; overflow-x:auto; gap:.5rem; padding:.15rem .1rem .45rem; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+        .inheritance-journey a { flex:0 0 72%; scroll-snap-align:start; }
+        .inheritance-unfold { grid-template-columns:1fr; }
+        .inheritance-discovery { display:block; margin:.15rem 0 .35rem; color:rgba(255,215,0,.72); text-align:right; font-size:.62rem; letter-spacing:1px; text-transform:uppercase; }
+      }
     </style>
 
     <!-- Open Graph / Social Media -->
@@ -636,6 +671,33 @@
                 for scholars, engineers, and the next generation of civilisational builders.
             </p>
         </div>
+
+
+        <!-- INHERITANCE-FIRST FRONT DOOR: additive UX layer over the existing Odyssey -->
+        <section id="inheritance-gateway" aria-labelledby="inheritance-title">
+          <p class="inheritance-kicker">Infrastructure Academy · Civilisational Systems Engineering</p>
+          <h2 id="inheritance-title">Claim Your Inheritance</h2>
+          <p class="inheritance-lede">The knowledge was always yours. The Academy helps you recover it.</p>
+          <div class="inheritance-actions" aria-label="Choose how to enter the Academy">
+            <a class="inheritance-action" href="#section-book"><strong>▣ READ</strong><span>Discover the 12 Civilisational Relays</span></a>
+            <a class="inheritance-action" href="#issued-film-rails"><strong>▶ WATCH</strong><span>Follow the Infrastructure Odyssey</span></a>
+            <a class="inheritance-action" href="https://realityeng-epdhlkrn.manus.space" target="_blank" rel="noopener"><strong>⚙ PLAY</strong><span>Begin your journey with DAVID</span></a>
+          </div>
+          <p class="inheritance-discovery">Swipe to choose your journey →</p>
+          <div class="inheritance-journey" aria-label="Choose your journey">
+            <a href="/pages/start-here.html"><strong>Student</strong>Learn, play and build real skills</a>
+            <a href="/pages/framework.html"><strong>Professional</strong>Apply CSE to real-world practice</a>
+            <a href="/pages/about-author.html"><strong>Institution</strong>Adopt, teach and co-develop</a>
+            <a href="#section-hero"><strong>Explorer</strong>Discover, watch and be inspired</a>
+          </div>
+          <div class="inheritance-unfold" aria-label="Explore the Academy">
+            <details><summary>12 Civilisational Relays</summary><div class="unfold-body">From Fire to Human Nodes — 12,000 years of progress. <a href="#section-framework">Explore the relay map ↓</a></div></details>
+            <details><summary>Featured Films &amp; Media</summary><div class="unfold-body">La Menara · Principia Tectonica · iGO · The Reality Engine. <a href="#issued-film-rails">Open the film rails ↓</a></div></details>
+            <details><summary>The CSE Framework</summary><div class="unfold-body">Method · Governance · ISI · DPM · IUMC. <a href="/pages/framework.html">Read the framework →</a></div></details>
+            <details><summary>Tools &amp; Platforms</summary><div class="unfold-body">Reality Engine · Quest · ISI Calculator · Memorial. <a href="#section-framework">Find the instruments ↓</a></div></details>
+            <details><summary>People, Partners &amp; Opportunities</summary><div class="unfold-body">Collaborate · Adopt · Invest · Contact. <a href="/pages/about-author.html">Meet the project →</a></div></details>
+          </div>
+        </section>
 
         <!-- ACTIVE FRONT DOOR · ADDITIVE SGAR GOVERNANCE GATEWAY -->
         <section id="sgar-gateway" aria-labelledby="sgar-gateway-title">
