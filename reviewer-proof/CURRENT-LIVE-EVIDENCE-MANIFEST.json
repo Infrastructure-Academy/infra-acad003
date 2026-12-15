@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-15T19:31:12+08:00",
-  "deployment_commit": "83a72e9",
+  "captured_at": "2026-12-15T22:19:06+08:00",
+  "deployment_commit": "d885cb4",
   "authoritative_parent_commit": "cccb950",
   "capture_method": "Playwright Chromium browser-rendered public pages at 1440px and 390px widths. Nonessential media/font requests were blocked only to prevent external media timeout; page HTML, CSS, layout, images and visible text were rendered from the public site.",
   "live_routes": {
@@ -109,13 +109,26 @@
       "dimensions": "390x844",
       "sha256": "81eb9e184bf6d183e0235facfee9189886aeb7cd04b820913cde854a8e4e07b6",
       "capture": "live public homepage after 83a72e9"
+    },
+    {
+      "file": "reviewer-proof/current-live-phase12-desktop.png",
+      "dimensions": "1440x1000",
+      "sha256": "7041b08df8ccdeeaa973497dedf466575e405758df432ac76873746320ec55c1",
+      "capture": "live public homepage after d885cb4"
+    },
+    {
+      "file": "reviewer-proof/current-live-phase12-iphone.png",
+      "dimensions": "390x844",
+      "sha256": "0924470788770a415f2d2f7b3ffd18acccc9137d4c613e6e22a0bf7463d2e9ef",
+      "capture": "live public homepage after d885cb4"
     }
   ],
   "notes": [
     "The clock routes already existed and remain live; the change improves discoverability rather than replacing them.",
     "The writing-history section remains the homepage Knowledge Web section: The Written Word as Infrastructure.",
     "The Field Dispatch remains explicitly disconnected and does not store or send an email address.",
-    "Performance optimization deployed in 83a72e9 and verified on the live custom domain after Pages/CDN propagation. Lighthouse remains variable on mobile; remaining principal bottleneck is the large image/media surface below the gateway."
+    "Performance optimization deployed in 83a72e9 and verified on the live custom domain after Pages/CDN propagation. Lighthouse remains variable on mobile; remaining principal bottleneck is the large image/media surface below the gateway.",
+    "Phase 1 and Phase 2 media optimization deployed in d885cb4 and verified after custom-domain Pages propagation. Full relay originals and existing lightbox behavior are preserved."
   ],
   "performance_optimization": {
     "status": "deployed_and_live_verified",
@@ -188,6 +201,70 @@
     "fresh_lighthouse_reports": [
       "reviewer-proof/lighthouse/homepage-mobile-optimized-final.json",
       "reviewer-proof/lighthouse/homepage-desktop-optimized-final.json"
-    ]
+    ],
+    "phase_1_2_media_optimization": {
+      "status": "deployed_and_live_verified",
+      "changes": [
+        "Deferred below-the-fold hero panorama, active hero posters, edutainment imagery, QR imagery and lazy media decoding.",
+        "Deferred inactive rotating poster sources until selected by the existing rotation logic.",
+        "Generated 320px and 640px WebP derivatives for all 14 relay-strip images.",
+        "Relay cards use responsive derivatives while data-full-src preserves the original full-resolution lightbox source.",
+        "docs/index.html and docs/site.html remain byte-for-byte synchronized."
+      ],
+      "live_asset_checks": {
+        "relay_320_url": "https://www.infrastructure-academy.com/assets/relay-thumbs/relay-01-320.webp",
+        "relay_320_http_status": 200,
+        "relay_320_content_type": "image/webp",
+        "relay_320_bytes": 42292,
+        "relay_640_http_status": 200,
+        "relay_640_bytes": 112758,
+        "relay_full_source_http_status": 200,
+        "homepage_http_status": 200,
+        "alternate_http_status": 200,
+        "homepage_contains_responsive_relay_markup": true,
+        "homepage_contains_full_relay_lightbox_targets": true,
+        "homepage_contains_deferred_rotation_posters": true
+      },
+      "lighthouse_phase_1_2_final": {
+        "mobile": {
+          "score": 77,
+          "fcp": "2.3 s",
+          "lcp": "2.3 s",
+          "speed_index": "8.6 s",
+          "tbt": "420 ms",
+          "cls": "0.065",
+          "tti": "4.8 s",
+          "total_transfer": "882 KiB",
+          "image_transfer": "454,527 bytes",
+          "image_requests": 5,
+          "total_requests": 34
+        },
+        "desktop": {
+          "score": 75,
+          "fcp": "1.5 s",
+          "lcp": "1.5 s",
+          "speed_index": "3.3 s",
+          "tbt": "10 ms",
+          "cls": "0.159",
+          "tti": "1.7 s",
+          "total_transfer": "3,025 KiB",
+          "image_transfer": "2,647,642 bytes",
+          "image_requests": 19,
+          "total_requests": 48
+        }
+      },
+      "comparison_to_previous_final": {
+        "mobile_image_transfer": "approximately 7.96 MB to 455 KB",
+        "mobile_total_transfer": "approximately 8.21 MB to 882 KB",
+        "desktop_image_transfer": "approximately 8.72 MB to 2.65 MB",
+        "desktop_total_transfer": "approximately 8.95 MB to 3.03 MB",
+        "mobile_image_requests": "28 to 5",
+        "desktop_image_requests": "34 to 19"
+      },
+      "fresh_lighthouse_reports": [
+        "reviewer-proof/lighthouse/homepage-mobile-phase12-final.json",
+        "reviewer-proof/lighthouse/homepage-desktop-phase12-final.json"
+      ]
+    }
   }
 }
