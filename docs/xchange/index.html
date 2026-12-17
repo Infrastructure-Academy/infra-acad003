@@ -153,7 +153,7 @@
       font-size: 0.98rem;
       white-space: nowrap;
     }
-    .age-band, #kit-prepay, #register-interest { scroll-margin-top: 7.5rem; }
+    .age-band, #kit-prepay, #register-interest, .shelf-label, #tecton-trees { scroll-margin-top: 7.5rem; }
     .age-head {
       display: flex;
       justify-content: space-between;
@@ -339,6 +339,43 @@
       .band-flight .kit-visual { margin: 0; }
     }
 
+
+    .age-head {
+      position: sticky;
+      top: 36px;
+      z-index: 4;
+      background: #0a1628;
+      padding-top: 0.45rem;
+    }
+    .shelf-label {
+      margin: 1.25rem 0 0.55rem;
+      color: #ffd700;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .catalogue {
+      display: grid;
+      gap: 0.7rem;
+    }
+    .catalogue article h3 { font-size: 1.05rem; }
+    .catalogue .price { font-size: 1.15rem; margin-bottom: 0.45rem; }
+    .catalogue .kit-visual img { max-height: 240px; }
+    .card-fan { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+    .card-fan img { max-height: 190px; }
+    .card-fan figcaption { flex-basis: 100%; }
+    .founders { margin-top: 1.8rem; }
+    @media (max-width: 520px) {
+      .card-fan img { max-height: 148px; }
+    }
+    @media (min-width: 800px) {
+      .catalogue { grid-template-columns: 1fr 1fr; }
+      .band-flight .catalogue article {
+        display: flex;
+        grid-template-columns: none;
+      }
+    }
+
   </style>
   <link rel="stylesheet" href="/css/sitewide-image-fit.css">
   <script src="/js/sitewide-uix.js?v=20261120a" defer></script>
@@ -415,6 +452,304 @@
           </div>
         </article>
       </div>
+      <h3 class="shelf-label" id="explorer-decks">Decks, games and cards</h3>
+      <div class="catalogue">
+        <article id="cat-icard-beta56-play">
+          <div class="kit-copy">
+            <h3>IP &amp; Equations Register · Beta 56 · Play</h3>
+            <p class="price">USD 29.95</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IP &amp; Equations Register · Beta 56 · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-icard-relay-bands-play">
+          <figure class="kit-visual">
+            <img src="/assets/relay-thumbs/relay-01-640.webp" alt="Relay Bands iCard. The twelve civilisational relays." loading="lazy">
+            <figcaption>Relay Bands</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Relay Bands iCard · Play</h3>
+            <p class="price">USD 29</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Bands iCard · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-relay-pt1-play">
+          <figure class="kit-visual">
+            <img src="/tecton-icards/01-hearth-fire.jpg" alt="Relay Block 1 iCard, Hearth Fire." loading="lazy">
+            <figcaption>Hearth Fire</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Relay Deck Part 1 (R01-R06) · Play</h3>
+            <p class="price">USD 39</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Deck Part 1 (R01-R06) · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-relay-pt2-play">
+          <figure class="kit-visual">
+            <img src="/assets/relay-thumbs/relay-08-640.webp" alt="Relay 7 Loom card. R07 opens Relay Deck Part 2." loading="lazy">
+            <figcaption>Relay 7 Loom</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Relay Deck Part 2 (R07-R12) · Play</h3>
+            <p class="price">USD 39</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Deck Part 2 (R07-R12) · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-lamenara-icards-play">
+          <div class="kit-copy">
+            <h3>La Menara iCards (12) · Play</h3>
+            <p class="price">USD 19</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="La Menara iCards (12) · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-equations-play">
+          <div class="kit-copy">
+            <h3>IP &amp; Equations Register Deck (56) · Play</h3>
+            <p class="price">USD 29</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IP &amp; Equations Register Deck (56) · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-bitpoints-start">
+          <figure class="kit-visual">
+            <img src="/assets/images/bitpoints/bitpoints-series1-60-card-contact-sheet.jpg" alt="BitPoints Series 1 contact sheet. The 13-card Relay starter is the Relay suit on this sheet." loading="lazy">
+            <figcaption>Relay suit on the Series 1 sheet</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>BitPoints Relay Starter (13 cards) · Play</h3>
+            <p class="price">USD 19</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="BitPoints Relay Starter (13 cards) · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-equipment-play">
+          <div class="kit-copy">
+            <h3>Equipment Suite (20 cards) · Play</h3>
+            <p class="price">USD 29</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Equipment Suite (20 cards) · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-disney-7phase">
+          <div class="kit-copy">
+            <h3>7-Phase Imagineering Worked Example (7 cards) · Play</h3>
+            <p class="price">USD 19</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="7-Phase Imagineering Worked Example (7 cards) · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-vehicle-play">
+          <div class="kit-copy">
+            <h3>IAAi Vehicle Deck (33 cards) · Play</h3>
+            <p class="price">USD 24</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IAAi Vehicle Deck (33 cards) · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-skunk-igo-universe-beta">
+          <div class="kit-copy">
+            <h3>iGO Universe iCard Set · PoC BETA (digital bundle)</h3>
+            <p class="price">USD 79</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="iGO Universe iCard Set · PoC BETA (digital bundle)">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="shelf-label" id="explorer-instruments">Instruments</h3>
+      <div class="catalogue">
+        <article id="cat-ins-orient-play">
+          <div class="kit-copy">
+            <h3>Pocket Compass · Play</h3>
+            <p class="price">USD 22</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Pocket Compass · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-obs-play">
+          <div class="kit-copy">
+            <h3>Pocket Magnifier · Play</h3>
+            <p class="price">USD 18</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Pocket Magnifier · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-lvl-play">
+          <div class="kit-copy">
+            <h3>Mini Spirit Level · Play</h3>
+            <p class="price">USD 14</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Mini Spirit Level · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-meas-play">
+          <div class="kit-copy">
+            <h3>Plastic Vernier Caliper · Play</h3>
+            <p class="price">USD 12</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Plastic Vernier Caliper · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-nav-play">
+          <div class="kit-copy">
+            <h3>Folding Map &amp; Ruler · Play</h3>
+            <p class="price">USD 15</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Folding Map &amp; Ruler · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-rec-play">
+          <div class="kit-copy">
+            <h3>Field Notebook · Play</h3>
+            <p class="price">USD 9</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Field Notebook · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="shelf-label" id="explorer-workshop">Workshop</h3>
+      <div class="catalogue">
+        <article id="cat-single-pdf-intro">
+          <div class="kit-copy">
+            <h3>Calories to Consciousness — Intro (PDF)</h3>
+            <p class="price">USD 9</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Calories to Consciousness — Intro (PDF)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-single-sticker-set">
+          <div class="kit-copy">
+            <h3>Complete Sticker Set (15 designs)</h3>
+            <p class="price">USD 15</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Complete Sticker Set (15 designs)">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="shelf-label" id="explorer-library">Library</h3>
+      <div class="catalogue">
+        <article id="cat-man-relay-play">
+          <div class="kit-copy">
+            <h3>Player's Manual · Relay Spinner · Play</h3>
+            <p class="price">USD 9</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Relay Spinner · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-dungeon-play">
+          <div class="kit-copy">
+            <h3>Player's Manual · Dungeon Crawl · Play</h3>
+            <p class="price">USD 9</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Dungeon Crawl · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-grey-play">
+          <div class="kit-copy">
+            <h3>Player's Manual · Grey Matter · Play</h3>
+            <p class="price">USD 12</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Grey Matter · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-odyssey-v1-play">
+          <div class="kit-copy">
+            <h3>An Infrastructure Odyssey · Vol 1 · Play</h3>
+            <p class="price">USD 14</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="An Infrastructure Odyssey · Vol 1 · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-lib-blade-bridge-v1">
+          <div class="kit-copy">
+            <h3>The Blade and the Bridge · Mastery Intro (Digital)</h3>
+            <p class="price">USD 9.95</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="The Blade and the Bridge · Mastery Intro (Digital)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-cert-relay">
+          <div class="kit-copy">
+            <h3>Relay Completion Certificate (Digital)</h3>
+            <p class="price">USD 0</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Completion Certificate (Digital)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-vol1-play">
+          <div class="kit-copy">
+            <h3>Volume 1 · The Perspective · Play</h3>
+            <p class="price">USD 19</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Volume 1 · The Perspective · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-vol2-play">
+          <div class="kit-copy">
+            <h3>Volume 2 · The Guide · Play</h3>
+            <p class="price">USD 19</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Volume 2 · The Guide · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-phb-d135-play">
+          <div class="kit-copy">
+            <h3>D135 · Player's Handbook V2 · Play</h3>
+            <p class="price">USD 19</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="D135 · Player's Handbook V2 · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-junior-play">
+          <div class="kit-copy">
+            <h3>Junior Player's Handbook · v1.1 PoC BETA · Play</h3>
+            <p class="price">USD 15</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Junior Player's Handbook · v1.1 PoC BETA · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-qst-pm-explore">
+          <div class="kit-copy">
+            <h3>Player's Manual — Explore Mode</h3>
+            <p class="price">USD 24</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual — Explore Mode">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="age-band band-flight" id="flight-deck" aria-labelledby="flight-heading">
@@ -436,6 +771,335 @@
             <div class="actions">
               <a class="prepay" href="https://buy.stripe.com/aFa6oHfAscLh6ly2ZJbZe07" target="_blank" rel="noopener noreferrer" aria-label="Prepay the Navigator Kit">Prepay</a>
               <button type="button" class="interest-pick" data-item="Navigator Kit">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="shelf-label" id="flight-decks">Decks, games and cards</h3>
+      <div class="catalogue">
+        <article id="cat-icard-beta56-field">
+          <div class="kit-copy">
+            <h3>IP &amp; Equations Register · Beta 56 · Field</h3>
+            <p class="price">USD 45</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IP &amp; Equations Register · Beta 56 · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-icard-relay-bands-field">
+          <figure class="kit-visual">
+            <img src="/assets/relay-thumbs/relay-01-640.webp" alt="Relay Bands iCard. The twelve civilisational relays." loading="lazy">
+            <figcaption>Relay Bands</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Relay Bands iCard · Field</h3>
+            <p class="price">USD 79</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Bands iCard · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-relay-pt1-field">
+          <figure class="kit-visual">
+            <img src="/tecton-trees/03-olive.webp" alt="Tecton Trees iCard, Sacred Olive. Relay Block 2, in Relay Deck Part 1." loading="lazy">
+            <figcaption>Sacred Olive</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Relay Deck Part 1 (R01-R06) · Field</h3>
+            <p class="price">USD 99</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Deck Part 1 (R01-R06) · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-relay-pt2-field">
+          <figure class="kit-visual">
+            <img src="/assets/relay-thumbs/relay-13-640.webp" alt="Relay 12 Human Nodes card. R12 closes Relay Deck Part 2." loading="lazy">
+            <figcaption>Relay 12 Human Nodes</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Relay Deck Part 2 (R07-R12) · Field</h3>
+            <p class="price">USD 99</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Deck Part 2 (R07-R12) · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-relay-master-field">
+          <figure class="kit-visual">
+            <img src="/exhibition/relay-1-fire-plate.jpg" alt="Relay 1 Fire card from the relay set." loading="lazy">
+            <figcaption>Relay 1 Fire</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Relay Deck Master (R01-R12) · Field</h3>
+            <p class="price">USD 149</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Deck Master (R01-R12) · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-lamenara-icards-field">
+          <div class="kit-copy">
+            <h3>La Menara iCards (12) · Field</h3>
+            <p class="price">USD 49</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="La Menara iCards (12) · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-lamenara-combined-field">
+          <div class="kit-copy">
+            <h3>La Menara Combined Set (24 cards) · Field</h3>
+            <p class="price">USD 89</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="La Menara Combined Set (24 cards) · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-equations-field">
+          <div class="kit-copy">
+            <h3>IP &amp; Equations Register Deck (56) · Field</h3>
+            <p class="price">USD 79</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IP &amp; Equations Register Deck (56) · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-bitpoints-full">
+          <figure class="kit-visual">
+            <img src="/assets/images/bitpoints/bitpoints-series1-60-card-contact-sheet.jpg" alt="BitPoints Series 1, the sixty-card contact sheet." loading="lazy">
+            <figcaption>Series 1, 60 cards</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>BitPoints Series 1 Complete (60 cards) · Field</h3>
+            <p class="price">USD 69</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="BitPoints Series 1 Complete (60 cards) · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-equipment-field">
+          <div class="kit-copy">
+            <h3>Equipment Suite (20 cards) · Field</h3>
+            <p class="price">USD 79</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Equipment Suite (20 cards) · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-vehicle-field">
+          <div class="kit-copy">
+            <h3>IAAi Vehicle Deck (33 cards) · Field</h3>
+            <p class="price">USD 69</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IAAi Vehicle Deck (33 cards) · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-skunk-d20-dcsn-beta">
+          <div class="kit-copy">
+            <h3>D20 · DCSN Diamond Spider Network · BETA v7</h3>
+            <p class="price">USD 129</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="D20 · DCSN Diamond Spider Network · BETA v7">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="shelf-label" id="flight-instruments">Instruments</h3>
+      <div class="catalogue">
+        <article id="cat-ins-orient-field">
+          <div class="kit-copy">
+            <h3>Silva Ranger Compass · Field</h3>
+            <p class="price">USD 65</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Silva Ranger Compass · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-obs-field">
+          <div class="kit-copy">
+            <h3>8×32 Binoculars · Field</h3>
+            <p class="price">USD 85</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="8×32 Binoculars · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-lvl-field">
+          <div class="kit-copy">
+            <h3>Stanley-class 300mm Level · Field</h3>
+            <p class="price">USD 45</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Stanley-class 300mm Level · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-meas-field">
+          <div class="kit-copy">
+            <h3>Stainless Digital Caliper · Field</h3>
+            <p class="price">USD 75</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Stainless Digital Caliper · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-nav-field">
+          <div class="kit-copy">
+            <h3>Waterproof Topo Map Set · Field</h3>
+            <p class="price">USD 45</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Waterproof Topo Map Set · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-rec-field">
+          <div class="kit-copy">
+            <h3>Rite-in-the-Rain Notebook · Field</h3>
+            <p class="price">USD 22</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Rite-in-the-Rain Notebook · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-skunk-telescope-field">
+          <div class="kit-copy">
+            <h3>Exo-scope · Field</h3>
+            <p class="price">USD 185</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Exo-scope · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-skunk-chemset-field">
+          <div class="kit-copy">
+            <h3>Chem Set · Field</h3>
+            <p class="price">USD 145</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Chem Set · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="shelf-label" id="flight-workshop">Workshop</h3>
+      <div class="catalogue">
+        <article id="cat-single-map-world">
+          <div class="kit-copy">
+            <h3>World Map Poster (A2)</h3>
+            <p class="price">USD 22</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="World Map Poster (A2)">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="shelf-label" id="flight-library">Library</h3>
+      <div class="catalogue">
+        <article id="cat-man-relay-field">
+          <div class="kit-copy">
+            <h3>Player's Manual · Relay Spinner · Field</h3>
+            <p class="price">USD 18</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Relay Spinner · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-dungeon-field">
+          <div class="kit-copy">
+            <h3>Player's Manual · Dungeon Crawl · Field</h3>
+            <p class="price">USD 22</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Dungeon Crawl · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-grey-field">
+          <div class="kit-copy">
+            <h3>Player's Manual · Grey Matter · Field</h3>
+            <p class="price">USD 24</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Grey Matter · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-flight-play">
+          <div class="kit-copy">
+            <h3>Player's Manual · Flight Deck · Play</h3>
+            <p class="price">USD 15</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Flight Deck · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-flight-field">
+          <div class="kit-copy">
+            <h3>Player's Manual · Flight Deck · Field</h3>
+            <p class="price">USD 28</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Flight Deck · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-flight-heritage">
+          <div class="kit-copy">
+            <h3>Player's Manual · Flight Deck · Heritage</h3>
+            <p class="price">USD 95</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Flight Deck · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-odyssey-v1-field">
+          <div class="kit-copy">
+            <h3>An Infrastructure Odyssey · Vol 1 · Field</h3>
+            <p class="price">USD 28</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="An Infrastructure Odyssey · Vol 1 · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-vol1-field">
+          <div class="kit-copy">
+            <h3>Volume 1 · The Perspective · Field</h3>
+            <p class="price">USD 39</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Volume 1 · The Perspective · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-vol2-field">
+          <div class="kit-copy">
+            <h3>Volume 2 · The Guide · Field</h3>
+            <p class="price">USD 39</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Volume 2 · The Guide · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-phb-d135-field">
+          <div class="kit-copy">
+            <h3>D135 · Player's Handbook V2 · Field (Designed Edition)</h3>
+            <p class="price">USD 49</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="D135 · Player's Handbook V2 · Field (Designed Edition)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-news-relay-cert">
+          <div class="kit-copy">
+            <h3>Relay Completion Certificate</h3>
+            <p class="price">USD 18</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Completion Certificate">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-qst-pm-build">
+          <div class="kit-copy">
+            <h3>Player's Manual — Build Mode</h3>
+            <p class="price">USD 24</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual — Build Mode">Register interest</button>
             </div>
           </div>
         </article>
@@ -481,9 +1145,450 @@
           </div>
         </article>
       </div>
+      <h3 class="shelf-label" id="scholar-decks">Decks, games and cards</h3>
+      <div class="catalogue">
+        <article id="tecton-trees">
+          <figure class="kit-visual card-fan">
+            <img src="/tecton-trees/01-norse-ash.webp" alt="Tecton Trees iCard, Sacred Norse Ash." loading="lazy">
+            <img src="/tecton-trees/03-olive.webp" alt="Tecton Trees iCard, Sacred Olive." loading="lazy">
+            <img src="/tecton-trees/04-english-oak.webp" alt="Tecton Trees iCard, Sacred English Oak." loading="lazy">
+            <figcaption>Norse Ash · Olive · English Oak</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Tecton Trees Deck</h3>
+            <p class="tagline">52-card spec.</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Tecton Trees Deck">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-icard-beta56-heritage">
+          <div class="kit-copy">
+            <h3>IP &amp; Equations Register · Beta 56 · Heritage</h3>
+            <p class="price">USD 85</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IP &amp; Equations Register · Beta 56 · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-icard-reg651-soon">
+          <div class="kit-copy">
+            <h3>iCard Master Registry · 651 · Leather-bound (Coming Soon)</h3>
+            <p class="price">USD 250</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="iCard Master Registry · 651 · Leather-bound (Coming Soon)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-icard-relay-bands-heritage">
+          <figure class="kit-visual">
+            <img src="/assets/relay-thumbs/relay-01-640.webp" alt="Relay Bands iCard. The twelve civilisational relays." loading="lazy">
+            <figcaption>Relay Bands</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Relay Bands iCard · Heritage</h3>
+            <p class="price">USD 219</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Bands iCard · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-relay-master-heritage">
+          <figure class="kit-visual">
+            <img src="/assets/relay-thumbs/relay-07-640.webp" alt="Relay 6 Ships card from the relay set." loading="lazy">
+            <figcaption>Relay 6 Ships</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Relay Deck Master (R01-R12) · Heritage</h3>
+            <p class="price">USD 399</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Deck Master (R01-R12) · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-lamenara-combined-heritage">
+          <div class="kit-copy">
+            <h3>La Menara Combined Set · Heritage Wall Edition</h3>
+            <p class="price">USD 219</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="La Menara Combined Set · Heritage Wall Edition">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-equations-heritage">
+          <div class="kit-copy">
+            <h3>IP &amp; Equations Register Deck (56) · Heritage</h3>
+            <p class="price">USD 249</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IP &amp; Equations Register Deck (56) · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-deck-vehicle-heritage">
+          <div class="kit-copy">
+            <h3>IAAi Vehicle Deck · Heritage (33 cards + framed TB-1 ARROW print)</h3>
+            <p class="price">USD 189</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IAAi Vehicle Deck · Heritage (33 cards + framed TB-1 ARROW print)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-skunk-d00-principia-tectonica">
+          <div class="kit-copy">
+            <h3>D00 · Principia Tectonica — An Opus</h3>
+            <p class="price">USD 199</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="D00 · Principia Tectonica — An Opus">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-skunk-d52-catalogue">
+          <div class="kit-copy">
+            <h3>D52 · Complete Catalogue</h3>
+            <p class="price">USD 299</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="D52 · Complete Catalogue">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-skunk-d100-principia-infrastructura">
+          <div class="kit-copy">
+            <h3>D100 · Principia Infrastructura — The Dearden Field (Centurion)</h3>
+            <p class="price">USD 999</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="D100 · Principia Infrastructura — The Dearden Field (Centurion)">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="shelf-label" id="scholar-instruments">Instruments</h3>
+      <div class="catalogue">
+        <article id="cat-ins-orient-heritage">
+          <div class="kit-copy">
+            <h3>Brass Lensatic Compass · Heritage</h3>
+            <p class="price">USD 195</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Brass Lensatic Compass · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-obs-heritage">
+          <div class="kit-copy">
+            <h3>Zeiss-class Monocular · Heritage</h3>
+            <p class="price">USD 245</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Zeiss-class Monocular · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-lvl-heritage">
+          <div class="kit-copy">
+            <h3>Hardwood &amp; Brass Level · Heritage</h3>
+            <p class="price">USD 165</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Hardwood &amp; Brass Level · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-meas-heritage">
+          <div class="kit-copy">
+            <h3>Mitutoyo-class Caliper · Heritage</h3>
+            <p class="price">USD 285</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Mitutoyo-class Caliper · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-nav-heritage">
+          <div class="kit-copy">
+            <h3>Leather Map Case · Heritage</h3>
+            <p class="price">USD 165</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Leather Map Case · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-ins-rec-heritage">
+          <div class="kit-copy">
+            <h3>Leather Field-book · Heritage</h3>
+            <p class="price">USD 95</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Leather Field-book · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="shelf-label" id="scholar-workshop">Workshop</h3>
+      <div class="catalogue">
+        <article id="cat-single-dice-master">
+          <figure class="kit-visual">
+            <img src="/shop/art/kit-master.jpg" alt="Gold D20, the Master die." loading="lazy">
+            <figcaption>Gold D20</figcaption>
+          </figure>
+          <div class="kit-copy">
+            <h3>Master D20 (single die)</h3>
+            <p class="price">USD 19</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Master D20 (single die)">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <h3 class="shelf-label" id="scholar-library">Library</h3>
+      <div class="catalogue">
+        <article id="cat-man-relay-heritage">
+          <div class="kit-copy">
+            <h3>Player's Manual · Relay Spinner · Heritage</h3>
+            <p class="price">USD 65</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Relay Spinner · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-dungeon-heritage">
+          <div class="kit-copy">
+            <h3>Player's Manual · Dungeon Crawl · Heritage</h3>
+            <p class="price">USD 75</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Dungeon Crawl · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-grey-heritage">
+          <div class="kit-copy">
+            <h3>Player's Manual · Grey Matter · Heritage</h3>
+            <p class="price">USD 85</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Grey Matter · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-scholar-play">
+          <div class="kit-copy">
+            <h3>Player's Manual · Scholar · Play</h3>
+            <p class="price">USD 18</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Scholar · Play">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-scholar-field">
+          <div class="kit-copy">
+            <h3>Player's Manual · Scholar · Field</h3>
+            <p class="price">USD 35</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Scholar · Field">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-man-scholar-heritage">
+          <div class="kit-copy">
+            <h3>Player's Manual · Scholar · Heritage</h3>
+            <p class="price">USD 115</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Player's Manual · Scholar · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-odyssey-v1-heritage">
+          <div class="kit-copy">
+            <h3>An Infrastructure Odyssey · Vol 1 · Heritage</h3>
+            <p class="price">USD 85</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="An Infrastructure Odyssey · Vol 1 · Heritage">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-cert-relay-heritage">
+          <div class="kit-copy">
+            <h3>Relay Completion Plaque (Heritage)</h3>
+            <p class="price">USD 85</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Relay Completion Plaque (Heritage)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-skunk-checkpoint-pin">
+          <div class="kit-copy">
+            <h3>Pioneer Checkpoint Pin (numbered)</h3>
+            <p class="price">USD 25</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Pioneer Checkpoint Pin (numbered)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-skunk-founders-plaque">
+          <div class="kit-copy">
+            <h3>Founders Wall Plaque (engraveable)</h3>
+            <p class="price">USD 125</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founders Wall Plaque (engraveable)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-vol1-heritage">
+          <div class="kit-copy">
+            <h3>La Menara · The Remarkable Relays · Heritage Edition (Vol 1)</h3>
+            <p class="price">USD 399</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="La Menara · The Remarkable Relays · Heritage Edition (Vol 1)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-phb-d135-heritage">
+          <div class="kit-copy">
+            <h3>D135 · Player's Handbook V2 · Heritage (291pp Hardcover)</h3>
+            <p class="price">USD 149</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="D135 · Player's Handbook V2 · Heritage (291pp Hardcover)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-book-vehicle-catalogue">
+          <div class="kit-copy">
+            <h3>IAAi Vehicle Catalogue · Heritage (82pp oversized)</h3>
+            <p class="price">USD 349</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IAAi Vehicle Catalogue · Heritage (82pp oversized)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-aca-ip-reg">
+          <div class="kit-copy">
+            <h3>IP &amp; Equations Register — Academy Edition</h3>
+            <p class="price">USD 29.95</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="IP &amp; Equations Register — Academy Edition">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-mem-dearden-cw">
+          <div class="kit-copy">
+            <h3>Dearden Collected Works</h3>
+            <p class="price">USD 125</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Dearden Collected Works">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <p class="quiet">Workshop singles are interest only. No payment. Choose one in the form below.</p>
+    <section class="founders" id="founding-builders" aria-labelledby="founders-heading">
+      <h2 id="founders-heading" class="shelf-label">Founding Builders</h2>
+      <div class="catalogue">
+        <article id="cat-fb-personal-pioneer">
+          <div class="kit-copy">
+            <h3>Founding Builder · Pioneer Steward (Free)</h3>
+            <p class="price">USD 0</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Pioneer Steward (Free)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-personal-named">
+          <div class="kit-copy">
+            <h3>Founding Builder · Named Steward ($100)</h3>
+            <p class="price">USD 100</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Named Steward ($100)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-personal-lineage">
+          <div class="kit-copy">
+            <h3>Founding Builder · Lineage Steward ($500)</h3>
+            <p class="price">USD 500</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Lineage Steward ($500)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-personal-cornerstone">
+          <div class="kit-copy">
+            <h3>Founding Builder · Cornerstone Steward ($1,000)</h3>
+            <p class="price">USD 1,000</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Cornerstone Steward ($1,000)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-inst-university">
+          <div class="kit-copy">
+            <h3>Founding Builder · University Team ($5/student/yr)</h3>
+            <p class="price">USD 5</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · University Team ($5/student/yr)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-inst-department">
+          <div class="kit-copy">
+            <h3>Founding Builder · Department ($2,500/yr)</h3>
+            <p class="price">USD 2,500</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Department ($2,500/yr)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-inst-institution">
+          <div class="kit-copy">
+            <h3>Founding Builder · Institution ($10,000/yr)</h3>
+            <p class="price">USD 10,000</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Institution ($10,000/yr)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-inst-patron">
+          <div class="kit-copy">
+            <h3>Founding Builder · Patron ($1,000/yr)</h3>
+            <p class="price">USD 1,000</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Patron ($1,000/yr)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-inst-bronze">
+          <div class="kit-copy">
+            <h3>Founding Builder · Bronze ($5,000/yr)</h3>
+            <p class="price">USD 5,000</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Bronze ($5,000/yr)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-inst-silver">
+          <div class="kit-copy">
+            <h3>Founding Builder · Silver ($25,000/yr)</h3>
+            <p class="price">USD 25,000</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Silver ($25,000/yr)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-inst-gold">
+          <div class="kit-copy">
+            <h3>Founding Builder · Gold ($100,000/yr)</h3>
+            <p class="price">USD 100,000</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Gold ($100,000/yr)">Register interest</button>
+            </div>
+          </div>
+        </article>
+        <article id="cat-fb-inst-platinum">
+          <div class="kit-copy">
+            <h3>Founding Builder · Platinum ($500,000/yr)</h3>
+            <p class="price">USD 500,000</p>
+            <div class="actions">
+              <button type="button" class="interest-pick" data-item="Founding Builder · Platinum ($500,000/yr)">Register interest</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="quiet">Catalogue singles are interest only. No payment. Choose one in the form below.</p>
     <footer class="terms">
       <p>First batch. The 30-day window starts at 20:20:54 Hong Kong time on 19 November 2026 and ends at 20:20:54 Hong Kong time on 19 December 2026. Working goal USD 1,950 (50 Explorer-equivalents at the USD 39 shelf price). If the goal is not met by the end of the window, every prepayment is refunded in full.</p>
     </footer>
@@ -494,8 +1599,126 @@
       <p>Source door: <strong id="interest-source">/xchange/</strong></p>
       <form id="interest-form">
         <label>Item of interest
-          <select name="item" required>
-            <option value="Catalogue generally">Catalogue generally</option><option value="Explorer Kit">Explorer Kit</option><option value="Apprentice Kit">Apprentice Kit</option><option value="Navigator Kit">Navigator Kit</option><option value="Scholar Kit">Scholar Kit</option><option value="Master Kit">Master Kit</option><option value="Calories to Consciousness — Intro (PDF)">Calories to Consciousness — Intro (PDF)</option><option value="Master D20 (single die)">Master D20 (single die)</option><option value="World Map Poster (A2)">World Map Poster (A2)</option><option value="Complete Sticker Set (15 designs)">Complete Sticker Set (15 designs)</option><option value="BitPoints Relay Starter (13 cards)">BitPoints Relay Starter (13 cards)</option><option value="BitPoints Series 1 Complete (60 cards)">BitPoints Series 1 Complete (60 cards)</option><option value="Equipment Suite (20 cards)">Equipment Suite (20 cards)</option><option value="Equipment Suite (20 cards), Field">Equipment Suite (20 cards), Field</option><option value="7-Phase Imagineering Worked Example (7 cards)">7-Phase Imagineering Worked Example (7 cards)</option>
+                    <select name="item" required>
+            <option value="Catalogue generally">Catalogue generally</option>
+            <option value="Explorer Kit">Explorer Kit</option>
+            <option value="Apprentice Kit">Apprentice Kit</option>
+            <option value="Navigator Kit">Navigator Kit</option>
+            <option value="Scholar Kit">Scholar Kit</option>
+            <option value="Master Kit">Master Kit</option>
+            <option value="Calories to Consciousness — Intro (PDF)">Calories to Consciousness — Intro (PDF)</option>
+            <option value="Master D20 (single die)">Master D20 (single die)</option>
+            <option value="World Map Poster (A2)">World Map Poster (A2)</option>
+            <option value="Complete Sticker Set (15 designs)">Complete Sticker Set (15 designs)</option>
+            <option value="BitPoints Relay Starter (13 cards)">BitPoints Relay Starter (13 cards)</option>
+            <option value="BitPoints Series 1 Complete (60 cards)">BitPoints Series 1 Complete (60 cards)</option>
+            <option value="Equipment Suite (20 cards)">Equipment Suite (20 cards)</option>
+            <option value="Equipment Suite (20 cards), Field">Equipment Suite (20 cards), Field</option>
+            <option value="7-Phase Imagineering Worked Example (7 cards)">7-Phase Imagineering Worked Example (7 cards)</option>
+            <option value="Player's Manual · Relay Spinner · Play">Player's Manual · Relay Spinner · Play</option>
+            <option value="Player's Manual · Relay Spinner · Field">Player's Manual · Relay Spinner · Field</option>
+            <option value="Player's Manual · Relay Spinner · Heritage">Player's Manual · Relay Spinner · Heritage</option>
+            <option value="Player's Manual · Dungeon Crawl · Play">Player's Manual · Dungeon Crawl · Play</option>
+            <option value="Player's Manual · Dungeon Crawl · Field">Player's Manual · Dungeon Crawl · Field</option>
+            <option value="Player's Manual · Dungeon Crawl · Heritage">Player's Manual · Dungeon Crawl · Heritage</option>
+            <option value="Player's Manual · Grey Matter · Play">Player's Manual · Grey Matter · Play</option>
+            <option value="Player's Manual · Grey Matter · Field">Player's Manual · Grey Matter · Field</option>
+            <option value="Player's Manual · Grey Matter · Heritage">Player's Manual · Grey Matter · Heritage</option>
+            <option value="Player's Manual · Flight Deck · Play">Player's Manual · Flight Deck · Play</option>
+            <option value="Player's Manual · Flight Deck · Field">Player's Manual · Flight Deck · Field</option>
+            <option value="Player's Manual · Flight Deck · Heritage">Player's Manual · Flight Deck · Heritage</option>
+            <option value="Player's Manual · Scholar · Play">Player's Manual · Scholar · Play</option>
+            <option value="Player's Manual · Scholar · Field">Player's Manual · Scholar · Field</option>
+            <option value="Player's Manual · Scholar · Heritage">Player's Manual · Scholar · Heritage</option>
+            <option value="IP &amp; Equations Register · Beta 56 · Play">IP &amp; Equations Register · Beta 56 · Play</option>
+            <option value="IP &amp; Equations Register · Beta 56 · Field">IP &amp; Equations Register · Beta 56 · Field</option>
+            <option value="IP &amp; Equations Register · Beta 56 · Heritage">IP &amp; Equations Register · Beta 56 · Heritage</option>
+            <option value="iCard Master Registry · 651 · Leather-bound (Coming Soon)">iCard Master Registry · 651 · Leather-bound (Coming Soon)</option>
+            <option value="An Infrastructure Odyssey · Vol 1 · Play">An Infrastructure Odyssey · Vol 1 · Play</option>
+            <option value="An Infrastructure Odyssey · Vol 1 · Field">An Infrastructure Odyssey · Vol 1 · Field</option>
+            <option value="An Infrastructure Odyssey · Vol 1 · Heritage">An Infrastructure Odyssey · Vol 1 · Heritage</option>
+            <option value="Relay Bands iCard · Play">Relay Bands iCard · Play</option>
+            <option value="Relay Bands iCard · Field">Relay Bands iCard · Field</option>
+            <option value="Relay Bands iCard · Heritage">Relay Bands iCard · Heritage</option>
+            <option value="The Blade and the Bridge · Mastery Intro (Digital)">The Blade and the Bridge · Mastery Intro (Digital)</option>
+            <option value="Relay Completion Certificate (Digital)">Relay Completion Certificate (Digital)</option>
+            <option value="Relay Completion Plaque (Heritage)">Relay Completion Plaque (Heritage)</option>
+            <option value="Pocket Compass · Play">Pocket Compass · Play</option>
+            <option value="Silva Ranger Compass · Field">Silva Ranger Compass · Field</option>
+            <option value="Brass Lensatic Compass · Heritage">Brass Lensatic Compass · Heritage</option>
+            <option value="Pocket Magnifier · Play">Pocket Magnifier · Play</option>
+            <option value="8×32 Binoculars · Field">8×32 Binoculars · Field</option>
+            <option value="Zeiss-class Monocular · Heritage">Zeiss-class Monocular · Heritage</option>
+            <option value="Mini Spirit Level · Play">Mini Spirit Level · Play</option>
+            <option value="Stanley-class 300mm Level · Field">Stanley-class 300mm Level · Field</option>
+            <option value="Hardwood &amp; Brass Level · Heritage">Hardwood &amp; Brass Level · Heritage</option>
+            <option value="Plastic Vernier Caliper · Play">Plastic Vernier Caliper · Play</option>
+            <option value="Stainless Digital Caliper · Field">Stainless Digital Caliper · Field</option>
+            <option value="Mitutoyo-class Caliper · Heritage">Mitutoyo-class Caliper · Heritage</option>
+            <option value="Folding Map &amp; Ruler · Play">Folding Map &amp; Ruler · Play</option>
+            <option value="Waterproof Topo Map Set · Field">Waterproof Topo Map Set · Field</option>
+            <option value="Leather Map Case · Heritage">Leather Map Case · Heritage</option>
+            <option value="Field Notebook · Play">Field Notebook · Play</option>
+            <option value="Rite-in-the-Rain Notebook · Field">Rite-in-the-Rain Notebook · Field</option>
+            <option value="Leather Field-book · Heritage">Leather Field-book · Heritage</option>
+            <option value="Pioneer Checkpoint Pin (numbered)">Pioneer Checkpoint Pin (numbered)</option>
+            <option value="Founders Wall Plaque (engraveable)">Founders Wall Plaque (engraveable)</option>
+            <option value="Exo-scope · Field">Exo-scope · Field</option>
+            <option value="Chem Set · Field">Chem Set · Field</option>
+            <option value="Volume 1 · The Perspective · Play">Volume 1 · The Perspective · Play</option>
+            <option value="Volume 1 · The Perspective · Field">Volume 1 · The Perspective · Field</option>
+            <option value="La Menara · The Remarkable Relays · Heritage Edition (Vol 1)">La Menara · The Remarkable Relays · Heritage Edition (Vol 1)</option>
+            <option value="Volume 2 · The Guide · Play">Volume 2 · The Guide · Play</option>
+            <option value="Volume 2 · The Guide · Field">Volume 2 · The Guide · Field</option>
+            <option value="D135 · Player's Handbook V2 · Play">D135 · Player's Handbook V2 · Play</option>
+            <option value="D135 · Player's Handbook V2 · Field (Designed Edition)">D135 · Player's Handbook V2 · Field (Designed Edition)</option>
+            <option value="D135 · Player's Handbook V2 · Heritage (291pp Hardcover)">D135 · Player's Handbook V2 · Heritage (291pp Hardcover)</option>
+            <option value="Junior Player's Handbook · v1.1 PoC BETA · Play">Junior Player's Handbook · v1.1 PoC BETA · Play</option>
+            <option value="Relay Deck Part 1 (R01-R06) · Play">Relay Deck Part 1 (R01-R06) · Play</option>
+            <option value="Relay Deck Part 1 (R01-R06) · Field">Relay Deck Part 1 (R01-R06) · Field</option>
+            <option value="Relay Deck Part 2 (R07-R12) · Play">Relay Deck Part 2 (R07-R12) · Play</option>
+            <option value="Relay Deck Part 2 (R07-R12) · Field">Relay Deck Part 2 (R07-R12) · Field</option>
+            <option value="Relay Deck Master (R01-R12) · Field">Relay Deck Master (R01-R12) · Field</option>
+            <option value="Relay Deck Master (R01-R12) · Heritage">Relay Deck Master (R01-R12) · Heritage</option>
+            <option value="La Menara iCards (12) · Play">La Menara iCards (12) · Play</option>
+            <option value="La Menara iCards (12) · Field">La Menara iCards (12) · Field</option>
+            <option value="La Menara Combined Set (24 cards) · Field">La Menara Combined Set (24 cards) · Field</option>
+            <option value="La Menara Combined Set · Heritage Wall Edition">La Menara Combined Set · Heritage Wall Edition</option>
+            <option value="IP &amp; Equations Register Deck (56) · Play">IP &amp; Equations Register Deck (56) · Play</option>
+            <option value="IP &amp; Equations Register Deck (56) · Field">IP &amp; Equations Register Deck (56) · Field</option>
+            <option value="IP &amp; Equations Register Deck (56) · Heritage">IP &amp; Equations Register Deck (56) · Heritage</option>
+            <option value="BitPoints Relay Starter (13 cards) · Play">BitPoints Relay Starter (13 cards) · Play</option>
+            <option value="BitPoints Series 1 Complete (60 cards) · Field">BitPoints Series 1 Complete (60 cards) · Field</option>
+            <option value="Equipment Suite (20 cards) · Play">Equipment Suite (20 cards) · Play</option>
+            <option value="Equipment Suite (20 cards) · Field">Equipment Suite (20 cards) · Field</option>
+            <option value="7-Phase Imagineering Worked Example (7 cards) · Play">7-Phase Imagineering Worked Example (7 cards) · Play</option>
+            <option value="IAAi Vehicle Deck (33 cards) · Play">IAAi Vehicle Deck (33 cards) · Play</option>
+            <option value="IAAi Vehicle Deck (33 cards) · Field">IAAi Vehicle Deck (33 cards) · Field</option>
+            <option value="IAAi Vehicle Deck · Heritage (33 cards + framed TB-1 ARROW print)">IAAi Vehicle Deck · Heritage (33 cards + framed TB-1 ARROW print)</option>
+            <option value="IAAi Vehicle Catalogue · Heritage (82pp oversized)">IAAi Vehicle Catalogue · Heritage (82pp oversized)</option>
+            <option value="iGO Universe iCard Set · PoC BETA (digital bundle)">iGO Universe iCard Set · PoC BETA (digital bundle)</option>
+            <option value="D00 · Principia Tectonica — An Opus">D00 · Principia Tectonica — An Opus</option>
+            <option value="IP &amp; Equations Register — Academy Edition">IP &amp; Equations Register — Academy Edition</option>
+            <option value="D20 · DCSN Diamond Spider Network · BETA v7">D20 · DCSN Diamond Spider Network · BETA v7</option>
+            <option value="Relay Completion Certificate">Relay Completion Certificate</option>
+            <option value="Dearden Collected Works">Dearden Collected Works</option>
+            <option value="Player's Manual — Build Mode">Player's Manual — Build Mode</option>
+            <option value="Player's Manual — Explore Mode">Player's Manual — Explore Mode</option>
+            <option value="D52 · Complete Catalogue">D52 · Complete Catalogue</option>
+            <option value="D100 · Principia Infrastructura — The Dearden Field (Centurion)">D100 · Principia Infrastructura — The Dearden Field (Centurion)</option>
+            <option value="Founding Builder · Pioneer Steward (Free)">Founding Builder · Pioneer Steward (Free)</option>
+            <option value="Founding Builder · Named Steward ($100)">Founding Builder · Named Steward ($100)</option>
+            <option value="Founding Builder · Lineage Steward ($500)">Founding Builder · Lineage Steward ($500)</option>
+            <option value="Founding Builder · Cornerstone Steward ($1,000)">Founding Builder · Cornerstone Steward ($1,000)</option>
+            <option value="Founding Builder · University Team ($5/student/yr)">Founding Builder · University Team ($5/student/yr)</option>
+            <option value="Founding Builder · Department ($2,500/yr)">Founding Builder · Department ($2,500/yr)</option>
+            <option value="Founding Builder · Institution ($10,000/yr)">Founding Builder · Institution ($10,000/yr)</option>
+            <option value="Founding Builder · Patron ($1,000/yr)">Founding Builder · Patron ($1,000/yr)</option>
+            <option value="Founding Builder · Bronze ($5,000/yr)">Founding Builder · Bronze ($5,000/yr)</option>
+            <option value="Founding Builder · Silver ($25,000/yr)">Founding Builder · Silver ($25,000/yr)</option>
+            <option value="Founding Builder · Gold ($100,000/yr)">Founding Builder · Gold ($100,000/yr)</option>
+            <option value="Founding Builder · Platinum ($500,000/yr)">Founding Builder · Platinum ($500,000/yr)</option>
+            <option value="Tecton Trees Deck">Tecton Trees Deck</option>
           </select>
         </label>
         <label>Contact email
@@ -527,7 +1750,7 @@
       if (sourceNode) sourceNode.textContent = source;
       document.querySelectorAll('.interest-pick').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          form.elements.item.value = btn.getAttribute('data-item');
+          form.elements.namedItem('item').value = btn.getAttribute('data-item');
           document.getElementById('register-interest').scrollIntoView({ behavior: 'smooth', block: 'start' });
           form.elements.email.focus();
         });
@@ -545,7 +1768,7 @@
       }
       form.addEventListener('submit', function (event) {
         event.preventDefault();
-        var item = form.elements.item.value;
+        var item = form.elements.namedItem('item').value;
         var email = form.elements.email.value.trim();
         var name = form.elements.name.value.trim();
         var note = form.elements.note.value.trim();
