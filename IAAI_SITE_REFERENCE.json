@@ -255,6 +255,10 @@
     {
       "time": "2026-12-11T13:40+08:00",
       "note": "Same branch cursor/landing-header-gap-3793, pull request 57, not merged. Live host unchanged. Laptop opening #legal-first-face now uses the main column, the same width as the film rails, instead of the 46rem cap. The tagline keeps of Both together. Below 1366 the tracking is tightened so 1280 stays one line. At 390 the tagline uses the full row, so BOTH is not left on a line with the beta mark. Phone layouts do not overflow. Quest hrefs and Press Play wording stay."
+    },
+    {
+      "time": "2026-12-28T20:40+08:00",
+      "note": "First controlled commercial tranche prepared on cursor/commercial-tranche-one-ce40. Not merged. Four homepage paths stay Explorer, Student, Professional, Institution. Dispatch form added beneath those paths. No subscriber store is configured, so addresses are not saved. BETA Deck homepage links now open /deck.html pre-order. Pre-order hold stays. Campaign UTM register added. GA4 events prepared; receipt in GA4 not verified. TRE-GLP save/restore lives on app.infrastructure-academy.com, not this repo."
     }
   ],
   "things_i_keep_rediscovering": {

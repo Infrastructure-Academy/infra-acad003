@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/js/ga4-boot.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2V0JTTFM97"></script>
 <script>
@@ -469,6 +470,14 @@
       .inheritance-flow-steps strong { display:block; color:#ffd700; font-size:.86rem; margin-bottom:.15rem; }
       .inheritance-flow-steps span { display:block; color:rgba(255,255,255,.75); font-size:.78rem; line-height:1.3; }
       .inheritance-flow-tag { text-align:center; margin:.65rem 0 0; color:#ffd700; font-family:'Cinzel','Georgia',serif; letter-spacing:2px; font-size:.84rem; }
+      #academy-dispatch { margin:1rem 0 0.4rem; padding:0.95rem 0.9rem; border:1px solid rgba(255,215,0,.45); border-radius:9px; background:rgba(8,18,34,.78); }
+      #academy-dispatch h2 { text-align:left; font-size:clamp(1.15rem,2.2vw,1.55rem); margin:0 0 .4rem; }
+      #academy-dispatch p { color:rgba(255,255,255,.82); margin:0 0 .7rem; font-size:.95rem; line-height:1.45; }
+      #academy-dispatch form { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; }
+      #academy-dispatch label { color:#ffd700; font-size:.85rem; }
+      #academy-dispatch input[type="email"] { flex:1 1 16rem; min-height:2.75rem; padding:.5rem .7rem; border:1px solid rgba(255,215,0,.5); border-radius:6px; background:#0f1f3a; color:#fff; font-size:1rem; }
+      #academy-dispatch button { min-height:2.75rem; padding:.6rem 1rem; border:0; border-radius:6px; background:#ffd700; color:#0a1628; font:700 1rem Georgia,'Times New Roman',serif; cursor:pointer; }
+      #academy-dispatch .dispatch-note { margin:.55rem 0 0; font-size:.9rem; color:rgba(255,255,255,.78); }
       @media(max-width:700px){
         #inheritance-gateway { margin:.65rem .65rem 1rem; padding:.85rem .7rem; }
         #inheritance-gateway .inheritance-lede { font-size:.96rem; }
@@ -725,6 +734,16 @@
             <a href="/pages/framework.html" data-inherit-track="journey-professional"><strong>Professional</strong>Apply CSE to real-world practice</a>
             <a href="/pages/about-author.html" data-inherit-track="journey-institution"><strong>Institution</strong>Adopt, teach and co-develop</a>
           </div>
+          <section id="academy-dispatch" aria-labelledby="academy-dispatch-title">
+            <h2 id="academy-dispatch-title">Join the Infrastructure Academy Dispatch</h2>
+            <p>The four paths above remain the way into the Academy: Explorer, Student, Professional and Institution. Leave an email address if you want Academy notes. This form does not replace those paths.</p>
+            <form id="academy-dispatch-form" data-dispatch-capture data-dispatch-source="homepage-dispatch" data-note-id="academy-dispatch-note">
+              <label for="academy-dispatch-email">Email address</label>
+              <input id="academy-dispatch-email" name="email" type="email" autocomplete="email" required placeholder="Email address">
+              <button type="submit">Join the Dispatch</button>
+            </form>
+            <p class="dispatch-note" id="academy-dispatch-note" data-dispatch-note role="status">No subscriber store is configured on this website yet. A completed form will say so, and the address will not be saved.</p>
+          </section>
           <div class="inheritance-unfold" aria-label="Explore the Academy">
             <details>
               <summary>Choose Your Journey</summary>
@@ -2058,9 +2077,10 @@
             <img loading="lazy" decoding="async" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/deck_ace_signal_3565409e.png" alt="Survival Formula" style="width:140px; border:1px solid #ffd700;">
         </div>
         <p data-i18n="home.deck.price" style="color:#ffd700; font-size:1.3rem; font-weight:bold; margin-bottom:1rem;">US$29.95</p>
+        <p data-i18n="home.deck.preorder" style="color:#e0e0e0; max-width:600px; margin:0 auto 1rem; font-size:0.95rem;">BETA pre-order. The deck is not yet for sale. These buttons open the product page. They do not take payment.</p>
         <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-            <a href="finance-admin.html" style="display:inline-block; background:#ffd700; color:#0a1628; padding:0.75rem 2rem; font-weight:bold; text-decoration:none; font-size:0.95rem;">View Full Deck</a>
-            <a href="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/IAAI_IP_Equations_Register_Deck_56_Cards_AI_02f9060c.pdf" target="_blank" style="display:inline-block; background:transparent; color:#ffd700; padding:0.75rem 2rem; font-weight:bold; text-decoration:none; font-size:0.95rem; border:2px solid #ffd700;">Download PDF</a>
+            <a href="/deck.html?utm_source=academy&amp;utm_medium=homepage&amp;utm_campaign=tranche1_deck_preorder" style="display:inline-block; background:#ffd700; color:#0a1628; padding:0.75rem 2rem; font-weight:bold; text-decoration:none; font-size:0.95rem;">View Full Deck</a>
+            <a href="/deck.html?utm_source=academy&amp;utm_medium=homepage&amp;utm_campaign=tranche1_deck_preorder#pre-order" style="display:inline-block; background:transparent; color:#ffd700; padding:0.75rem 2rem; font-weight:bold; text-decoration:none; font-size:0.95rem; border:2px solid #ffd700;">Download PDF</a>
         </div>
     </section>
 
@@ -2873,6 +2893,9 @@
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openRecent); else openRecent();
     })();
     </script>
-    <script src="/js/connect-bar.js?v=20261224c" defer></script>
+    <script src="/js/dispatch-config.js" defer></script>
+    <script src="/js/dispatch-capture.js" defer></script>
+    <script src="/js/ga4-academy.js" defer></script>
+    <script src="/js/connect-bar.js?v=20261228a" defer></script>
 </body>
 </html>
