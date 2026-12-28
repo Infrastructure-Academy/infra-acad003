@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="/js/ga4-boot.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2V0JTTFM97"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2V0JTTFM97');
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3-Minute SGAR Governance Check · Infrastructure Academy</title>
@@ -65,13 +74,13 @@
             <ol id="sgar-checklist" style="margin:0 0 0.8rem 1.2rem; padding:0;"></ol>
             <button type="button" id="sgar-print" style="display:inline-flex; align-items:center; min-height:2.75rem; padding:0.6rem 1rem; border:1px solid #ffd700; border-radius:6px; background:transparent; color:#ffd700; font:700 1rem Georgia,'Times New Roman',serif; cursor:pointer;">Print 1-page checklist</button>
           </div>
-          <form id="sgar-dispatch" style="margin-top:1.1rem;" onsubmit="return false;">
+          <form id="sgar-dispatch" data-dispatch-capture data-dispatch-source="sgar-dispatch" data-note-id="sgar-dispatch-note" style="margin-top:1.1rem;">
             <label for="sgar-email" style="display:block; margin:0 0 0.4rem; color:#ffd700;">JOIN THE FIELD DISPATCH: Enter email for your 1-Page Checklist &amp; Bi-Weekly Governance Brief.</label>
             <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
               <input id="sgar-email" name="email" type="email" autocomplete="email" placeholder="Email" style="flex:1 1 16rem; min-height:2.75rem; padding:0.5rem 0.7rem; border:1px solid rgba(255,215,0,0.5); border-radius:6px; background:#0f1f3a; color:#fff; font-size:1rem;">
               <button type="submit" style="min-height:2.75rem; padding:0.6rem 1rem; border:0; border-radius:6px; background:#ffd700; color:#0a1628; font:700 1rem Georgia,'Times New Roman',serif; cursor:pointer;">Join</button>
             </div>
-            <p id="sgar-dispatch-note" style="margin:0.5rem 0 0; font-size:1rem;">Dispatch signup is not connected yet. This field does not store or send an email address.</p>
+            <p id="sgar-dispatch-note" data-dispatch-note style="margin:0.5rem 0 0; font-size:1rem;">No subscriber store is configured on this website yet. This form cannot send the checklist or a brief, and a completed address will not be saved.</p>
           </form>
           <p style="margin:1rem 0 0; color:#ffd700;">Prove before you build. Capability may be delegated; accountability cannot.</p>
         </section>
@@ -113,17 +122,15 @@
           });
           var printBtn = document.getElementById('sgar-print');
           if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
-          var dispatch = document.getElementById('sgar-dispatch');
-          if (dispatch) dispatch.addEventListener('submit', function (event) {
-            event.preventDefault();
-            var note = document.getElementById('sgar-dispatch-note');
-            if (note) note.textContent = 'Dispatch signup is not connected yet. This field does not store or send an email address.';
-          });
+          /* Dispatch capture is handled by /js/dispatch-capture.js. */
         })();
         </script>
   <section class="sgar-five-roles" aria-label="Five governance roles">
       <div class="sgar-five-role"><strong>MAX · ACADEMY</strong>LEARN · HARDENING</div><div class="sgar-five-role"><strong>DAVID · QUEST</strong>PLAY · QUENCHING</div><div class="sgar-five-role"><strong>ATLAS · XCHANGE</strong>PAY · FORGING</div><div class="sgar-five-role"><strong>ISAAC · MEMORIAL</strong>FEEL · TEMPERING</div><div class="sgar-five-role"><strong>JENNY · KANTEI</strong>KNOW · OBSERVER</div>
     </section>
-    <script src="/js/connect-bar.js?v=20261224c" defer></script>
+    <script src="/js/dispatch-config.js" defer></script>
+    <script src="/js/dispatch-capture.js" defer></script>
+    <script src="/js/ga4-academy.js" defer></script>
+    <script src="/js/connect-bar.js?v=20261228a" defer></script>
 </body>
 </html>

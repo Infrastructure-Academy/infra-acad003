@@ -7,6 +7,13 @@
   window.__iaaiConnectBar = true;
   if (/http-equiv=["']?refresh/i.test(document.documentElement.innerHTML.slice(0, 4000))) return;
 
+  if (!window.__iaaiGa4Academy) {
+    var ga = document.createElement('script');
+    ga.src = '/js/ga4-academy.js';
+    ga.defer = true;
+    document.head.appendChild(ga);
+  }
+
   var LINKS = [
     { name: 'X / Twitter', href: 'https://x.com/dearden_ni37258', bg: '#000000', fg: '#ffffff', bd: '#555555',
       svg: '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>' },

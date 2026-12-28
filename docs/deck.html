@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/js/ga4-boot.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2V0JTTFM97"></script>
 <script>
@@ -594,7 +595,7 @@
                         <button class="btn-buy btn-buy-secondary" type="button" disabled>Not yet for sale</button>
                     </div>
                 </div>
-                <a href="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/IAAI_IP_Equations_Register_Deck_56_Cards_AI_02f9060c.pdf" class="btn-download" target="_blank">Preview PDF (Free)</a>
+                <a href="#pre-order" class="btn-download">PDF pre-order — not yet for sale</a>
             </div>
         </section>
 
@@ -722,10 +723,19 @@
         </section>
 
         <!-- Bottom CTA -->
-        <section style="text-align:center; padding:3rem 2rem; max-width:600px; margin:0 auto;">
+        <section id="pre-order" style="text-align:center; padding:3rem 2rem; max-width:640px; margin:0 auto;">
             <h2 style="font-family:var(--font-heading); color:var(--color-accent-gold); font-size:1.6rem; margin-bottom:1rem;">Own the Complete Collection</h2>
             <p style="color:var(--color-text-secondary); margin-bottom:1.5rem;">55 cards. 38 equations. 15 IP assets. One connected system from Calories to Consciousness.</p>
+            <p style="color:#e0e0e0; margin-bottom:1.2rem;">BETA pre-order. The deck is not yet for sale. This page does not take payment and does not open a checkout.</p>
             <button class="btn-buy" type="button" disabled style="font-size:1.1rem; padding:1rem 3rem;">Not yet for sale</button>
+            <form id="deck-preorder-form" data-dispatch-capture data-dispatch-source="deck-preorder" data-note-id="deck-preorder-note" style="margin:1.4rem auto 0; max-width:28rem; text-align:left;">
+                <label for="deck-preorder-email" style="display:block; color:#ffd700; margin-bottom:0.4rem;">Register pre-order interest</label>
+                <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+                    <input id="deck-preorder-email" name="email" type="email" autocomplete="email" required placeholder="Email address" style="flex:1 1 14rem; min-height:2.75rem; padding:0.5rem 0.7rem; border:1px solid rgba(255,215,0,0.5); border-radius:6px; background:#0f1f3a; color:#fff;">
+                    <button type="submit" style="min-height:2.75rem; padding:0.6rem 1rem; border:0; border-radius:6px; background:#ffd700; color:#0a1628; font-weight:bold; cursor:pointer;">Register interest</button>
+                </div>
+                <p id="deck-preorder-note" data-dispatch-note role="status" style="margin:0.55rem 0 0; color:var(--color-text-secondary); font-size:0.9rem;">Interest is not an order and not a payment. No subscriber store is configured yet, so an address entered here is not saved.</p>
+            </form>
             <p style="color:var(--color-text-secondary); font-size:0.8rem; margin-top:1rem;">4 Elements Consulting Limited &middot; The Dearden Field &middot; D52 &middot; March 2026</p>
         </section>
     </main>
@@ -928,6 +938,9 @@
     })();
     </script>
 
-    <script src="/js/connect-bar.js?v=20261224c" defer></script>
+    <script src="/js/dispatch-config.js" defer></script>
+    <script src="/js/dispatch-capture.js" defer></script>
+    <script src="/js/ga4-academy.js" defer></script>
+    <script src="/js/connect-bar.js?v=20261228a" defer></script>
 </body>
 </html>
