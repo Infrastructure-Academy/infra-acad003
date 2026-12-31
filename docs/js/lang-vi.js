@@ -884,7 +884,7 @@ window.IA_LANG_VI = {
     "home.dominion.title": "Mất Quyền Thống Trị — Khủng Hoảng Hội Tụ",
     "home.dominion.text": "Lần đặt lại thứ sáu sẽ không đến từ không gian. Nó đã ở đây — trong việc chuyển giao quyền ra quyết định, thiết kế và quản trị từ hệ thống con người sang hệ thống máy móc. Không phải tuyệt chủng. Thay thế. Cơ sở hạ tầng đã mang nền văn minh suốt 12.000 năm đang hội tụ nhanh hơn bất kỳ thế hệ nào có thể hấp thụ. Đây là khủng hoảng hội tụ. Tập 2 vẽ nên kiến trúc của sự liên tục nhân loại.",
     "home.fw.ele_planetary": "Đồng Hồ Hành Tinh ELE — Trái Đất: 4,5 tỷ năm. Năm lần đặt lại. ELE 6 mang tính văn minh — 2050. Hành động ngay hoặc mất quyền thống trị.",
-    "home.fw.continuity_grid": "Lưới Liên Tục Đầy Đủ — Nếu lịch sử nhân loại là cuốn sách 1.200 trang. 24 hàng = 24 giờ. Lưới chính LÀ đồng hồ. Hàng 24 = giờ cuối cùng.",
+    "home.fw.continuity_grid": "Lưới Liên Tục Đầy Đủ — Nếu lịch sử nhân loại là cuốn sách 1.200 trang. 24 hàng = 24 giờ. Lưới chính LÀ đồng hồ. Hàng 24 = 50 trang cuối cùng.",
     "home.fw.row24": "Hàng 24 Mở Rộng — Giờ Cuối Cùng. 12.000 năm (10.000 TCN → 2050 CN). 500 thế hệ. Hàng duy nhất nơi nhân loại khai thác các cuộc tiếp sức. Bảy Học Giả. Sáu cuộc tiếp sức trong 246 năm. Tất cả vẫn đang vận hành.",
     "home.fw.relay_cone": "Hình Nón Tiếp Sức — 500 thế hệ văn minh nén thành 12 cuộc tiếp sức hạ tầng. Góc nhìn bên, góc nhìn trên, và Bảy Học Giả. Sáu cuộc tiếp sức đầu tiên trải dài 11.500 năm; sáu cuộc cuối nén trong 246 năm.",
     "home.ascent.title": "Sự Thăng Tiến Đến Ý Thức",

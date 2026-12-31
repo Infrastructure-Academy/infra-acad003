@@ -883,7 +883,7 @@ window.IA_LANG_ES = {
     "home.dominion.title": "Perdiendo el Dominio — La Crisis de Convergencia",
     "home.dominion.text": "El sexto reinicio no vendrá del espacio. Ya está aquí — en la transferencia de la toma de decisiones, el diseño y la gobernanza de los sistemas humanos a los sistemas de máquinas. No extinción. Desplazamiento. La infraestructura que sostuvo la civilización durante 12.000 años converge ahora más rápido de lo que cualquier generación puede absorber. Esta es la crisis de convergencia. El Episodio 2 traza la arquitectura de la continuidad humana.",
     "home.fw.ele_planetary": "Reloj Planetario ELE — Tierra: 4.500 millones de años. Cinco reinicios. ELE 6 es civilizacional — 2050. Actúa ahora o pierde el dominio.",
-    "home.fw.continuity_grid": "La Cuadrícula de Continuidad Completa — Si la historia humana fuera un libro de 1.200 páginas. 24 filas = 24 horas. La cuadrícula ES el reloj. Fila 24 = la última hora.",
+    "home.fw.continuity_grid": "La Cuadrícula de Continuidad Completa — Si la historia humana fuera un libro de 1.200 páginas. 24 filas = 24 horas. La cuadrícula ES el reloj. Fila 24 = las últimas 50 páginas.",
     "home.fw.row24": "Fila 24 Expandida — La Última Hora. 12.000 años (10.000 a.C. → 2050 d.C.). 500 generaciones. La única fila donde la humanidad aprovecha los relevos. Siete Eruditos. Seis relevos en 246 años. Todos siguen funcionando.",
     "home.fw.relay_cone": "El Cono de Relevos — 500 generaciones de civilización comprimidas en 12 relevos de infraestructura. Vista lateral, vista superior y los Siete Eruditos. Los primeros seis relevos abarcan 11.500 años; los últimos seis se comprimen en 246 años.",
     "home.ascent.title": "El Ascenso a la Consciencia",
