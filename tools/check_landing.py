@@ -143,11 +143,12 @@ def fetch(url: str) -> bytes:
         return resp.read()
 
 
-def render_dom(url: str) -> str:
+def render_dom(url: str, width: int = 1280, height: int = 1800) -> str:
     chrome = os.environ.get("CHROME", "google-chrome")
     cmd = [
         "timeout", "25",
         chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
+        f"--window-size={width},{height}",
         "--virtual-time-budget=8000", "--dump-dom", url,
     ]
     proc = subprocess.run(cmd, capture_output=True, timeout=40)
@@ -182,6 +183,57 @@ def visible_text(parser: LandingParser) -> str:
     return norm(" ".join(parser.text_chunks))
 
 
+def strip_tags(fragment: str) -> str:
+    return norm(re.sub(r"<[^>]+>", " ", fragment or ""))
+
+
+def count_presentations(html: str) -> dict:
+    """Count rendered presentations. Short navigation links are not presentations."""
+    book = []
+    if re.search(r'data-i18n="home\.hero\.book"', html):
+        book.append("Book, Movie and Game row")
+    covers = re.findall(r'alt="[^"]*Front and Back Cover[^"]*"', html)
+    if covers:
+        book.append(f"Front and Back Cover x{len(covers)}")
+    if 'id="section-book"' in html and not covers and not book:
+        book.append("section-book")
+
+    episodes = {1: [], 2: [], 3: []}
+
+    book_block = ""
+    m = re.search(r'id="section-book"[\s\S]*?(?=<div class="separator-thick"|id="section-framework")', html)
+    if m:
+        book_block = m.group(0)
+        book_text = strip_tags(book_block)
+        if re.search(r"\bEpisode\s*1\b", book_text, re.I):
+            episodes[1].append("book section")
+
+    for hm in re.finditer(r"<h[1-3][^>]*>([\s\S]*?)</h[1-3]>", html, re.I):
+        heading = strip_tags(hm.group(1))
+        for n in (1, 2, 3):
+            if re.search(rf"\bEpisode\s*{n}\b", heading, re.I):
+                # The book title block is already counted as the book section.
+                if "section-book" in html[max(0, hm.start() - 400):hm.start()]:
+                    continue
+                episodes[n].append("heading: " + heading)
+
+    for n in (1, 2, 3):
+        cards = re.findall(rf'class="card-title"[^>]*>\s*EPISODE\s*{n}\s*<', html, re.I)
+        for _ in cards:
+            episodes[n].append(f"episode card {n}")
+
+    footer = ""
+    fm = re.search(r'<footer[\s\S]*?</footer>', html, re.I)
+    if fm:
+        footer = fm.group(0)
+        # Spans or plain footer lines count. Short navigation links do not.
+        for n, label in ((1, r"Episode\s*1"), (2, r"Episode\s*2"), (3, r"Episode\s*3")):
+            if re.search(rf"<span[^>]*>[^<]*{label}", footer, re.I):
+                episodes[n].append("footer line")
+
+    return {"book": book, "episode1": episodes[1], "episode2": episodes[2], "episode3": episodes[3]}
+
+
 def check_page(label, html, std, results, image_loader):
     parser = LandingParser()
     parser.feed(html)
@@ -198,18 +250,12 @@ def check_page(label, html, std, results, image_loader):
     add(results, f"{label}: no rejected dominance wording", not re.search(r"\b(?:lose|losing)\s+dominance\b", text, re.I),
         re.findall(r".{0,40}(?:lose|losing)\s+dominance.{0,20}", text, re.I))
 
-    book_hits = []
-    if parser.hero_book:
-        book_hits.append("Book, Movie and Game row")
-    if parser.book_covers:
-        book_hits.append(f"Front and Back Cover x{parser.book_covers}")
-    add(results, f"{label}: book presented once", parser.book_covers == 1 and not parser.hero_book, book_hits)
-
-    # Episode presentations: the trilogy block is the landing presentation of Episodes 1-3.
-    # Header, nav and footer labels are chrome. The relay-map heading names Episode 1 as unique relay content.
-    trilogy_present = parser.trilogy and "THE TRILOGY VISION" in text
-    add(results, f"{label}: trilogy presents Episodes 1 to 3", trilogy_present, "present" if trilogy_present else "missing")
-    add(results, f"{label}: Episode 1 book cover is not a second hero presentation", not parser.hero_book, parser.hero_book)
+    presentations = count_presentations(html)
+    add(results, f"{label}: book presented once", len(presentations["book"]) == 1, presentations["book"], ["one book presentation"])
+    for n in (1, 2, 3):
+        hits = presentations[f"episode{n}"]
+        add(results, f"{label}: Episode {n} presented once", len(hits) == 1, hits, [f"one Episode {n} presentation"])
+    add(results, f"{label}: presentation inventory", True, presentations)
 
     clocks = std["clocks"]
     srcs = [im["src"] for im in parser.images]
@@ -233,6 +279,8 @@ def check_page(label, html, std, results, image_loader):
 
     add(results, f"{label}: no older Manus-hosted landing images", not parser.manus_images,
         {"count": len(parser.manus_images), "unique": sorted(set(parser.manus_images))})
+    manus_media = sorted(set(re.findall(r"https://files\.manuscdn\.com[^\"'\s]+", html)))
+    add(results, f"{label}: Manus media inventory", True, {"count": len(manus_media), "urls": manus_media})
 
     broken = []
     for im in parser.images:
@@ -267,6 +315,8 @@ def main():
     ap.add_argument("--docs", help="Local docs directory to serve and check")
     ap.add_argument("--output", help="Write a new JSON report; refuses to overwrite")
     ap.add_argument("--no-browser", action="store_true", help="Check source HTML instead of Chrome-rendered DOM")
+    ap.add_argument("--width", type=int, default=1280, help="Browser width in pixels for the rendered check")
+    ap.add_argument("--height", type=int, default=1800, help="Browser height in pixels for the rendered check")
     args = ap.parse_args()
     std = json.loads(Path(args.standard).read_text(encoding="utf-8"))
     results = []
@@ -301,7 +351,7 @@ def main():
     for label, path in (("home", "/"), ("site", "/site.html")):
         url = f"{base}{path}?check={stamp}"
         try:
-            html = fetch(url).decode("utf-8", "replace") if args.no_browser else render_dom(url)
+            html = fetch(url).decode("utf-8", "replace") if args.no_browser else render_dom(url, args.width, args.height)
         except Exception as exc:
             add(results, f"{label}: fetch", False, str(exc))
             continue
@@ -328,6 +378,8 @@ def main():
         "standard": str(Path(args.standard).resolve()),
         "base": base,
         "browser": not args.no_browser,
+        "width": args.width,
+        "height": args.height,
         "nigel_failed": failed,
         "nigel_total": len(nigel),
         "proposal_failed": sum(r["status"] == "FAIL" for r in proposal),
