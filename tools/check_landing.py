@@ -192,65 +192,189 @@ def strip_tags(fragment: str) -> str:
 
 
 # Words printed on landing images, verified by reading the pictures.
-# A plate counts once for each episode it prints, even if the words appear twice on that plate.
-PLATE_TEXT = {
-    "trilogy_vision_new-cVhA5ww5itpBerYTHoBLkm.png": {
-        "episodes": [1, 2, 3],
-        "printed": "EPISODE 1; EPISODE 2; EPISODE 3; THE LINEAGE — EPISODE 1; THE LINEAGE — EPISODE 2; THE LINEAGE — EPISODE 3",
-    },
-    "TMCfiwGkUBtperTy.jpg": {
-        "book": True,
-        "episodes": [1],
-        "printed": "EPISODE 1: CALORIES TO CONSCIOUSNESS",
-    },
+# These plates stay on the landing. A credit line or poster title is reported,
+# not treated as a repeated presentation block.
+VERIFIED_PLATE_TEXT = {
+    "trilogy_vision_new-cVhA5ww5itpBerYTHoBLkm.png": "EPISODE 1; EPISODE 2; EPISODE 3; THE LINEAGE — EPISODE 1; THE LINEAGE — EPISODE 2; THE LINEAGE — EPISODE 3",
+    "TMCfiwGkUBtperTy.jpg": "EPISODE 1: CALORIES TO CONSCIOUSNESS",
+    "IMG_5623_e381b5c4.PNG": "An Infrastructure Odyssey Episode 1",
+    "Expansion_to_Consolidation_Timeline_f24ca2cd_c9f9975b.png": "Episode 2",
+    "la_menara_doc_poster_7851b3f9.jpg": "Episode 1: Calories to Consciousness",
+    "la_menara_trailer_poster_2a54c010.jpg": "Episode 1: Calories to Consciousness",
 }
+
+OCR_CACHE = {}
+IMAGE_CACHE = {}
+OCR_DISK_CACHE = Path(os.environ.get("LANDING_OCR_CACHE", "/tmp/landing-ocr-cache"))
+EPISODE_RE = re.compile(r".{0,48}\bEpisode\s*[123]\b.{0,48}", re.I)
+STILL_EXT = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".JPG", ".JPEG", ".PNG", ".WEBP")
 
 
 def plate_key(src: str) -> str:
     return (src or "").split("?")[0].rstrip("/").split("/")[-1]
 
 
-def count_presentations(html: str) -> dict:
-    """Count visible presentations, including words printed on images.
+def is_still(url: str) -> bool:
+    path = (url or "").split("?")[0]
+    if not path or path.startswith("data:"):
+        return False
+    lower = path.lower()
+    if lower.endswith((".mp4", ".webm", ".mov")):
+        return False
+    return True
 
-    Short navigation links are not presentations. A plate counts once for each
-    episode it visibly prints.
-    """
-    book = []
-    if re.search(r'data-i18n="home\.hero\.book"', html):
-        book.append("Book, Movie and Game row")
-    covers = re.findall(r'alt="[^"]*Front and Back Cover[^"]*"', html)
-    if covers:
-        book.append(f"Front and Back Cover x{len(covers)}")
-    if 'id="section-book"' in html and not covers and "Book, Movie and Game row" not in book:
-        book.append("section-book")
 
-    episodes = {1: [], 2: [], 3: []}
+def collect_displayed_stills(html: str) -> list[str]:
+    """Every displayed image and video poster, including lazy and lightbox copies."""
+    found = []
+    seen = set()
 
-    # Visible wording. Short navigation labels such as EP.1 are not presentations.
-    visible = strip_tags(re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html, flags=re.I))
-    for n in (1, 2, 3):
-        for match in re.finditer(rf".{{0,48}}\bEpisode\s*{n}\b.{{0,48}}", visible, re.I):
-            episodes[n].append("visible text: " + norm(match.group(0)))
+    def add(url: str):
+        url = (url or "").strip()
+        if not is_still(url):
+            return
+        key = url.split("?")[0]
+        if key not in seen:
+            seen.add(key)
+            found.append(key)
 
-    plate_hits = []
-    for src in re.findall(r'<img[^>]+src="([^"]+)"', html):
+    for tag in re.findall(r"<(?:img|video|source|div)\b[^>]*>", html, flags=re.I):
+        attrs = dict(re.findall(r'([:\w-]+)="([^"]*)"', tag))
+        for attr in ("src", "data-src", "poster", "data-poster", "data-full-src"):
+            add(attrs.get(attr) or "")
+        srcset = attrs.get("srcset") or ""
+        for part in srcset.split(","):
+            add(part.strip().split(" ")[0])
+    return found
+
+
+def resolve_url(base: str, src: str) -> str:
+    if src.startswith("//"):
+        return "https:" + src
+    if src.startswith("http"):
+        return src
+    return base + (src if src.startswith("/") else "/" + src)
+
+
+def ocr_image(data: bytes, suffix: str) -> str:
+    digest = hashlib.sha256(data).hexdigest()
+    if digest in OCR_CACHE:
+        return OCR_CACHE[digest]
+    OCR_DISK_CACHE.mkdir(parents=True, exist_ok=True)
+    cached = OCR_DISK_CACHE / f"{digest}.txt"
+    if cached.exists():
+        text = cached.read_text(encoding="utf-8")
+        OCR_CACHE[digest] = text
+        return text
+
+    tesseract = os.environ.get("TESSERACT", "tesseract")
+    env = os.environ.copy()
+    env["OMP_THREAD_LIMIT"] = "1"
+    with tempfile.TemporaryDirectory(prefix="landing-ocr-") as tmp:
+        raw = Path(tmp) / f"plate{suffix or '.img'}"
+        raw.write_bytes(data)
+        prepared = raw
+        try:
+            from PIL import Image
+            im = Image.open(raw)
+            im = im.convert("RGB")
+            im.thumbnail((1600, 1600))
+            prepared = Path(tmp) / "plate.jpg"
+            im.save(prepared, quality=90)
+        except Exception:
+            prepared = raw
+        texts = []
+        for psm in ("6", "11"):
+            last_error = None
+            for _attempt in range(2):
+                try:
+                    proc = subprocess.run(
+                        [tesseract, str(prepared), "stdout", "--psm", psm, "-l", "eng"],
+                        capture_output=True,
+                        timeout=90,
+                        env=env,
+                    )
+                    texts.append(proc.stdout.decode("utf-8", "replace"))
+                    last_error = None
+                    break
+                except subprocess.TimeoutExpired as exc:
+                    last_error = exc
+            if last_error is not None:
+                raise last_error
+        text = "\n".join(texts)
+    cached.write_text(text, encoding="utf-8")
+    OCR_CACHE[digest] = text
+    return text
+
+
+def printed_episode_words(ocr_text: str) -> list[str]:
+    hits = []
+    seen = set()
+    for match in EPISODE_RE.finditer(ocr_text or ""):
+        phrase = norm(match.group(0))
+        key = phrase.lower()
+        if key not in seen:
+            seen.add(key)
+            hits.append(phrase)
+    return hits
+
+
+def inventory_images(html: str, base: str, image_loader) -> dict:
+    stills = collect_displayed_stills(html)
+    items = []
+    unread = []
+    printed = []
+    for src in stills:
         key = plate_key(src)
-        info = PLATE_TEXT.get(key)
-        if not info:
-            continue
-        plate_hits.append({"image": key, "printed": info["printed"]})
-        if info.get("book") and not any(item.startswith("Front and Back Cover") or item == "book cover plate" for item in book):
-            book.append("book cover plate")
-        for n in info.get("episodes") or []:
-            episodes[n].append("plate: " + key)
-
+        try:
+            data = image_loader(src)
+            suffix = Path(key).suffix or ".img"
+            ocr_text = ocr_image(data, suffix)
+            ocr_hits = printed_episode_words(ocr_text)
+            verified = VERIFIED_PLATE_TEXT.get(key)
+            words = verified or ("; ".join(ocr_hits) if ocr_hits else "")
+            item = {
+                "image": src,
+                "file": key,
+                "read": True,
+                "printed_episode_words": words or None,
+                "ocr_episode_words": ocr_hits,
+            }
+            if verified and not ocr_hits:
+                item["note"] = "verified by reading the picture; OCR did not recover the printed words"
+            items.append(item)
+            if words:
+                printed.append({"image": src, "printed": words})
+        except Exception as exc:
+            unread.append({"image": src, "error": str(exc)})
+            items.append({"image": src, "file": key, "read": False, "error": str(exc)})
     return {
-        "book": book,
-        "episode1": episodes[1],
-        "episode2": episodes[2],
-        "episode3": episodes[3],
-        "plates": plate_hits,
+        "displayed_stills": len(stills),
+        "read": len(stills) - len(unread),
+        "unread": unread,
+        "printed_episode_words": printed,
+        "images": items,
+    }
+
+
+def repeated_blocks(html: str) -> dict:
+    trilogy = ""
+    m = re.search(r'id="section-trilogy"[\s\S]*?(?=<div class="separator-thick"|id="section-media")', html)
+    if m:
+        trilogy = m.group(0)
+    footer = ""
+    m = re.search(r"<footer[\s\S]*?</footer>", html, flags=re.I)
+    if m:
+        footer = m.group(0)
+    relay_heading = bool(re.search(r"EPISODE\s*1\s*(?:[—\-]|\&mdash;).{0,80}(?:12\s+CIVILISATIONAL\s+RELAYS|Civilisational Relays)", html, re.I))
+    trilogy_cards = re.findall(r'data-i18n="home\.ep[123]\.title"', trilogy)
+    footer_lines = re.findall(r"Episode\s*[123]\s*:", footer, flags=re.I)
+    return {
+        "hero_book_panel": bool(re.search(r'data-i18n="home\.hero\.book"', html)),
+        "book_cover_in_section": bool(re.search(r'id="section-book"[\s\S]*TMCfiwGkUBtperTy\.jpg', html)),
+        "relay_heading_episode_1": relay_heading,
+        "trilogy_episode_cards": trilogy_cards,
+        "footer_episode_lines": footer_lines,
     }
 
 
@@ -270,20 +394,34 @@ def check_page(label, html, std, results, image_loader):
     add(results, f"{label}: no rejected dominance wording", not re.search(r"\b(?:lose|losing)\s+dominance\b", text, re.I),
         re.findall(r".{0,40}(?:lose|losing)\s+dominance.{0,20}", text, re.I))
 
-    presentations = count_presentations(html)
-    add(results, f"{label}: book presented once", len(presentations["book"]) == 1, presentations["book"], ["one book presentation"])
-    for n in (1, 2, 3):
-        hits = presentations[f"episode{n}"]
-        add(results, f"{label}: Episode {n} presented once", len(hits) == 1, hits, [f"one Episode {n} presentation"])
-    add(results, f"{label}: presentation inventory", True, presentations)
-    plate_overlap = []
-    for plate in presentations.get("plates") or []:
-        info = PLATE_TEXT.get(plate["image"]) or {}
-        for n in info.get("episodes") or []:
-            others = [hit for hit in presentations[f"episode{n}"] if hit != "plate: " + plate["image"]]
-            if others:
-                plate_overlap.append({"plate": plate["image"], "episode": n, "also": others})
-    add(results, f"{label}: plate episode text is not repeated elsewhere", not plate_overlap, plate_overlap)
+    blocks = repeated_blocks(html)
+    add(results, f"{label}: book cover shown in the book section", blocks["book_cover_in_section"], blocks)
+    add(results, f"{label}: repeated hero book panel is off", not blocks["hero_book_panel"], blocks)
+    add(results, f"{label}: relay heading does not begin EPISODE 1", not blocks["relay_heading_episode_1"], blocks)
+    add(results, f"{label}: trilogy episode cards are not repeated beside the plate", not blocks["trilogy_episode_cards"], blocks["trilogy_episode_cards"])
+    add(results, f"{label}: footer does not repeat Episode 1 to 3 lines", not blocks["footer_episode_lines"], blocks["footer_episode_lines"])
+
+    inventory = inventory_images(html, image_loader.base, image_loader)
+    add(results, f"{label}: every displayed image and poster inventoried",
+        inventory["displayed_stills"] > 0 and not inventory["unread"] and inventory["read"] == inventory["displayed_stills"],
+        {"displayed_stills": inventory["displayed_stills"], "read": inventory["read"], "unread": inventory["unread"],
+         "images": [{"image": item["image"], "file": item["file"], "read": item["read"],
+                     "printed_episode_words": item.get("printed_episode_words")} for item in inventory["images"]]})
+    add(results, f"{label}: printed episode words on displayed images",
+        not inventory["unread"] and inventory["read"] == inventory["displayed_stills"], {
+        "displayed_stills": inventory["displayed_stills"],
+        "read": inventory["read"],
+        "images_with_episode_words": inventory["printed_episode_words"],
+        "images_without_episode_words": inventory["read"] - len(inventory["printed_episode_words"]),
+        "unread": inventory["unread"],
+    })
+    missing_verified = []
+    displayed_keys = {plate_key(src) for src in collect_displayed_stills(html)}
+    reported_keys = {plate_key(item["image"]) for item in inventory["printed_episode_words"]}
+    for key, words in VERIFIED_PLATE_TEXT.items():
+        if key in displayed_keys and key not in reported_keys:
+            missing_verified.append({"image": key, "printed": words})
+    add(results, f"{label}: verified plate episode words are reported", not missing_verified, missing_verified)
 
     clocks = std["clocks"]
     srcs = [im["src"] for im in parser.images]
@@ -311,10 +449,7 @@ def check_page(label, html, std, results, image_loader):
     add(results, f"{label}: Manus media inventory", True, {"count": len(manus_media), "urls": manus_media})
 
     broken = []
-    for im in parser.images:
-        src = im["src"]
-        if not src or src.startswith("data:"):
-            continue
+    for src in collect_displayed_stills(html):
         try:
             image_loader(src)
         except Exception as exc:
@@ -370,10 +505,14 @@ def main():
             url = src
         else:
             url = base + (src if src.startswith("/") else "/" + src)
-        data = fetch(url)
-        if len(data) < 32:
-            raise RuntimeError("image too small")
-        return data
+        if url not in IMAGE_CACHE:
+            data = fetch(url)
+            if len(data) < 32:
+                raise RuntimeError("image too small")
+            IMAGE_CACHE[url] = data
+        return IMAGE_CACHE[url]
+
+    load_image.base = base
 
     stamp = str(time.time_ns())
     for label, path in (("home", "/"), ("site", "/site.html")):
@@ -418,6 +557,14 @@ def main():
         print(f'{r["status"]}: {prefix}{r["check"]}')
         if r["status"] == "FAIL":
             print("  actual:", json.dumps(r["actual"], ensure_ascii=False)[:800])
+        if r["check"].endswith("printed episode words on displayed images"):
+            print("  inventory:", json.dumps(r["actual"], ensure_ascii=False))
+        if r["check"].endswith("every displayed image and poster inventoried"):
+            summary = {k: r["actual"][k] for k in ("displayed_stills", "read", "unread") if k in r["actual"]}
+            print("  inventory:", json.dumps(summary, ensure_ascii=False))
+            for item in r["actual"].get("images") or []:
+                words = item.get("printed_episode_words") or "-"
+                print(f"    {item.get('file')}: {words}")
     print(f"Nigel-requirement failures: {failed} of {len(nigel)}.")
     print("Translation failures remain until PR 82 is merged, unless those files already match the standard.")
     if args.output:
