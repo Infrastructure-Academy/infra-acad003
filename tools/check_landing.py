@@ -145,13 +145,17 @@ def fetch(url: str) -> bytes:
 
 def render_dom(url: str, width: int = 1280, height: int = 1800) -> str:
     chrome = os.environ.get("CHROME", "google-chrome")
-    cmd = [
-        "timeout", "25",
-        chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
-        f"--window-size={width},{height}",
-        "--virtual-time-budget=8000", "--dump-dom", url,
-    ]
-    proc = subprocess.run(cmd, capture_output=True, timeout=40)
+    # A fresh profile keeps the rendered check in English. A saved ia-lang value
+    # would otherwise translate the page and hide English episode wording.
+    with tempfile.TemporaryDirectory(prefix="landing-chrome-") as profile:
+        cmd = [
+            "timeout", "25",
+            chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
+            f"--user-data-dir={profile}", "--lang=en-US",
+            f"--window-size={width},{height}",
+            "--virtual-time-budget=8000", "--dump-dom", url,
+        ]
+        proc = subprocess.run(cmd, capture_output=True, timeout=40)
     html = proc.stdout.decode("utf-8", "replace")
     if "<html" not in html.lower():
         raise RuntimeError(proc.stderr.decode("utf-8", "replace")[-500:] or "Chrome dump-dom returned no HTML")
@@ -187,51 +191,67 @@ def strip_tags(fragment: str) -> str:
     return norm(re.sub(r"<[^>]+>", " ", fragment or ""))
 
 
+# Words printed on landing images, verified by reading the pictures.
+# A plate counts once for each episode it prints, even if the words appear twice on that plate.
+PLATE_TEXT = {
+    "trilogy_vision_new-cVhA5ww5itpBerYTHoBLkm.png": {
+        "episodes": [1, 2, 3],
+        "printed": "EPISODE 1; EPISODE 2; EPISODE 3; THE LINEAGE — EPISODE 1; THE LINEAGE — EPISODE 2; THE LINEAGE — EPISODE 3",
+    },
+    "TMCfiwGkUBtperTy.jpg": {
+        "book": True,
+        "episodes": [1],
+        "printed": "EPISODE 1: CALORIES TO CONSCIOUSNESS",
+    },
+}
+
+
+def plate_key(src: str) -> str:
+    return (src or "").split("?")[0].rstrip("/").split("/")[-1]
+
+
 def count_presentations(html: str) -> dict:
-    """Count rendered presentations. Short navigation links are not presentations."""
+    """Count visible presentations, including words printed on images.
+
+    Short navigation links are not presentations. A plate counts once for each
+    episode it visibly prints.
+    """
     book = []
     if re.search(r'data-i18n="home\.hero\.book"', html):
         book.append("Book, Movie and Game row")
     covers = re.findall(r'alt="[^"]*Front and Back Cover[^"]*"', html)
     if covers:
         book.append(f"Front and Back Cover x{len(covers)}")
-    if 'id="section-book"' in html and not covers and not book:
+    if 'id="section-book"' in html and not covers and "Book, Movie and Game row" not in book:
         book.append("section-book")
 
     episodes = {1: [], 2: [], 3: []}
 
-    book_block = ""
-    m = re.search(r'id="section-book"[\s\S]*?(?=<div class="separator-thick"|id="section-framework")', html)
-    if m:
-        book_block = m.group(0)
-        book_text = strip_tags(book_block)
-        if re.search(r"\bEpisode\s*1\b", book_text, re.I):
-            episodes[1].append("book section")
-
-    for hm in re.finditer(r"<h[1-3][^>]*>([\s\S]*?)</h[1-3]>", html, re.I):
-        heading = strip_tags(hm.group(1))
-        for n in (1, 2, 3):
-            if re.search(rf"\bEpisode\s*{n}\b", heading, re.I):
-                # The book title block is already counted as the book section.
-                if "section-book" in html[max(0, hm.start() - 400):hm.start()]:
-                    continue
-                episodes[n].append("heading: " + heading)
-
+    # Visible wording. Short navigation labels such as EP.1 are not presentations.
+    visible = strip_tags(re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html, flags=re.I))
     for n in (1, 2, 3):
-        cards = re.findall(rf'class="card-title"[^>]*>\s*EPISODE\s*{n}\s*<', html, re.I)
-        for _ in cards:
-            episodes[n].append(f"episode card {n}")
+        for match in re.finditer(rf".{{0,48}}\bEpisode\s*{n}\b.{{0,48}}", visible, re.I):
+            episodes[n].append("visible text: " + norm(match.group(0)))
 
-    footer = ""
-    fm = re.search(r'<footer[\s\S]*?</footer>', html, re.I)
-    if fm:
-        footer = fm.group(0)
-        # Spans or plain footer lines count. Short navigation links do not.
-        for n, label in ((1, r"Episode\s*1"), (2, r"Episode\s*2"), (3, r"Episode\s*3")):
-            if re.search(rf"<span[^>]*>[^<]*{label}", footer, re.I):
-                episodes[n].append("footer line")
+    plate_hits = []
+    for src in re.findall(r'<img[^>]+src="([^"]+)"', html):
+        key = plate_key(src)
+        info = PLATE_TEXT.get(key)
+        if not info:
+            continue
+        plate_hits.append({"image": key, "printed": info["printed"]})
+        if info.get("book") and not any(item.startswith("Front and Back Cover") or item == "book cover plate" for item in book):
+            book.append("book cover plate")
+        for n in info.get("episodes") or []:
+            episodes[n].append("plate: " + key)
 
-    return {"book": book, "episode1": episodes[1], "episode2": episodes[2], "episode3": episodes[3]}
+    return {
+        "book": book,
+        "episode1": episodes[1],
+        "episode2": episodes[2],
+        "episode3": episodes[3],
+        "plates": plate_hits,
+    }
 
 
 def check_page(label, html, std, results, image_loader):
@@ -256,6 +276,14 @@ def check_page(label, html, std, results, image_loader):
         hits = presentations[f"episode{n}"]
         add(results, f"{label}: Episode {n} presented once", len(hits) == 1, hits, [f"one Episode {n} presentation"])
     add(results, f"{label}: presentation inventory", True, presentations)
+    plate_overlap = []
+    for plate in presentations.get("plates") or []:
+        info = PLATE_TEXT.get(plate["image"]) or {}
+        for n in info.get("episodes") or []:
+            others = [hit for hit in presentations[f"episode{n}"] if hit != "plate: " + plate["image"]]
+            if others:
+                plate_overlap.append({"plate": plate["image"], "episode": n, "also": others})
+    add(results, f"{label}: plate episode text is not repeated elsewhere", not plate_overlap, plate_overlap)
 
     clocks = std["clocks"]
     srcs = [im["src"] for im in parser.images]

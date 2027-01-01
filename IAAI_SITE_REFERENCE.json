@@ -259,6 +259,10 @@
     {
       "time": "2026-12-28T20:40+08:00",
       "note": "First controlled commercial tranche prepared on cursor/commercial-tranche-one-ce40. Not merged. Four homepage paths stay Explorer, Student, Professional, Institution. Dispatch form added beneath those paths. No subscriber store is configured, so addresses are not saved. BETA Deck homepage links now open /deck.html pre-order. Pre-order hold stays. Campaign UTM register added. GA4 events prepared; receipt in GA4 not verified. TRE-GLP save/restore lives on app.infrastructure-academy.com, not this repo."
+    },
+    {
+      "time": "2027-01-01T03:30+00:00",
+      "note": "Landing correction continued on cursor/landing-dedupe-images-0ff7, draft PR 83, not merged. Live site unchanged. The trilogy plate is the one presentation of Episodes 1 to 3, including the episode names printed on the plate. The book is presented once in #section-book. The check now counts words printed on plates. Two Manus videos remain because no matching repository encode was found."
     }
   ],
   "things_i_keep_rediscovering": {

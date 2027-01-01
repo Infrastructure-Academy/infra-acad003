@@ -21,11 +21,11 @@ Unconfirmed proposal, not treated as Nigel's confirmed layout:
 
 - Presents the book once, in `#section-book`. The unique panorama stays with that book presentation.
 - Keeps Movie and Game in the hero row.
-- Presents Episode 1 once, in the book section, which is Episode 1.
-- Presents Episode 2 and Episode 3 once each, as the trilogy cards.
-- Keeps the unique 12-relay card map. The map heading no longer presents Episode 1 a second time.
-- Turns the footer episode lines into short navigation links. A short navigation link is not a second presentation.
-- Keeps the trilogy vision plate, clocks, mobilisation and civilisation clock destinations, and the history of writing.
+- Keeps the trilogy vision plate as the one presentation of Episodes 1, 2 and 3. The plate prints those episode names. The separate episode cards beside it are removed. The plate file is unchanged.
+- The front-and-back cover file stays in the repository. It is not shown on the landing, because the cover prints Episode 1 and the trilogy plate is the one episode presentation.
+- Removes the repeated Episode 1 lines from the header subtitle and the book section. The original wording remains in `docs/records/landing-before-2027-01-01.html`.
+- The Losing Dominion paragraph stays. The closing clause that named Episode 2 is removed from the landing so it is not a second Episode 2 presentation. The original sentence remains in the preserved landing record.
+- Keeps the unique 12-relay card map, clocks, mobilisation and civilisation clock destinations, and the history of writing.
 - Points landing images that were loaded from `files.manuscdn.com` at verified repository copies under `/site-media/`.
 - Uses the current River Valley Civilization poster already on the movies catalogue.
 - Restores the portrait cover on phone widths. A previous mobile rule had hidden it.
@@ -40,4 +40,4 @@ Unconfirmed proposal, not treated as Nigel's confirmed layout:
 
 `python3 tools/check_landing.py --docs docs`
 
-The check compares the rendered page with `tools/landing_standard.json`. It does not compare with yesterday's copy.
+The check compares the rendered page with `tools/landing_standard.json`. It does not compare with yesterday's copy. It counts visible presentations, including words printed on the trilogy plate and the front-and-back cover. It fails when a plate prints an episode that is also presented elsewhere.
