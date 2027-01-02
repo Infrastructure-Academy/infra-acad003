@@ -267,6 +267,10 @@
     {
       "time": "2027-01-01T05:10+00:00",
       "note": "Same branch cursor/landing-dedupe-images-0ff7, draft PR 83, not merged. Live host unchanged, homepage SHA256 32e432d69d4a1b8274d385cf10b558371a3ad97d4ef32a0a3b244842d8ffde32. Restored the front-and-back cover in #section-book from /site-media/vendor/TMCfiwGkUBtperTy.jpg with caption Front & Back Cover — Episode 1: Earthbound Foundations. Restored Nigel's header subtitle, book subtitle, and Losing Dominion paragraph, including Episode 2 maps the architecture of human continuity. Repeated blocks stay removed: hero book panel, relay heading that began EPISODE 1, trilogy episode cards, and footer episode lines. The check inventories every displayed image and poster. Corrected branch reads 101 stills; six plates print episode words. Translation files unamended."
+    },
+    {
+      "time": "2027-01-02T03:10+00:00",
+      "note": "Same branch cursor/landing-dedupe-images-0ff7, draft PR 83, not merged. Live host unchanged. Restored relay heading THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR with data-i18n home.relays.title. Chinese heading uses the existing translation without the repeated episode label. /race now opens the existing x-growth-race.html stub. CHARTER and leaderboard anchors repaired. Unique trilogy descriptions restored under the plate. /nodes and the two Manus videos remain unresolved. Translation files unamended."
     }
   ],
   "things_i_keep_rediscovering": {

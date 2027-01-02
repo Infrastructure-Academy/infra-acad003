@@ -21,7 +21,33 @@
     "home.cover.front": "Front & Back Cover — Episode 1: Earthbound Foundations",
     "home.dominion.text": "The sixth reset will not come from space. It is already here — in the transfer of decision-making, design, and governance from human systems to machine systems. Not extinction. Displacement. The infrastructure that carried civilisation for 12,000 years is now converging faster than any generation can absorb. This is the convergence crisis. Episode 2 maps the architecture of human continuity.",
     "home.fw.continuity_grid": "The Full Continuity Grid — If human history were a 1,200-page book. 24 rows = 24 hours. The grid IS the clock. Row 24 = the last 50 pages.",
-    "home.fw.ele_planetary": "ELE Planetary Clock — Earth: 4.5 Billion Years. Five resets. ELE 6 is civilisational — 2050 CE. Act now or lose dominion."
+    "home.fw.ele_planetary": "ELE Planetary Clock — Earth: 4.5 Billion Years. Five resets. ELE 6 is civilisational — 2050 CE. Act now or lose dominion.",
+    "home.relays.title": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "home.ep1.subtitle": "Earthbound Foundations",
+    "home.ep1.desc": "Calories to Consciousness — 12 relays from Fire to Human Nodes",
+    "home.ep2.subtitle": "Reality Engines — The Grey Arena",
+    "home.ep2.desc": "The Grey Arena — cybernetics, AI, biosynthetics, quantum and the human-machine frontier",
+    "home.ep3.subtitle": "Stewardship & Renewal — The Cosmic Scale",
+    "home.ep3.desc": "The Cosmic Scale — planetary stewardship, Kardashev progression, and the species question"
+  },
+  "relays_heading": {
+    "en": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "cn": "12个文明接力 + 分形连接器",
+    "es": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "ar": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "ja": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "ko": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "hi": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "vi": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR"
+  },
+  "race": {
+    "nav_href": "/race",
+    "destination": "/x-growth-race.html"
+  },
+  "episode_destinations": {
+    "ep1": "/volumes/volume1/index.html",
+    "ep2": "/volumes/volume2/index.html",
+    "ep3": "/play"
   },
   "plate": {
     "path": "/site-media/assets/ELE_planetary_clock_56d5c2d6_dominion.png",

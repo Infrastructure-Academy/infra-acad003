@@ -158,6 +158,7 @@
           { href: '/pages/movies.html', text: 'MOVIES', i18n: 'nav.movies' },
           { href: '/visual-odyssey.html', text: 'VISUAL ODYSSEY', i18n: 'nav.visualodyssey' },
           { href: '/news.html', text: 'CHART ROOM — NEWS', i18n: 'nav.chartroom' },
+          { href: '/race', text: 'RACE TRACKER', i18n: 'nav.race' },
           { href: '/pages/behind-the-thesis.html', text: 'BEHIND THE THESIS', i18n: 'nav.behind' },
           { href: '/pages/civilisational-divide.html', text: 'THE CIVILISATIONAL DIVIDE', i18n: 'nav.divide' }
         ]
@@ -204,7 +205,7 @@
           { href: '/finance-admin.html', text: 'FINANCE ADMIN', i18n: 'nav.finance' },
           { href: '/4cs-decision.html', text: '4Cs DECISION', i18n: 'nav.4cs_decision' },
           { href: '/cashflow-y1.html', text: 'CASH FLOW Y1', i18n: 'nav.cashflow' },
-          { href: '/site.html#charter', text: 'CHARTER', i18n: 'nav.charter' },
+          { href: '/site.html#section-charter', text: 'CHARTER', i18n: 'nav.charter' },
           { href: '/pages/movies.html', text: 'FILM CATALOGUE', i18n: 'nav.video_playroom' }
         ]
       },

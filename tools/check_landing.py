@@ -23,7 +23,9 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.error
 import urllib.request
+from urllib.parse import urljoin, urlparse
 from datetime import datetime
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -112,7 +114,7 @@ class LandingParser(HTMLParser):
             self.in_script = False
         if tag == "style":
             self.in_style = False
-        if self.current_i18n and tag not in ("br", "img", "strong", "span", "em"):
+        if self.current_i18n and tag not in ("br", "img", "strong", "em"):
             self.i18n.setdefault(self.current_i18n, []).append(norm("".join(self.i18n_buf)))
             self.current_i18n = None
             self.i18n_buf = []
@@ -143,22 +145,16 @@ def fetch(url: str) -> bytes:
         return resp.read()
 
 
-def render_dom(url: str, width: int = 1280, height: int = 1800) -> str:
-    chrome = os.environ.get("CHROME", "google-chrome")
-    # A fresh profile keeps the rendered check in English. A saved ia-lang value
-    # would otherwise translate the page and hide English episode wording.
-    with tempfile.TemporaryDirectory(prefix="landing-chrome-") as profile:
-        cmd = [
-            "timeout", "25",
-            chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
-            f"--user-data-dir={profile}", "--lang=en-US",
-            f"--window-size={width},{height}",
-            "--virtual-time-budget=8000", "--dump-dom", url,
-        ]
-        proc = subprocess.run(cmd, capture_output=True, timeout=40)
+def render_dom(url: str, width: int = 1280, height: int = 1800, lang: str = "en") -> str:
+    helper = HERE / "render_landing_dom.mjs"
+    proc = subprocess.run(
+        ["node", str(helper), url, str(width), str(height), lang],
+        capture_output=True,
+        timeout=60,
+    )
     html = proc.stdout.decode("utf-8", "replace")
-    if "<html" not in html.lower():
-        raise RuntimeError(proc.stderr.decode("utf-8", "replace")[-500:] or "Chrome dump-dom returned no HTML")
+    if proc.returncode != 0 or "<html" not in html.lower():
+        raise RuntimeError(proc.stderr.decode("utf-8", "replace")[-800:] or "Chrome render returned no HTML")
     return html
 
 
@@ -166,6 +162,17 @@ def serve_docs(docs: Path):
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(docs), **kwargs)
+
+        def translate_path(self, path):
+            translated = super().translate_path(path)
+            if os.path.isdir(translated) or os.path.exists(translated):
+                return translated
+            # GitHub Pages serves /race from race.html.
+            if not os.path.splitext(translated)[1]:
+                html_path = translated + ".html"
+                if os.path.exists(html_path):
+                    return html_path
+            return translated
 
         def log_message(self, format, *args):
             return
@@ -401,6 +408,26 @@ def check_page(label, html, std, results, image_loader):
     add(results, f"{label}: trilogy episode cards are not repeated beside the plate", not blocks["trilogy_episode_cards"], blocks["trilogy_episode_cards"])
     add(results, f"{label}: footer does not repeat Episode 1 to 3 lines", not blocks["footer_episode_lines"], blocks["footer_episode_lines"])
 
+    heading_vals = parser.i18n.get("home.relays.title") or []
+    expected_heading = std["relays_heading"]["en"]
+    add(results, f"{label}: relay heading restored",
+        bool(heading_vals) and all(norm(v) == norm(expected_heading) for v in heading_vals)
+        and "FRACTAL CONNECTOR" in text,
+        heading_vals, expected_heading)
+
+    unique_ok = all(norm(std["english"][key]) in text for key in (
+        "home.ep1.subtitle", "home.ep1.desc", "home.ep2.subtitle", "home.ep2.desc",
+        "home.ep3.subtitle", "home.ep3.desc"))
+    add(results, f"{label}: unique trilogy descriptions remain reachable", unique_ok, {
+        key: std["english"][key] for key in (
+            "home.ep1.subtitle", "home.ep1.desc", "home.ep2.subtitle", "home.ep2.desc",
+            "home.ep3.subtitle", "home.ep3.desc")
+    })
+    dest = std["episode_destinations"]
+    add(results, f"{label}: episode destinations remain reachable",
+        dest["ep1"] in html and dest["ep2"] in html and dest["ep3"] in html, dest)
+    add(results, f"{label}: race tracker link present", std["race"]["nav_href"] in html, std["race"]["nav_href"])
+
     inventory = inventory_images(html, image_loader.base, image_loader)
     add(results, f"{label}: every displayed image and poster inventoried",
         inventory["displayed_stills"] > 0 and not inventory["unread"] and inventory["read"] == inventory["displayed_stills"],
@@ -456,9 +483,84 @@ def check_page(label, html, std, results, image_loader):
             broken.append({"src": src, "error": str(exc)})
     add(results, f"{label}: landing images load", not broken, broken[:12])
 
+    links = check_links_and_anchors(html, image_loader.base)
+    add(results, f"{label}: landing links and anchors work", not links["broken"], links)
+    add(results, f"{label}: landing unresolved links", not links["unresolved"], links["unresolved"])
+
     # Proposal only.
     missing_groups = [g for g in std["proposal_groups"] if parser.summaries.count(g) != 1]
     add(results, f"{label}: proposal six landing groups present once", not missing_groups, missing_groups, kind="proposal")
+
+
+def collect_hrefs(html: str) -> list[str]:
+    return re.findall(r'''(?:href|src|data-src|data-full-src|poster|data-poster)=["']([^"']+)["']''', html, flags=re.I)
+
+
+def request_status(url: str):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Cache-Control": "no-cache"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            return resp.status, resp.geturl(), None
+    except urllib.error.HTTPError as exc:
+        return exc.code, url, str(exc)
+    except Exception as exc:
+        return None, url, str(exc)
+
+
+def check_links_and_anchors(html: str, base: str) -> dict:
+    parser = LandingParser()
+    parser.feed(html)
+    ids = set(parser.ids)
+    broken = []
+    unresolved = []
+    checked = []
+    seen = set()
+    origin = urlparse(base)
+    for href in collect_hrefs(html):
+        href = (href or "").strip()
+        if not href or href in seen:
+            continue
+        seen.add(href)
+        if href.startswith(("mailto:", "javascript:", "data:", "tel:")):
+            continue
+        if href.startswith("#"):
+            target = href[1:]
+            ok = (not target) or target in ids
+            checked.append({"href": href, "ok": ok})
+            if not ok:
+                broken.append({"href": href, "error": "missing anchor"})
+            continue
+        if href.startswith("site.html#") or href.startswith("/site.html#") or href.startswith("/#"):
+            target = href.split("#", 1)[1]
+            ok = target in ids
+            checked.append({"href": href, "ok": ok})
+            if not ok:
+                broken.append({"href": href, "error": "missing anchor"})
+            continue
+        full = href if href.startswith("http") else urljoin(base + "/", href)
+        parsed = urlparse(full)
+        same_origin = parsed.netloc == origin.netloc
+        status, final, error = request_status(full)
+        item = {"href": href, "url": full, "status": status, "final": final, "error": error}
+        checked.append(item)
+        if same_origin and status != 200:
+            # /nodes is a former React register route. No public replacement page
+            # is established, so it is reported and left unresolved.
+            if href.rstrip("/") == "/nodes" or full.rstrip("/").endswith("/nodes"):
+                item["unresolved"] = "No established public Node Register page; /nodes remains a former React route."
+                unresolved.append(item)
+            else:
+                broken.append(item)
+        elif (not same_origin) and status in (404, 410):
+            broken.append(item)
+    race = None
+    if "/race" in seen or any(h.endswith("/race") for h in seen):
+        status, final, error = request_status(urljoin(base + "/", "race"))
+        dest_status, dest_final, dest_error = request_status(urljoin(base + "/", "x-growth-race.html"))
+        race = {"race_status": status, "destination_status": dest_status, "error": error or dest_error}
+        if status != 200 or dest_status != 200:
+            broken.append({"href": "/race", "error": race})
+    return {"checked": len(checked), "broken": broken, "unresolved": unresolved, "race": race}
 
 
 def translation_value(text, key):
@@ -518,11 +620,32 @@ def main():
     for label, path in (("home", "/"), ("site", "/site.html")):
         url = f"{base}{path}?check={stamp}"
         try:
-            html = fetch(url).decode("utf-8", "replace") if args.no_browser else render_dom(url, args.width, args.height)
+            html = fetch(url).decode("utf-8", "replace") if args.no_browser else render_dom(url, args.width, args.height, "en")
         except Exception as exc:
             add(results, f"{label}: fetch", False, str(exc))
             continue
         check_page(label, html, std, results, load_image)
+
+    if not args.no_browser:
+        for lang, expected_heading in std["relays_heading"].items():
+            if lang == "en":
+                continue
+            url = f"{base}/?check={stamp}&lang={lang}"
+            try:
+                html = render_dom(url, args.width, args.height, lang)
+            except Exception as exc:
+                add(results, f"lang-{lang}: rendered fetch", False, str(exc))
+                continue
+            parser = LandingParser()
+            parser.feed(html)
+            heading = (parser.i18n.get("home.relays.title") or [""])[0]
+            add(results, f"lang-{lang}: relay heading",
+                norm(heading) == norm(expected_heading) and "第一集" not in heading and "EPISODE 1" not in heading.upper(),
+                heading, expected_heading)
+            text = visible_text(parser)
+            add(results, f"lang-{lang}: book cover still shown", "TMCfiwGkUBtperTy.jpg" in html, "TMCfiwGkUBtperTy.jpg")
+            add(results, f"lang-{lang}: Explorer before Student",
+                "Explorer" in text and "Student" in text and text.find("Explorer") < text.find("Student"), text[text.find("Explorer")-20:text.find("Student")+20] if "Explorer" in text else text[:80])
 
     for lang, expected_vals in std["translations_expected_after_pr82"].items():
         try:

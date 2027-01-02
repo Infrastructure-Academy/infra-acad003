@@ -659,7 +659,7 @@
             <a href="/pages/governance-architecture.html" data-i18n="nav.governance" style="color:#ef4444;">GOVERNANCE</a>
             <a href="/civilisation-clock.html" data-i18n="nav.civclock">CIVILISATION CLOCK</a>
             <a href="/play/founders" data-i18n="nav.founders">FOUNDERS WALL</a>
-            <a href="site.html#charter" data-i18n="nav.charter">CHARTER</a>
+            <a href="site.html#section-charter" data-i18n="nav.charter">CHARTER</a>
             <a href="/pages/behind-the-thesis.html" data-i18n="nav.behind">BEHIND THE THESIS</a>
             <a href="/pages/glossary.html" data-i18n="nav.glossary">GLOSSARY</a>
             <a href="/vault.html" data-i18n="nav.vault">VAULT</a>
@@ -1274,7 +1274,7 @@
             </div>
             <!-- RELAY BLOCKS: Horizontal scroll row (14 cards: header + R01-R13) -->
             <div style="margin-top:2.5rem;">
-                <h3 style="text-align:center; color:var(--color-gold); font-family:Georgia,serif; font-size:1.3rem; margin-bottom:1rem;">The 12 Civilisational Relays</h3>
+                <h3 data-i18n="home.relays.title" style="text-align:center; color:var(--color-gold); font-family:Georgia,serif; font-size:1.3rem; margin-bottom:1rem;">THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR</h3>
                 <div style="display:flex; overflow-x:auto; gap:1rem; padding:1rem 0; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;">
                     <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/assets/relay-thumbs/relay-01-320.webp" srcset="/assets/relay-thumbs/relay-01-320.webp 320w, /assets/relay-thumbs/relay-01-640.webp 640w" sizes="(max-width:700px) 190px, 210px" alt="Relay Bands - The 12 Civilisational Relays Temporal Map" data-full-src="/site-media/assets/10b50af4-139a-4194-8b93-de4856eff3dc_9146bdd3_12a90e03.jpg" loading="lazy" decoding="async" width="320" height="477" style="height:280px; width:auto; aspect-ratio:1374/2048; border-radius:8px; display:block;" onclick="openLightbox(this.dataset.fullSrc)"></div>
                     <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/assets/relay-thumbs/relay-02-320.webp" srcset="/assets/relay-thumbs/relay-02-320.webp 320w, /assets/relay-thumbs/relay-02-640.webp 640w" sizes="(max-width:700px) 190px, 210px" alt="R01 FIRE — Ignition" data-full-src="/site-media/assets/82f11f50-0df7-40c1-9018-fe3738f8aff2_31060bf7_9a8b911a.jpg" loading="lazy" decoding="async" width="320" height="426" style="height:280px; width:auto; aspect-ratio:1170/1557; border-radius:8px; display:block;" onclick="openLightbox(this.dataset.fullSrc)"></div>
@@ -1438,6 +1438,11 @@
                 <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/trilogy_vision_new-cVhA5ww5itpBerYTHoBLkm.png"
                      alt="Trilogy Vision: Episode 1 Earthbound Foundations (Available), Episode 2 Reality Engines - The Grey Arena (Coming Soon), Episode 3 Stewardship and Renewal - The Cosmic Scale (Coming Soon)"
                      loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+            </div>
+            <div class="trilogy-unique" style="margin-top:1.25rem; text-align:center;">
+                <p style="font-size:0.95rem; margin:0.55rem 0;"><span data-i18n="home.ep1.subtitle">Earthbound Foundations</span><br><span data-i18n="home.ep1.desc">Calories to Consciousness &mdash; 12 relays from Fire to Human Nodes</span></p>
+                <p style="font-size:0.95rem; margin:0.55rem 0;"><span data-i18n="home.ep2.subtitle">Reality Engines &mdash; The Grey Arena</span><br><span data-i18n="home.ep2.desc">The Grey Arena &mdash; cybernetics, AI, biosynthetics, quantum and the human-machine frontier</span></p>
+                <p style="font-size:0.95rem; margin:0.55rem 0;"><span data-i18n="home.ep3.subtitle">Stewardship &amp; Renewal &mdash; The Cosmic Scale</span><br><span data-i18n="home.ep3.desc">The Cosmic Scale &mdash; planetary stewardship, Kardashev progression, and the species question</span></p>
             </div>
 
         </div>
@@ -1691,6 +1696,7 @@
         </div>
 
         <!-- LIVE LEADERBOARD WIDGET -->
+        <div id="leaderboard">
         <div id="leaderboard-widget" style="max-width:700px; margin:2rem auto; padding:0; display:none; opacity:0; transform:translateY(30px); transition:opacity 0.8s ease-out, transform 0.8s ease-out;">
             <div style="background:linear-gradient(135deg,rgba(15,31,58,0.9),rgba(10,22,40,0.95)); border:2px solid rgba(255,215,0,0.3); border-radius:12px; overflow:hidden;">
                 <div style="padding:1rem 1.5rem; border-bottom:1px solid rgba(255,215,0,0.15); display:flex; align-items:center; justify-content:space-between;">
@@ -1704,6 +1710,7 @@
                     <div style="text-align:center; color:#666; padding:1rem; font-size:0.8rem;">Loading leaderboard...</div>
                 </div>
             </div>
+        </div>
         </div>
         <script>
         (function() {
@@ -2302,6 +2309,38 @@
     <script src="/js/discovery-hints.js"></script>
     <script src="/js/main.js?v=20260308a"></script>
     <script src="/js/i18n.js?v=20260712a"></script>
+    <script>
+        // Keep the existing home.relays.title translations, without the repeated episode label.
+        // Translation files stay unchanged so PR 82 can merge independently.
+        (function () {
+            function stripRelayHeading() {
+                var el = document.querySelector('[data-i18n="home.relays.title"]');
+                if (!el) return;
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                var stripped = text.replace(/^(?:EPISODE\s*1|第一集|Episode\s*1)\s*[—\-–]\s*/i, '');
+                if (stripped && stripped !== text) el.textContent = stripped;
+            }
+            function hook() {
+                stripRelayHeading();
+                var el = document.querySelector('[data-i18n="home.relays.title"]');
+                if (el && !el._relayHeadingObserved) {
+                    new MutationObserver(stripRelayHeading).observe(el, { childList: true, characterData: true, subtree: true });
+                    el._relayHeadingObserved = true;
+                }
+                if (window.IA_i18n && !window.IA_i18n._relayHeadingHooked) {
+                    var orig = window.IA_i18n.switchLanguage;
+                    window.IA_i18n.switchLanguage = function (lang) {
+                        orig(lang);
+                        stripRelayHeading();
+                    };
+                    window.IA_i18n._relayHeadingHooked = true;
+                }
+            }
+            document.addEventListener('ia-i18n-ready', hook);
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook);
+            else hook();
+        })();
+    </script>
     <script>
         function openLightbox(src) {
             document.getElementById('lightbox-img').src = src;
