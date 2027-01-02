@@ -64,6 +64,7 @@
         @media(max-width:480px) { .beta-badge { display:none; } .mobile-social-toggle { display:none !important; } .header-title { max-width: calc(100vw - 180px) !important; } .header-tagline::after { content:'BETA'; font-size:0.35rem; padding:0.04rem 0.2rem; letter-spacing:0.5px; } }
         .hero-img { width:100%; height:auto; display:block; border-radius:8px; border:2px solid var(--color-accent-gold); }
         .hero-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; align-items:stretch; }
+        .hero-grid.hero-grid-media { grid-template-columns:1fr 1fr; }
         .hero-grid > div { display:flex; flex-direction:column; }
         .hero-grid .hero-img { flex:1; object-fit:cover; min-height:0; border-radius:8px; border:2px solid var(--color-accent-gold); }
         .hero-video-cell { position:relative; border-radius:8px; border:2px solid var(--color-accent-gold); overflow:visible; cursor:pointer; background:#000; flex:1; min-height:0; aspect-ratio:16/9; }
@@ -205,7 +206,7 @@
             #section-book .book-grid { display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; scroll-snap-type:x mandatory; gap:0.75rem; }
             #section-book .book-grid > div { flex:0 0 75vw; scroll-snap-align:start; }
             #section-book .book-grid img { border-width:1px; }
-            #section-book > div[style*="text-align:center"] { display:none; }
+            #section-book > div[style*="text-align:center"] { display:block; }
             #section-book h1 { font-size:1.1rem !important; }
             #section-book > p { font-size:0.85rem !important; margin-bottom:0.75rem !important; }
 
@@ -658,7 +659,7 @@
             <a href="/pages/governance-architecture.html" data-i18n="nav.governance" style="color:#ef4444;">GOVERNANCE</a>
             <a href="/civilisation-clock.html" data-i18n="nav.civclock">CIVILISATION CLOCK</a>
             <a href="/play/founders" data-i18n="nav.founders">FOUNDERS WALL</a>
-            <a href="site.html#charter" data-i18n="nav.charter">CHARTER</a>
+            <a href="site.html#section-charter" data-i18n="nav.charter">CHARTER</a>
             <a href="/pages/behind-the-thesis.html" data-i18n="nav.behind">BEHIND THE THESIS</a>
             <a href="/pages/glossary.html" data-i18n="nav.glossary">GLOSSARY</a>
             <a href="/vault.html" data-i18n="nav.vault">VAULT</a>
@@ -933,19 +934,10 @@
             </a>
         </div>
 
-        <!-- HERO: Book · Movie · Game — The Edutainment Triptych -->
+        <!-- HERO: Movie · Game. The book is presented once in #section-book. -->
         <div id="section-hero"></div>
         <div class="hero-wrapper" style="margin-bottom:0.5rem;">
-            <div class="hero-grid">
-                <!-- PANEL 1: BOOK -->
-                <div>
-                    <img class="hero-img" loading="lazy" decoding="async"
-                         src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/hero_panorama_72059c83.webp"
-                         onerror="this.onerror=null;this.src='https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/caPZVsNveauGgqpO.JPG';"
-                         alt="From Calories to Consciousness: An Infrastructure Odyssey - The Civilisational Relay - 12 Chapters from Fire to Human Nodes"
-                         loading="eager">
-                    <p class="hero-video-label" data-i18n="home.hero.book">&#128214; Book</p>
-                </div>
+            <div class="hero-grid hero-grid-media">
                 <!-- PANEL 2: MOVIE (Rotating: Reality Engine + Principia Tectonica) -->
                 <div>
                     <div class="hero-video-cell" id="heroMovieCell" onclick="playMovieVideo(this)">
@@ -1154,16 +1146,22 @@
                 <span style="color:var(--color-accent-gold); font-weight:bold;">By Ir. Nigel T. Dearden</span>
             </p>
 
+            <div style="text-align:center; margin:0 auto 1.5rem; max-width:1100px;">
+                <img class="hero-img" loading="eager" decoding="async"
+                     src="/site-media/vendor/caPZVsNveauGgqpO.JPG"
+                     alt="From Calories to Consciousness: An Infrastructure Odyssey - The Civilisational Relay - 12 Chapters from Fire to Human Nodes">
+            </div>
+
             <div class="book-grid">
                 <div>
-                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/TMCfiwGkUBtperTy.jpg"
+                    <img src="/site-media/vendor/TMCfiwGkUBtperTy.jpg"
                          alt="An Infrastructure Odyssey - Front and Back Cover" loading="lazy" decoding="async">
                     <p style="text-align:center; font-size:0.85rem; color:var(--color-text-secondary); margin-top:0.75rem;" data-i18n="home.cover.front">
                         Front &amp; Back Cover &mdash; Episode 1: Earthbound Foundations
                     </p>
                 </div>
                 <div>
-                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/vuHuIPCtpSOGvOoW.jpg"
+                    <img src="/site-media/vendor/vuHuIPCtpSOGvOoW.jpg"
                          alt="Chapter 1: The Fire Relay - Interior Spread showing Part 1 and Part 2" loading="lazy" decoding="async">
                     <p style="text-align:center; font-size:0.85rem; color:var(--color-text-secondary); margin-top:0.75rem;" data-i18n="home.cover.interior">
                         Interior Spread &mdash; Chapter 1: The Fire Relay (Part 1 &amp; Part 2)
@@ -1172,7 +1170,7 @@
             </div>
 
             <div style="text-align:center; margin-top:1.5rem;">
-                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/RovwOFbPhqeymwQG.JPG"
+                <img src="/site-media/vendor/RovwOFbPhqeymwQG.JPG"
                      alt="The Civilisational Relay - Portrait Cover showing all 12 chapters ascending from Fire to Human Nodes"
                      class="portrait-cover"
                      style="max-width:500px; width:100%; height:auto; border-radius:8px; border:2px solid var(--color-accent-gold);"
@@ -1192,7 +1190,7 @@
                 Integrated Systems Thinking for Infrastructure Education through a Civil Engineer's Lens
             </p>
             <div class="fw-img">
-                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/WqoUeVQLqPkBGaJs.PNG"
+                <img src="/site-media/vendor/WqoUeVQLqPkBGaJs.PNG"
                      alt="Complete Framework Summary: Volume 1 Perspective, Volume 2 Guide, Volume 3 Game"
                      loading="lazy" decoding="async" onclick="openLightbox(this.src)">
             </div>
@@ -1203,13 +1201,13 @@
                 The Journey Is The Work.
             </p>
             <div class="fw-img" style="margin-top:2rem;">
-                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/zVNEGkHrHmcNNeZe.PNG"
+                <img src="/site-media/vendor/zVNEGkHrHmcNNeZe.PNG"
                      alt="The Three Modes: West (Discontinuous/Built), East (Continuous/Built), Outrider (Semi-Continuous/Temporary Works)"
                      loading="lazy" decoding="async" onclick="openLightbox(this.src)">
                 <p style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;" data-i18n="home.framework.modes.caption">The Three Modes &mdash; West, East, and Outrider across 12,000 years</p>
             </div>
             <div class="fw-img" style="margin-top:1.5rem;">
-                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/dGyIUSiwUJMMQAFr.PNG"
+                <img src="/site-media/vendor/dGyIUSiwUJMMQAFr.PNG"
                      alt="The 12 Civilisational Relays: Fire, Tree, River, Horse, Roads, Ships, Loom, Rail, Engine, AAA Triad, Orbit, Human Nodes"
                      loading="lazy" decoding="async" onclick="openLightbox(this.src)">
                 <p style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;" data-i18n="home.framework.relays.caption">The 12 Civilisational Relays &mdash; from Fire to Human Nodes</p>
@@ -1221,7 +1219,7 @@
                 <p data-i18n="home.fw.infill" style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;">The Infill Map &mdash; Discontinuous branches filling the gaps in the main relay chain</p>
             </div>
             <div class="fw-img" style="margin-top:1.5rem;">
-                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/EeczzWHwDmpGrDmX.jpg"
+                <img src="/site-media/vendor/EeczzWHwDmpGrDmX.jpg"
                      alt="The Silk Road Paradox: Outriders controlled the trade routes but built none of the infrastructure"
                      loading="lazy" decoding="async" onclick="openLightbox(this.src)">
                 <p style="text-align:center; font-size:0.9rem; color:var(--color-text-secondary); font-style:italic; margin-top:0.5rem;" data-i18n="home.framework.silk.caption">The Silk Road Paradox &mdash; Outriders controlled trade routes but built none of the infrastructure</p>
@@ -1276,7 +1274,7 @@
             </div>
             <!-- RELAY BLOCKS: Horizontal scroll row (14 cards: header + R01-R13) -->
             <div style="margin-top:2.5rem;">
-                <h3 data-i18n="home.relays.title" style="text-align:center; color:var(--color-gold); font-family:Georgia,serif; font-size:1.3rem; margin-bottom:1rem;">EPISODE 1 &mdash; THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR</h3>
+                <h3 data-i18n="home.relays.title" style="text-align:center; color:var(--color-gold); font-family:Georgia,serif; font-size:1.3rem; margin-bottom:1rem;">THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR</h3>
                 <div style="display:flex; overflow-x:auto; gap:1rem; padding:1rem 0; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;">
                     <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/assets/relay-thumbs/relay-01-320.webp" srcset="/assets/relay-thumbs/relay-01-320.webp 320w, /assets/relay-thumbs/relay-01-640.webp 640w" sizes="(max-width:700px) 190px, 210px" alt="Relay Bands - The 12 Civilisational Relays Temporal Map" data-full-src="/site-media/assets/10b50af4-139a-4194-8b93-de4856eff3dc_9146bdd3_12a90e03.jpg" loading="lazy" decoding="async" width="320" height="477" style="height:280px; width:auto; aspect-ratio:1374/2048; border-radius:8px; display:block;" onclick="openLightbox(this.dataset.fullSrc)"></div>
                     <div style="flex:0 0 auto; scroll-snap-align:start; background:#0a1628;"><img src="/assets/relay-thumbs/relay-02-320.webp" srcset="/assets/relay-thumbs/relay-02-320.webp 320w, /assets/relay-thumbs/relay-02-640.webp 640w" sizes="(max-width:700px) 190px, 210px" alt="R01 FIRE — Ignition" data-full-src="/site-media/assets/82f11f50-0df7-40c1-9018-fe3738f8aff2_31060bf7_9a8b911a.jpg" loading="lazy" decoding="async" width="320" height="426" style="height:280px; width:auto; aspect-ratio:1170/1557; border-radius:8px; display:block;" onclick="openLightbox(this.dataset.fullSrc)"></div>
@@ -1295,29 +1293,6 @@
                 </div>
             </div>
 
-            <!-- MOBILE-ONLY: Horizontal swipe carousel (hidden on desktop via CSS) -->
-            <div class="mobile-fw-carousel" style="display:none;">
-                <div class="fw-slide">
-                    <img loading="lazy" decoding="async" src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/WqoUeVQLqPkBGaJs.PNG" alt="Complete Framework Summary" onclick="openLightbox(this.src)">
-                    <p>Framework Summary</p>
-                </div>
-                <div class="fw-slide">
-                    <img loading="lazy" decoding="async" src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/zVNEGkHrHmcNNeZe.PNG" alt="The Three Modes" onclick="openLightbox(this.src)">
-                    <p>The Three Modes</p>
-                </div>
-                <div class="fw-slide">
-                    <img loading="lazy" decoding="async" src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/dGyIUSiwUJMMQAFr.PNG" alt="The 12 Civilisational Relays" onclick="openLightbox(this.src)">
-                    <p>12 Civilisational Relays</p>
-                </div>
-                <div class="fw-slide">
-                    <img loading="lazy" decoding="async" src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/INFILL_TIMELINE_v6_ca67c326.png" alt="The Infill Map" onclick="openLightbox(this.src)">
-                    <p>The Infill Map</p>
-                </div>
-                <div class="fw-slide">
-                    <img loading="lazy" decoding="async" src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/EeczzWHwDmpGrDmX.jpg" alt="The Silk Road Paradox" onclick="openLightbox(this.src)">
-                    <p>Silk Road Paradox</p>
-                </div>
-            </div>
         </div>
 
         <!-- ASCENT TO CONSCIOUSNESS -->
@@ -1326,7 +1301,7 @@
             <h2 style="font-family:'Cinzel','Georgia',serif; font-size:1.6rem; color:var(--color-accent-gold); letter-spacing:0.08em; margin-bottom:0.5rem; text-transform:uppercase;" data-i18n="home.ascent.title">THE ASCENT TO CONSCIOUSNESS</h2>
             <p style="font-size:0.95rem; color:var(--color-text-secondary); margin-bottom:1.5rem; font-style:italic;" data-i18n="home.ascent.subtitle">Relay 12 &amp; Beyond &mdash; The Civilisational Thesis Through 2050 as Midnight</p>
             <div style="margin:1.5rem 0;">
-                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/qpZqXyDhjfZWaMbd.jpg"
+                <img src="/site-media/vendor/qpZqXyDhjfZWaMbd.jpg"
                      alt="Lineage 5 Tiers — A 3,500-Year Intellectual Relay Toward the 8th Scholar"
                      style="width:100%; max-width:850px; height:auto; border-radius:8px; border:2px solid var(--color-accent-gold);"
                      loading="lazy" decoding="async" onclick="openLightbox(this.src)">
@@ -1464,26 +1439,12 @@
                      alt="Trilogy Vision: Episode 1 Earthbound Foundations (Available), Episode 2 Reality Engines - The Grey Arena (Coming Soon), Episode 3 Stewardship and Renewal - The Cosmic Scale (Coming Soon)"
                      loading="lazy" decoding="async" onclick="openLightbox(this.src)">
             </div>
-            <div class="card-grid" style="margin-top:1.5rem;">
-                <div class="card">
-                    <div class="card-title" data-i18n="home.ep1.title">EPISODE 1</div>
-                    <div class="card-subtitle" data-i18n="home.ep1.subtitle">Earthbound Foundations</div>
-                    <p style="font-size:0.9rem;" data-i18n="home.ep1.desc">Calories to Consciousness &mdash; 12 relays from Fire to Human Nodes</p>
-                    <span class="btn" style="margin-top:1rem; display:inline-block;" data-i18n="home.ep1.btn">AVAILABLE</span>
-                </div>
-                <div class="card">
-                    <div class="card-title" data-i18n="home.ep2.title">EPISODE 2</div>
-                    <div class="card-subtitle" data-i18n="home.ep2.subtitle">Reality Engines &mdash; The Grey Arena</div>
-                    <p style="font-size:0.9rem;" data-i18n="home.ep2.desc">The Grey Arena &mdash; cybernetics, AI, biosynthetics, quantum and the human-machine frontier</p>
-                    <button class="btn" style="margin-top:1rem; opacity:0.5; cursor:not-allowed;" data-i18n="home.ep2.btn">COMING SOON</button>
-                </div>
-                <div class="card">
-                    <div class="card-title" data-i18n="home.ep3.title">EPISODE 3</div>
-                    <div class="card-subtitle" data-i18n="home.ep3.subtitle">Stewardship &amp; Renewal &mdash; The Cosmic Scale</div>
-                    <p style="font-size:0.9rem;" data-i18n="home.ep3.desc">The Cosmic Scale &mdash; planetary stewardship, Kardashev progression, and the species question</p>
-                    <button class="btn" style="margin-top:1rem; opacity:0.5; cursor:not-allowed;" data-i18n="home.ep3.btn">COMING SOON</button>
-                </div>
+            <div class="trilogy-unique" style="margin-top:1.25rem; text-align:center;">
+                <p style="font-size:0.95rem; margin:0.55rem 0;"><span data-i18n="home.ep1.subtitle">Earthbound Foundations</span><br><span data-i18n="home.ep1.desc">Calories to Consciousness &mdash; 12 relays from Fire to Human Nodes</span></p>
+                <p style="font-size:0.95rem; margin:0.55rem 0;"><span data-i18n="home.ep2.subtitle">Reality Engines &mdash; The Grey Arena</span><br><span data-i18n="home.ep2.desc">The Grey Arena &mdash; cybernetics, AI, biosynthetics, quantum and the human-machine frontier</span></p>
+                <p style="font-size:0.95rem; margin:0.55rem 0;"><span data-i18n="home.ep3.subtitle">Stewardship &amp; Renewal &mdash; The Cosmic Scale</span><br><span data-i18n="home.ep3.desc">The Cosmic Scale &mdash; planetary stewardship, Kardashev progression, and the species question</span></p>
             </div>
+
         </div>
 
         <div class="separator-thick"></div>
@@ -1512,7 +1473,7 @@
             <div style="margin-bottom:2rem; border:2px solid var(--color-accent-gold); border-radius:8px; padding:1.5rem; background:var(--color-bg-secondary);">
                 <h3 data-i18n="home.media.lamenara.trailer" style="text-align:center; color:var(--color-accent-gold); font-family:Cinzel,serif; letter-spacing:2px; margin-bottom:0.5rem;">LA MENARA &mdash; TRAILER</h3>
                 <p data-i18n="home.media.lamenara.desc" style="text-align:center; font-size:0.95rem; margin-bottom:1rem; color:var(--color-text-secondary);">Act I cinematic preview with narration and original artwork (2:11)</p>
-                <div class="video-lazy" data-src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/iqkMXujGPgKFLVkB.mp4" data-poster="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/la_menara_trailer_poster_2a54c010.jpg" style="position:relative; cursor:pointer; width:100%; border-radius:6px; overflow:hidden; max-height:540px; background:#000;">
+                <div class="video-lazy" data-src="/site-media/vendor/iqkMXujGPgKFLVkB.mp4" data-poster="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/la_menara_trailer_poster_2a54c010.jpg" style="position:relative; cursor:pointer; width:100%; border-radius:6px; overflow:hidden; max-height:540px; background:#000;">
                     <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/la_menara_trailer_poster_2a54c010.jpg" alt="Play La Menara Trailer" style="width:100%; display:block; border-radius:6px;" loading="lazy" decoding="async">
                     <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.25);">
                         <div style="width:64px; height:64px; background:rgba(255,215,0,0.9); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 20px rgba(255,215,0,0.4);">
@@ -1582,8 +1543,8 @@
                 <!-- TL: Calories to Consciousness — Main Pitch (4:22) -->
                 <div class="video-card">
                     <h4 data-i18n="home.media.calories">Calories to Consciousness</h4>
-                    <div class="video-lazy" data-src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/BhohCnRNKxGTfvlS.mp4" data-poster="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/OcXXMLdnmQbhMWui.jpg" style="position:relative; cursor:pointer; width:100%; border-radius:6px; overflow:hidden; background:#000;">
-                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/OcXXMLdnmQbhMWui.jpg" alt="Play Calories to Consciousness" style="width:100%; display:block; border-radius:6px;" loading="lazy" decoding="async">
+                    <div class="video-lazy" data-src="/site-media/vendor/BhohCnRNKxGTfvlS.mp4" data-poster="/site-media/vendor/OcXXMLdnmQbhMWui.jpg" style="position:relative; cursor:pointer; width:100%; border-radius:6px; overflow:hidden; background:#000;">
+                        <img src="/site-media/vendor/OcXXMLdnmQbhMWui.jpg" alt="Play Calories to Consciousness" style="width:100%; display:block; border-radius:6px;" loading="lazy" decoding="async">
                         <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.25);">
                             <div style="width:48px; height:48px; background:rgba(255,215,0,0.9); border-radius:50%; display:flex; align-items:center; justify-content:center;"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 16px; border-color:transparent transparent transparent #0a1628; margin-left:3px;"></div></div>
                         </div>
@@ -1592,8 +1553,8 @@
                 <!-- TR: Snapshot Trailer (0:35) -->
                 <div class="video-card">
                     <h4 data-i18n="home.media.trailer">Snapshot Trailer</h4>
-                    <div class="video-lazy" data-src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/lXPMPIyzekwVrToI.MP4" data-poster="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/rMRwaBvDONNyHqpS.jpg" style="position:relative; cursor:pointer; width:100%; border-radius:6px; overflow:hidden; background:#000;">
-                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/rMRwaBvDONNyHqpS.jpg" alt="Play Snapshot Trailer" style="width:100%; display:block; border-radius:6px;" loading="lazy" decoding="async">
+                    <div class="video-lazy" data-src="/site-media/vendor/lXPMPIyzekwVrToI.MP4" data-poster="/site-media/vendor/rMRwaBvDONNyHqpS.jpg" style="position:relative; cursor:pointer; width:100%; border-radius:6px; overflow:hidden; background:#000;">
+                        <img src="/site-media/vendor/rMRwaBvDONNyHqpS.jpg" alt="Play Snapshot Trailer" style="width:100%; display:block; border-radius:6px;" loading="lazy" decoding="async">
                         <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.25);">
                             <div style="width:48px; height:48px; background:rgba(255,215,0,0.9); border-radius:50%; display:flex; align-items:center; justify-content:center;"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 16px; border-color:transparent transparent transparent #0a1628; margin-left:3px;"></div></div>
                         </div>
@@ -1602,8 +1563,8 @@
                 <!-- BL: The Reality Engine — GLP -->
                 <div class="video-card">
                     <h4 data-i18n="home.media.engine">The Reality Engine &mdash; Guided Learning Platform</h4>
-                    <div class="video-lazy" data-src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/SUCmztGAqrmYcfei.MP4" data-poster="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/bEaYsUaynjYsiQIT.jpg" style="position:relative; cursor:pointer; width:100%; border-radius:6px; overflow:hidden; background:#000;">
-                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/bEaYsUaynjYsiQIT.jpg" alt="Play The Reality Engine" style="width:100%; display:block; border-radius:6px;" loading="lazy" decoding="async">
+                    <div class="video-lazy" data-src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/SUCmztGAqrmYcfei.MP4" data-poster="/site-media/vendor/bEaYsUaynjYsiQIT.jpg" style="position:relative; cursor:pointer; width:100%; border-radius:6px; overflow:hidden; background:#000;">
+                        <img src="/site-media/vendor/bEaYsUaynjYsiQIT.jpg" alt="Play The Reality Engine" style="width:100%; display:block; border-radius:6px;" loading="lazy" decoding="async">
                         <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.25);">
                             <div style="width:48px; height:48px; background:rgba(255,215,0,0.9); border-radius:50%; display:flex; align-items:center; justify-content:center;"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 16px; border-color:transparent transparent transparent #0a1628; margin-left:3px;"></div></div>
                         </div>
@@ -1612,8 +1573,8 @@
                 <!-- BR: River Plain Cinematic (6-second clip) -->
                 <div class="video-card">
                     <h4 data-i18n="home.media.river">River Valley Civilization</h4>
-                    <div class="video-lazy" data-src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/river_plain_perfect_e99879d1.mp4" data-poster="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/zWxgmErsajJzpeNj.jpg" style="position:relative; cursor:pointer; width:100%; border-radius:6px; overflow:hidden; background:#000;">
-                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/zWxgmErsajJzpeNj.jpg" alt="Play River Valley Civilization" style="width:100%; display:block; border-radius:6px;" loading="lazy" decoding="async">
+                    <div class="video-lazy" data-src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/river_plain_perfect_e99879d1.mp4" data-poster="/site-media/vendor/river_valley_civilization_poster_valley_23Nov26.jpg" style="position:relative; cursor:pointer; width:100%; border-radius:6px; overflow:hidden; background:#000;">
+                        <img src="/site-media/vendor/river_valley_civilization_poster_valley_23Nov26.jpg" alt="Play River Valley Civilization" style="width:100%; display:block; border-radius:6px;" loading="lazy" decoding="async">
                         <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.25);">
                             <div style="width:48px; height:48px; background:rgba(255,215,0,0.9); border-radius:50%; display:flex; align-items:center; justify-content:center;"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 16px; border-color:transparent transparent transparent #0a1628; margin-left:3px;"></div></div>
                         </div>
@@ -1681,14 +1642,14 @@
                 The comprehensive history of writing &mdash; from tally marks on bone (43,000 BCE) to the digital age. 12 images tracing the dual evolution of numbers and words. The pen as the ultimate infrastructure relay.
             </p>
             <div class="kw-gallery">
-                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw-gallery/kw_01_master_map.webp"
-                     onerror="this.onerror=null;this.src='https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/rjGbsbdNZRSedCRn.JPG';"
+                <img src="/site-media/vendor/rjGbsbdNZRSedCRn.JPG"
+                     onerror="this.onerror=null;this.src='/site-media/vendor/rjGbsbdNZRSedCRn.JPG';"
                      alt="Knowledge Web: Master Map - Complete Writing Systems Timeline" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
-                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw-gallery/kw_02_opening.webp"
-                     onerror="this.onerror=null;this.src='https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/uxCcNONIjLUEySYl.JPG';"
+                <img src="/site-media/vendor/uxCcNONIjLUEySYl.JPG"
+                     onerror="this.onerror=null;this.src='/site-media/vendor/uxCcNONIjLUEySYl.JPG';"
                      alt="Knowledge Web: Opening Overture" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
-                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw-gallery/kw_03_materials.webp"
-                     onerror="this.onerror=null;this.src='https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/WegXaqXHiVhfVzFN.JPG';"
+                <img src="/site-media/vendor/WegXaqXHiVhfVzFN.JPG"
+                     onerror="this.onerror=null;this.src='/site-media/vendor/WegXaqXHiVhfVzFN.JPG';"
                      alt="Knowledge Web: Materials and Mediums Durability Hierarchy" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
                 <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw_proto_counting_tally_marks-PCjEoXDXPWrtJY4HbpTSGq.webp"
                      alt="Knowledge Web: Before Writing - Proto-Counting & Tally Marks (43,000-8,000 BCE)" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
@@ -1696,23 +1657,23 @@
                      alt="Knowledge Web: Clay Tokens & Bullae - The Birth of Accounting (8,000-3,500 BCE)" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
                 <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw_proto_numerals_to_symbols-RccS39zbfHh5PKxboKVxnx.webp"
                      alt="Knowledge Web: Proto-Numerals to Symbols - Numbers Became Words (3,500-3,000 BCE)" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
-                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw-gallery/kw_07_accounting.webp"
-                     onerror="this.onerror=null;this.src='https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/bVyTxJopsEjngjwo.JPG';"
+                <img src="/site-media/vendor/bVyTxJopsEjngjwo.JPG"
+                     onerror="this.onerror=null;this.src='/site-media/vendor/bVyTxJopsEjngjwo.JPG';"
                      alt="Knowledge Web: The Accounting Phase" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
-                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw-gallery/kw_08_narrative.webp"
-                     onerror="this.onerror=null;this.src='https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/YijonoKCGOIUtTce.JPG';"
+                <img src="/site-media/vendor/YijonoKCGOIUtTce.JPG"
+                     onerror="this.onerror=null;this.src='/site-media/vendor/YijonoKCGOIUtTce.JPG';"
                      alt="Knowledge Web: The Narrative Phase" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
-                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw-gallery/kw_09_printing.webp"
-                     onerror="this.onerror=null;this.src='https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/XewyKCihIwfaqkRO.JPG';"
+                <img src="/site-media/vendor/XewyKCihIwfaqkRO.JPG"
+                     onerror="this.onerror=null;this.src='/site-media/vendor/XewyKCihIwfaqkRO.JPG';"
                      alt="Knowledge Web: Printing to Modern" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
-                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw-gallery/kw_10_numbers.webp"
-                     onerror="this.onerror=null;this.src='https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/NZWvMmGXNfnkIkeN.JPG';"
+                <img src="/site-media/vendor/NZWvMmGXNfnkIkeN.JPG"
+                     onerror="this.onerror=null;this.src='/site-media/vendor/NZWvMmGXNfnkIkeN.JPG';"
                      alt="Knowledge Web: Number Systems" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
-                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw-gallery/kw_11_civil_eng.webp"
-                     onerror="this.onerror=null;this.src='https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/dGGyoScluBhjcthg.JPG';"
+                <img src="/site-media/vendor/dGGyoScluBhjcthg.JPG"
+                     onerror="this.onerror=null;this.src='/site-media/vendor/dGGyoScluBhjcthg.JPG';"
                      alt="Knowledge Web: Civil Engineering" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
-                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/kUQZAex2uPvgKcHnt7bmh3/kw-gallery/kw_12_pen_master.webp"
-                     onerror="this.onerror=null;this.src='https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/ERMTjcgwdfsWzqJw.PNG';"
+                <img src="/site-media/vendor/ERMTjcgwdfsWzqJw.PNG"
+                     onerror="this.onerror=null;this.src='/site-media/vendor/ERMTjcgwdfsWzqJw.PNG';"
                      alt="The Pen as Infrastructure: Master Diagram" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
             </div>
         </div>
@@ -1735,6 +1696,7 @@
         </div>
 
         <!-- LIVE LEADERBOARD WIDGET -->
+        <div id="leaderboard">
         <div id="leaderboard-widget" style="max-width:700px; margin:2rem auto; padding:0; display:none; opacity:0; transform:translateY(30px); transition:opacity 0.8s ease-out, transform 0.8s ease-out;">
             <div style="background:linear-gradient(135deg,rgba(15,31,58,0.9),rgba(10,22,40,0.95)); border:2px solid rgba(255,215,0,0.3); border-radius:12px; overflow:hidden;">
                 <div style="padding:1rem 1.5rem; border-bottom:1px solid rgba(255,215,0,0.15); display:flex; align-items:center; justify-content:space-between;">
@@ -1748,6 +1710,7 @@
                     <div style="text-align:center; color:#666; padding:1rem; font-size:0.8rem;">Loading leaderboard...</div>
                 </div>
             </div>
+        </div>
         </div>
         <script>
         (function() {
@@ -2033,7 +1996,7 @@
                 All content, visualizations, and frameworks are integrated here for easy navigation and discovery. This is the eternal record of mankind's rise from Calories to Consciousness, etched by the pen into digital eternity.
             </p>
             <div style="text-align:center; margin-top:1.5rem;">
-                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/PtPljikhNuZYoxiD.jpg"
+                <img src="/site-media/vendor/PtPljikhNuZYoxiD.jpg"
                      alt="The Architects of Destiny and Great Unifiers: Alexander the Great, Genghis Khan, Qin Shi Huang"
                      style="max-width:700px; width:100%; height:auto; border-radius:8px; border:2px solid var(--color-accent-gold);"
                      loading="lazy" decoding="async">
@@ -2289,11 +2252,11 @@
                 &copy; 2026 Infrastructure Academy. All rights reserved. Preserving knowledge for eternity.
             </div>
             <div class="footer-links">
-                <span data-i18n="footer.ep1">Episode 1: Earthbound Foundations</span>
+                <a href="/volumes/volume1/index.html" data-i18n="nav.ep1">EP.1: PERSPECTIVE</a>
                 <span>|</span>
-                <span data-i18n="footer.ep2">Episode 2: The Grey Arena</span>
+                <a href="/volumes/volume2/index.html" data-i18n="nav.ep2">EP.2: GUIDE</a>
                 <span>|</span>
-                <span data-i18n="footer.ep3">Episode 3: Cosmic Scale</span>
+                <a href="/play" data-i18n="nav.ep3">EP.3: GAME</a>
             </div>
             <!-- Social Media Links -->
             <div style="margin-top:0.75rem; display:flex; justify-content:center; gap:1.2rem; flex-wrap:wrap; align-items:center;">
@@ -2346,6 +2309,38 @@
     <script src="/js/discovery-hints.js"></script>
     <script src="/js/main.js?v=20260308a"></script>
     <script src="/js/i18n.js?v=20260712a"></script>
+    <script>
+        // Keep the existing home.relays.title translations, without the repeated episode label.
+        // Translation files stay unchanged so PR 82 can merge independently.
+        (function () {
+            function stripRelayHeading() {
+                var el = document.querySelector('[data-i18n="home.relays.title"]');
+                if (!el) return;
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                var stripped = text.replace(/^(?:EPISODE\s*1|第一集|Episode\s*1)\s*[—\-–]\s*/i, '');
+                if (stripped && stripped !== text) el.textContent = stripped;
+            }
+            function hook() {
+                stripRelayHeading();
+                var el = document.querySelector('[data-i18n="home.relays.title"]');
+                if (el && !el._relayHeadingObserved) {
+                    new MutationObserver(stripRelayHeading).observe(el, { childList: true, characterData: true, subtree: true });
+                    el._relayHeadingObserved = true;
+                }
+                if (window.IA_i18n && !window.IA_i18n._relayHeadingHooked) {
+                    var orig = window.IA_i18n.switchLanguage;
+                    window.IA_i18n.switchLanguage = function (lang) {
+                        orig(lang);
+                        stripRelayHeading();
+                    };
+                    window.IA_i18n._relayHeadingHooked = true;
+                }
+            }
+            document.addEventListener('ia-i18n-ready', hook);
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook);
+            else hook();
+        })();
+    </script>
     <script>
         function openLightbox(src) {
             document.getElementById('lightbox-img').src = src;

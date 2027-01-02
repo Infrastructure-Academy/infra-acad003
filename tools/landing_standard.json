@@ -1,0 +1,118 @@
+{
+  "name": "Academy landing standard from Nigel Dearden's record",
+  "authority": {
+    "nigel": [
+      "15 December 2026: the 3-minute SGAR was repeated; check the rest of the landing page for roll-ups and roll up long lists.",
+      "15 December 2026: clocks and the history of writing must remain visible after any landing change. PR 74 restored them.",
+      "Earlier removal of the exponential clock damaged the experimental record; landing clock plates and clock destinations stay.",
+      "Choose Your Journey: Explorer comes before Student. PR 77.",
+      "Nigel's word is the standard. Caption must say dominion, not dominance. Continuity-grid last row is the last 50 pages. PR 81, merged by Nigel.",
+      "31 December 2026: the landing page shows the book and Episodes 1 to 3 several times and mixes older and newer images.",
+      "PR 73, merged by Nigel, added the Claim Your Inheritance front door from the pinned Website Enhancement Plan map, additive to the existing landing."
+    ],
+    "proposal_not_confirmed": [
+      "Fold the rest of the landing into six expandable sections: Choose Your Journey, The 12 Civilisational Relays, Featured Films & Media, The CSE Framework, Tools & Platforms, and People, Partners & Opportunities. This later layout was proposed and is not treated as a fail-closed Nigel requirement."
+    ],
+    "pr82": "Seven translation files are corrected on PR 82 and are not edited by this landing correction."
+  },
+  "english": {
+    "header.subtitle": "An Infrastructure Odyssey: Episode 1 - Calories to Consciousness",
+    "home.subtitle": "A Civil Engineer's Perspective and Guide — Episode 1: Calories to Consciousness By Ir. Nigel T. Dearden",
+    "home.cover.front": "Front & Back Cover — Episode 1: Earthbound Foundations",
+    "home.dominion.text": "The sixth reset will not come from space. It is already here — in the transfer of decision-making, design, and governance from human systems to machine systems. Not extinction. Displacement. The infrastructure that carried civilisation for 12,000 years is now converging faster than any generation can absorb. This is the convergence crisis. Episode 2 maps the architecture of human continuity.",
+    "home.fw.continuity_grid": "The Full Continuity Grid — If human history were a 1,200-page book. 24 rows = 24 hours. The grid IS the clock. Row 24 = the last 50 pages.",
+    "home.fw.ele_planetary": "ELE Planetary Clock — Earth: 4.5 Billion Years. Five resets. ELE 6 is civilisational — 2050 CE. Act now or lose dominion.",
+    "home.relays.title": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "home.ep1.subtitle": "Earthbound Foundations",
+    "home.ep1.desc": "Calories to Consciousness — 12 relays from Fire to Human Nodes",
+    "home.ep2.subtitle": "Reality Engines — The Grey Arena",
+    "home.ep2.desc": "The Grey Arena — cybernetics, AI, biosynthetics, quantum and the human-machine frontier",
+    "home.ep3.subtitle": "Stewardship & Renewal — The Cosmic Scale",
+    "home.ep3.desc": "The Cosmic Scale — planetary stewardship, Kardashev progression, and the species question"
+  },
+  "relays_heading": {
+    "en": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "cn": "12个文明接力 + 分形连接器",
+    "es": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "ar": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "ja": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "ko": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "hi": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR",
+    "vi": "THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR"
+  },
+  "race": {
+    "nav_href": "/race",
+    "destination": "/race",
+    "title": "X FOLLOWER RACE TRACKER",
+    "period_start": "13 March 2026",
+    "period_end": "12 May 2026",
+    "snapshot_rows": 61,
+    "recorded_actuals": [28, 29],
+    "historical_notice": "Historical record"
+  },
+  "nodes": {
+    "nav_href": "/nodes",
+    "title": "DCSN NODE REGISTER",
+    "confirmed": 17,
+    "pending": 12,
+    "challenges": 5
+  },
+  "episode_destinations": {
+    "ep1": "/volumes/volume1/index.html",
+    "ep2": "/volumes/volume2/index.html",
+    "ep3": "/play"
+  },
+  "plate": {
+    "path": "/site-media/assets/ELE_planetary_clock_56d5c2d6_dominion.png",
+    "sha256": null
+  },
+  "translations_expected_after_pr82": {
+    "cn": {
+      "home.fw.continuity_grid": "完整延续网格 — 如果人类历史是一本1,200页的书。24行 = 24小时。网格就是时钟。第24行 = 最后50页。",
+      "home.fw.ele_planetary": "ELE行星时钟 — 地球：45亿年。五次重置。ELE 6是文明性的 — 2050年。立即行动，否则失去主权。"
+    },
+    "es": {
+      "home.fw.continuity_grid": "La Cuadrícula de Continuidad Completa — Si la historia humana fuera un libro de 1.200 páginas. 24 filas = 24 horas. La cuadrícula ES el reloj. Fila 24 = las últimas 50 páginas.",
+      "home.fw.ele_planetary": "Reloj Planetario ELE — Tierra: 4.500 millones de años. Cinco reinicios. ELE 6 es civilizacional — 2050. Actúa ahora o pierde el dominio."
+    },
+    "ar": {
+      "home.fw.continuity_grid": "شبكة الاستمرارية الكاملة — لو كان تاريخ البشرية كتاباً من 1,200 صفحة. 24 صفاً = 24 ساعة. الشبكة هي الساعة. الصف 24 = آخر 50 صفحة.",
+      "home.fw.ele_planetary": "ساعة ELE الكوكبية — الأرض: 4.5 مليار سنة. خمس عمليات إعادة ضبط. ELE 6 حضارية — 2050. تصرف الآن أو اخسر السيادة."
+    },
+    "ja": {
+      "home.fw.continuity_grid": "完全連続性グリッド — 人類の歴史が1,200ページの本だとしたら。24行 = 24時間。グリッドが時計である。第24行 = 最後の50ページ。",
+      "home.fw.ele_planetary": "ELE惑星時計 — 地球：45億年。5回のリセット。ELE 6は文明的 — 2050年。今行動せよ、さもなくば支配権を失う。"
+    },
+    "ko": {
+      "home.fw.continuity_grid": "완전 연속성 그리드 — 인류 역사가 1,200페이지 책이라면. 24행 = 24시간. 그리드가 시계다. 24행 = 마지막 50페이지.",
+      "home.fw.ele_planetary": "ELE 행성 시계 — 지구: 45억 년. 다섯 번의 리셋. ELE 6은 문명적 — 2050년. 지금 행동하라, 아니면 지배권을 잃는다."
+    },
+    "hi": {
+      "home.fw.continuity_grid": "पूर्ण निरंतरता ग्रिड — यदि मानव इतिहास 1,200 पृष्ठों की पुस्तक होती। 24 पंक्तियाँ = 24 घंटे। ग्रिड ही घड़ी है। पंक्ति 24 = अंतिम 50 पृष्ठ।",
+      "home.fw.ele_planetary": "ELE ग्रहीय घड़ी — पृथ्वी: 4.5 अरब वर्ष। पाँच रीसेट। ELE 6 सभ्यतागत है — 2050। अभी कार्य करें या प्रभुत्व खोएं।"
+    },
+    "vi": {
+      "home.fw.continuity_grid": "Lưới Liên Tục Đầy Đủ — Nếu lịch sử nhân loại là cuốn sách 1.200 trang. 24 hàng = 24 giờ. Lưới chính LÀ đồng hồ. Hàng 24 = 50 trang cuối cùng.",
+      "home.fw.ele_planetary": "Đồng Hồ Hành Tinh ELE — Trái Đất: 4,5 tỷ năm. Năm lần đặt lại. ELE 6 mang tính văn minh — 2050. Hành động ngay hoặc mất quyền thống trị."
+    }
+  },
+  "clocks": {
+    "elemental_plate": "/site-media/assets/Four_Clocks_Final_d7c9f66a_dfb1e6db.png",
+    "ele_plate": "/site-media/assets/ELE_planetary_clock_56d5c2d6_dominion.png",
+    "continuity_grid": "/site-media/assets/GRID_IMAGE1_CORRECTED_786e844a.png",
+    "civilisation_plate": "/site-media/assets/Civilisation_Clock_Final_9318abfa_b8ba7ec9.png",
+    "reading_civilisation_clock": "clock_image_4_site-69cPw5rXATmTTYqudtJttL.png",
+    "mobilisation_href": "/mobilisation-clock.html",
+    "civilisation_href": "/civilisation-clock.html"
+  },
+  "history_of_writing_id": "section-knowledge",
+  "older_image_host": "files.manuscdn.com",
+  "proposal_groups": [
+    "Choose Your Journey",
+    "The 12 Civilisational Relays",
+    "Featured Films & Media",
+    "The CSE Framework",
+    "Tools & Platforms",
+    "People, Partners & Opportunities"
+  ]
+}
