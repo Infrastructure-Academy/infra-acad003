@@ -271,6 +271,10 @@
     {
       "time": "2027-01-02T03:10+00:00",
       "note": "Same branch cursor/landing-dedupe-images-0ff7, draft PR 83, not merged. Live host unchanged. Restored relay heading THE 12 CIVILISATIONAL RELAYS + FRACTAL CONNECTOR with data-i18n home.relays.title. Chinese heading uses the existing translation without the repeated episode label. /race now opens the existing x-growth-race.html stub. CHARTER and leaderboard anchors repaired. Unique trilogy descriptions restored under the plate. /nodes and the two Manus videos remain unresolved. Translation files unamended."
+    },
+    {
+      "time": "2027-01-02T07:30+00:00",
+      "note": "Same branch cursor/landing-dedupe-images-0ff7, draft PR 83, not merged. Live host unchanged. /race is now the historical read-only follower race tracker for 13 March to 12 May 2026, with 61 snapshot rows and only the recorded actuals 28 and 29. /nodes is now the read-only Node Register with 17 confirmed nodes, 12 pending nodes and 5 challenge cards. docs/x-growth-race.html was left unchanged. The two Manus videos remain unresolved. Translation files unamended."
     }
   ],
   "things_i_keep_rediscovering": {

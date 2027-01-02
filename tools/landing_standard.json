@@ -42,7 +42,20 @@
   },
   "race": {
     "nav_href": "/race",
-    "destination": "/x-growth-race.html"
+    "destination": "/race",
+    "title": "X FOLLOWER RACE TRACKER",
+    "period_start": "13 March 2026",
+    "period_end": "12 May 2026",
+    "snapshot_rows": 61,
+    "recorded_actuals": [28, 29],
+    "historical_notice": "Historical record"
+  },
+  "nodes": {
+    "nav_href": "/nodes",
+    "title": "DCSN NODE REGISTER",
+    "confirmed": 17,
+    "pending": 12,
+    "challenges": 5
   },
   "episode_destinations": {
     "ep1": "/volumes/volume1/index.html",

@@ -167,7 +167,7 @@ def serve_docs(docs: Path):
             translated = super().translate_path(path)
             if os.path.isdir(translated) or os.path.exists(translated):
                 return translated
-            # GitHub Pages serves /race from race.html.
+            # GitHub Pages serves /race from race.html and /nodes from nodes.html.
             if not os.path.splitext(translated)[1]:
                 html_path = translated + ".html"
                 if os.path.exists(html_path):
@@ -486,6 +486,8 @@ def check_page(label, html, std, results, image_loader):
     links = check_links_and_anchors(html, image_loader.base)
     add(results, f"{label}: landing links and anchors work", not links["broken"], links)
     add(results, f"{label}: landing unresolved links", not links["unresolved"], links["unresolved"])
+    for name, ok, actual in check_public_routes(image_loader.base, std, html):
+        add(results, f"{label}: {name}", ok, actual)
 
     # Proposal only.
     missing_groups = [g for g in std["proposal_groups"] if parser.summaries.count(g) != 1]
@@ -544,23 +546,89 @@ def check_links_and_anchors(html: str, base: str) -> dict:
         item = {"href": href, "url": full, "status": status, "final": final, "error": error}
         checked.append(item)
         if same_origin and status != 200:
-            # /nodes is a former React register route. No public replacement page
-            # is established, so it is reported and left unresolved.
-            if href.rstrip("/") == "/nodes" or full.rstrip("/").endswith("/nodes"):
-                item["unresolved"] = "No established public Node Register page; /nodes remains a former React route."
-                unresolved.append(item)
-            else:
-                broken.append(item)
+            broken.append(item)
         elif (not same_origin) and status in (404, 410):
             broken.append(item)
-    race = None
-    if "/race" in seen or any(h.endswith("/race") for h in seen):
-        status, final, error = request_status(urljoin(base + "/", "race"))
-        dest_status, dest_final, dest_error = request_status(urljoin(base + "/", "x-growth-race.html"))
-        race = {"race_status": status, "destination_status": dest_status, "error": error or dest_error}
-        if status != 200 or dest_status != 200:
-            broken.append({"href": "/race", "error": race})
-    return {"checked": len(checked), "broken": broken, "unresolved": unresolved, "race": race}
+    return {"checked": len(checked), "broken": broken, "unresolved": unresolved}
+
+
+def fetch_text(url: str) -> tuple[int | None, str, str]:
+    status, final, error = request_status(url)
+    if status != 200:
+        return status, "", error or final
+    try:
+        return status, fetch(url).decode("utf-8", "replace"), final
+    except Exception as exc:
+        return status, "", str(exc)
+
+
+def check_public_routes(base: str, std: dict, landing_html: str) -> list[tuple[str, bool, object]]:
+    results = []
+    race_std = std["race"]
+    nodes_std = std["nodes"]
+    landing_has_race = 'href="/race"' in landing_html or "href='/race'" in landing_html
+    landing_has_nodes = 'href="/nodes"' in landing_html or "href='/nodes'" in landing_html
+    results.append(("landing keeps RACE TRACKER link", landing_has_race, "/race" if landing_has_race else "missing"))
+    results.append(("landing keeps NODE REGISTER link", landing_has_nodes, "/nodes" if landing_has_nodes else "missing"))
+
+    race_status, race_html, race_final = fetch_text(urljoin(base + "/", "race"))
+    race_ok = race_status == 200
+    stub_marks = [
+        "This stub does not invent follower counts",
+        "If Daystar keeps a race board",
+        "race board stub (Actionable pack t1162u)",
+        "x-growth-race.html",
+    ]
+    stub_hits = [mark for mark in stub_marks if mark in race_html]
+    day_rows = len(re.findall(r'class="day">D\d+<', race_html))
+    actual_cells = re.findall(r'class="num actual">([^<]+)<', race_html)
+    recorded = [cell for cell in actual_cells if cell not in ("—", "-", "")]
+    missing_actuals = sum(1 for cell in actual_cells if cell == "—")
+    race_detail = {
+        "status": race_status,
+        "final": race_final,
+        "day_rows": day_rows,
+        "recorded_actuals": recorded,
+        "missing_actuals": missing_actuals,
+        "stub_hits": stub_hits,
+        "manus": "manus.space" in race_html or "files.manuscdn.com" in race_html,
+    }
+    results.append(("/race shows the historical race tracker", race_ok and race_std["title"] in race_html and not stub_hits, race_detail))
+    results.append(("/race is the historical record, not live figures",
+                    race_ok and race_std["historical_notice"] in race_html and "not a current live follower count" in race_html,
+                    race_detail))
+    results.append(("/race keeps 61 snapshot rows and only the recorded actuals",
+                    race_ok and day_rows == race_std["snapshot_rows"] and recorded == [str(n) for n in race_std["recorded_actuals"]] and missing_actuals == race_std["snapshot_rows"] - len(race_std["recorded_actuals"]),
+                    race_detail))
+    results.append(("/race does not depend on the old Manus host or the internal stub",
+                    race_ok and not race_detail["manus"] and "x-growth-race" not in (race_final or ""),
+                    race_detail))
+
+    nodes_status, nodes_html, nodes_final = fetch_text(urljoin(base + "/", "nodes"))
+    confirmed = len(re.findall(r'<td class="node">\d{3}</td>', nodes_html))
+    pending = len(re.findall(r'<td class="node dim">\d{3}</td>', nodes_html))
+    challenges = len(re.findall(r'class="challenge"', nodes_html))
+    admin_marks = [mark for mark in ("Add New Node", "ADMIN MODE", "Edit title", "Seed", "LOG DAY") if mark in nodes_html]
+    nodes_detail = {
+        "status": nodes_status,
+        "final": nodes_final,
+        "confirmed": confirmed,
+        "pending": pending,
+        "challenges": challenges,
+        "admin_marks": admin_marks,
+        "manus": "manus.space" in nodes_html,
+        "email": bool(re.search(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", nodes_html)),
+    }
+    results.append(("/nodes shows the restored Node Register",
+                    nodes_status == 200 and nodes_std["title"] in nodes_html and "PENDING NODES" in nodes_html and "CHALLENGE CARDS ISSUED" in nodes_html,
+                    nodes_detail))
+    results.append(("/nodes keeps 17 confirmed, 12 pending and 5 challenge cards",
+                    nodes_status == 200 and confirmed == nodes_std["confirmed"] and pending == nodes_std["pending"] and challenges == nodes_std["challenges"],
+                    nodes_detail))
+    results.append(("/nodes is read-only and uses no private fields or Manus host",
+                    nodes_status == 200 and not admin_marks and not nodes_detail["manus"] and not nodes_detail["email"],
+                    nodes_detail))
+    return results
 
 
 def translation_value(text, key):
